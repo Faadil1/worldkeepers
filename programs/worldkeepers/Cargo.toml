@@ -1,0 +1,21 @@
+[package]
+name = "worldkeepers"
+version = "0.3.0"
+edition = "2021"
+description = "Worldkeepers world-state, event binding and session treasury (localnet proof)"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "worldkeepers"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "=1.0.1"
+anchor-spl = { version = "=1.0.1", default-features = false, features = ["token", "token_2022", "associated_token"] }
+solana-sha256-hasher = { version = "3", features = ["sha2"] }

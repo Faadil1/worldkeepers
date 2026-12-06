@@ -1,0 +1,18 @@
+[package]
+name = "wk-perp-proof"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone (not part of any workspace).
+[workspace]
+
+[dependencies]
+# Pinned Percolator wrapper (121d73ae4320e5539832b96e4b8eb1d0f6c7965d) for instruction encoders and state decoders.
+percolator-prog = { git = "https://github.com/aeyakovenko/percolator-prog", rev = "121d73ae4320e5539832b96e4b8eb1d0f6c7965d", features = ["no-entrypoint"] }
+percolator = { git = "https://github.com/aeyakovenko/percolator", rev = "7a712baa792667be0dc99bdba779effb97108508" }
+solana-sdk = "1.18"
+solana-client = "1.18"
+spl-token = { version = "4.0", features = ["no-entrypoint"] }
+serde_json = "1"
+anyhow = "1"

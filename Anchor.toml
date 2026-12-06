@@ -1,0 +1,17 @@
+[toolchain]
+anchor_version = "1.0.1"
+solana_version = "3.0.14"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+worldkeepers = "2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2"
+
+[provider]
+cluster = "localnet"
+wallet = "keys/localnet-payer.json"
+
+[scripts]
+test = "echo use proofs/*"

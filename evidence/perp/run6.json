@@ -1,0 +1,3406 @@
+{
+  "accounts": {
+    "admin_token": "4DLqQ2DrGQ9yGDoe4uQumhjgiiXmgamtuNuf9coBd3wn",
+    "alice": "2czd4BFQifLcGs9UifZG3mq1qihcM834Zkb1DrZQ5ViC",
+    "alice_portfolio": "nuk2wgoEEnVj5gVAPWgyMM8euUjJbNg6Pw2jDgJ9DfE",
+    "alice_token": "5FGi3wX8UDKLHmAdMCkufFMZAeeExWbrrUVXgTUCKxER",
+    "bob": "3tpVj1kQCQc9gn5fkaQqEwMj6Q39zkbAp8jWCfnFqLXp",
+    "bob_portfolio": "Fos7Rc2jBD66JruiVHYE8kadBcBMSiMamZoJooNGaad4",
+    "bob_token": "HvetDjeewXx3bEzThhV69pmBVnfPG9C5mxN7Z7fjTsPC",
+    "market": "8rRXhtiKodJ2b4QyHs5irNhuJEh6gGYSMb5YQuakxn2G",
+    "mint": "64h7TMFkkW85HXi4EishHymornZWXLe6RHVR9zp9YoQ5",
+    "price_authority_admin": "AigfLMkKrC9bFsRnYkDhbCe4B8ybcXDqx8uKvdRiix24",
+    "vault": "DYky3rPAckFH342DTowooN4wBjTJpdKrR4eVSBCWoa8A",
+    "vault_authority": "EqRuojTSk9ZwQkqFtCuGxZwocbx4vkb1mJkFP2qP1uCK"
+  },
+  "bob_liquidated_after_crank_iteration": null,
+  "event_deadline_unix": 1796586668,
+  "genesis_hash": "DaEaxFRMT3PXifjCqUq9BiUwwg1t4bev7YTm5N8GRBBE",
+  "percolator_engine_rev": "7a712baa792667be0dc99bdba779effb97108508",
+  "percolator_prog_rev": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+  "program_id": "Perco1ator111111111111111111111111111111111",
+  "rpc": "http://127.0.0.1:18899",
+  "snapshots": [
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1000000",
+        "asset0_oi_long_q": "0",
+        "asset0_oi_short_q": "0",
+        "asset0_slot_last": 845,
+        "c_tot": "60000000",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "0",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_deposits",
+      "slot": 850,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586608,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1000000",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 851,
+        "c_tot": "60000000",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "0",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_open",
+      "slot": 851,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586608,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "27925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 945,
+        "c_tot": "57925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_funding_window",
+      "slot": 946,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586648,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "27925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 997,
+        "c_tot": "57925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_event_deadline_positions_open",
+      "slot": 1001,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586671,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "80000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "27925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [
+          {
+            "basis_pos_q": "-80000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "80000000",
+        "asset0_oi_short_q": "80000000",
+        "asset0_slot_last": 1002,
+        "c_tot": "57925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_post_deadline_partial_close",
+      "slot": 1002,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586671,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "30000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "27925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "0",
+        "asset0_oi_short_q": "0",
+        "asset0_slot_last": 1002,
+        "c_tot": "57925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "160000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_post_deadline_full_close",
+      "slot": 1003,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586672,
+      "vault_token_balance": 160000000,
+      "wallet_token_total": 1040000000
+    },
+    {
+      "alice": {
+        "capital": "25000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "22925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "0",
+        "asset0_oi_short_q": "0",
+        "asset0_slot_last": 1005,
+        "c_tot": "47925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "150000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_post_deadline_withdrawals",
+      "slot": 1006,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586673,
+      "vault_token_balance": 150000000,
+      "wallet_token_total": 1050000000
+    },
+    {
+      "alice": {
+        "capital": "25000000",
+        "fee_credits": "0",
+        "funding_long_paid": "20210",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "2074990",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "22925010",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "20210",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "0",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1020952",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 1007,
+        "c_tot": "47925010",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "2074990",
+        "vault": "150000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_reopen",
+      "slot": 1007,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586673,
+      "vault_token_balance": 150000000,
+      "wallet_token_total": 1050000000
+    },
+    {
+      "alice": {
+        "capital": "25000000",
+        "fee_credits": "0",
+        "funding_long_paid": "408924",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "39052576",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "0",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "410319",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "-14171881",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1395822",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 1332,
+        "c_tot": "25000000",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "39052576",
+        "vault": "150000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "after_liquidation_attempts",
+      "slot": 1333,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586809,
+      "vault_token_balance": 150000000,
+      "wallet_token_total": 1050000000
+    },
+    {
+      "alice": {
+        "capital": "25000000",
+        "fee_credits": "0",
+        "funding_long_paid": "414515",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "0",
+        "legs": [
+          {
+            "basis_pos_q": "100000000",
+            "market_id": 1,
+            "side": 0
+          }
+        ],
+        "pnl": "39585385",
+        "reserved_pnl": "0"
+      },
+      "bob": {
+        "capital": "0",
+        "fee_credits": "0",
+        "funding_long_paid": "0",
+        "funding_long_received": "0",
+        "funding_short_paid": "0",
+        "funding_short_received": "410319",
+        "legs": [
+          {
+            "basis_pos_q": "-100000000",
+            "market_id": 1,
+            "side": 1
+          }
+        ],
+        "pnl": "-14171881",
+        "reserved_pnl": "0"
+      },
+      "engine": {
+        "asset0_effective_price": "1399999",
+        "asset0_oi_long_q": "100000000",
+        "asset0_oi_short_q": "100000000",
+        "asset0_slot_last": 1338,
+        "c_tot": "25000000",
+        "insurance": "100000000",
+        "mode": "Live",
+        "pnl_pos_tot": "39585385",
+        "vault": "150000000"
+      },
+      "engine_vault_equals_token_vault": true,
+      "label": "final",
+      "slot": 1339,
+      "token_conservation_ok": true,
+      "unix_ts": 1796586811,
+      "vault_token_balance": 150000000,
+      "wallet_token_total": 1050000000
+    }
+  ],
+  "total_minted_atoms": 1200000000,
+  "transactions": [
+    {
+      "as_expected": true,
+      "compute_units": 92397,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: InitializeAccount3",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4214 of 915121 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL consumed 23492 of 934095 compute units",
+        "Program ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL success"
+      ],
+      "ok": true,
+      "signature": "571p4vnkZb7EFKEXuU22eAYpb4vxZTKHekYe6JpvwzAy5qzHnGf9CBwypybxcfDAhbi6ZQYTRNAz54ekbwz7e2W3",
+      "slot": 841,
+      "step": "create_mint_6dp"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 13473,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4491 of 595509 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+        "Program log: Instruction: MintTo",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4491 of 591018 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success"
+      ],
+      "ok": true,
+      "signature": "65DbgufTXiRPCu3uYdv13BCQersoUQuEoQ5RTXFpPUVsFJ6e1QdcZGQanqAmL3Hyr6b3GjjhfbvdYdEzJCsMLTja",
+      "slot": 842,
+      "step": "mint_test_tokens"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 450,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "6469yVFqbrdWg9vPTcSMiPoDjkwRt2iRSSgJE3TPCYz9K6B39MRHRNqH3RVKQGR1uwgPunsr59niN8rEGuqEvT4Q",
+      "slot": 843,
+      "step": "create_market_and_portfolio_accounts"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 13617,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 13617 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "21mg9BmfVvCaGPT9KZ9fsECg7JGfM67yqdyTyvR7J23a2kNb4xtPnVpqpQY1wE9Q9Q8cW55fiB337fvZmMCtrjZm",
+      "slot": 844,
+      "step": "init_market"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 4080,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 4080 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2gwwCHfEW9FvEKpxiC8jXTMcg3asFtrX65RbGtrd5BJUhSZve3A2fj7e5sQZmcKfa7pjQ1tUDSVxnhZsRq4Fpy5Z",
+      "slot": 845,
+      "step": "configure_ewma_mark"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 25124,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 179898 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program Perco1ator111111111111111111111111111111111 consumed 25124 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "38w6FRLSVtuqLNhMoembFcv3BRSH1nbrpHMjjQvFhJjhiN48Awr2NkqFvmo4ozvx8quRFPwv7DDBBoDNhQ1SUms1",
+      "slot": 846,
+      "step": "top_up_insurance_100"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 36244,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 36244 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "pwPkdUByq2W1bW6931q9SP6iXopNg43JEKVn3sQdNv614itwE7BacrRR3YJd7Ae66LXYsQu9qWkMDEz1pBJ9QZz",
+      "slot": 847,
+      "step": "init_portfolio_alice"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 36242,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 36242 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5PAS7h5nvsT4qE3zLeWoRAQzUyg8EFvEuqk9mtahB3WEwFqKwo7ZSQSEvP2A5kWfjUuRfKKkPEvBDNxdwh3sDLTs",
+      "slot": 848,
+      "step": "init_portfolio_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 49415,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 155664 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program Perco1ator111111111111111111111111111111111 consumed 49415 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2G1Vc9pU5QV7RciGJZpUhdBDXRVXAoAzJNSeQpXS8EmTtJKrTfscD5NeBnXhahx8qEUMLYwUMiHFzGN7svES7DsZ",
+      "slot": 849,
+      "step": "deposit_alice_30"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 49415,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 155664 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program Perco1ator111111111111111111111111111111111 consumed 49415 of 200000 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "GSQXydC2WQw2HrrLX7DF6PDbVxzxUc3RxUPaF4MBgc1zJ2sMGPaX9s7hH85e22jiMqjLSqbjWukXYmyDa3KzPZd",
+      "slot": 850,
+      "step": "deposit_bob_30"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 202983,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 67363 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 135470 of 1332487 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "23SwEKZe71Fxc1uXhvhgb42k4L6jtScDh481rX6X676ts3cchFZfqsoXz4BDW1N1L3S1jQ4ctMHBNrzRtMqQ7oCz",
+      "slot": 851,
+      "step": "trade_open_alice_long_bob_short_100u"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 137101,
+      "err": "InstructionError(1, Custom(14))",
+      "expected_ok": false,
+      "log_tail": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 136951 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0xe"
+      ],
+      "ok": false,
+      "signature": "3uBJawtWpWNFbJu71FCBPtYoWAj28cV1LELei5bZ8KtSaExFSEmFifsMPHEyJ2jTMxWT5moRBeyoybEPdUo5EFQK",
+      "slot": 852,
+      "step": "NEG_trade_oversized_1000u_refused"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 198595,
+      "err": "InstructionError(2, Custom(14))",
+      "expected_ok": false,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 61927 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 136518 of 1337923 compute units",
+        "Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0xe"
+      ],
+      "ok": false,
+      "signature": "NpXp25XdbVVFpJG7n9vVY3E6ZXmXbMNQAviAn9ZCiTEE5c7VRzgrnvRdaYJpVphk464js8UiPcYtK3cnH8mXBZG",
+      "slot": 853,
+      "step": "NEG_trade_add_100u_over_initial_margin_refused"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 100239,
+      "err": "InstructionError(2, Custom(19))",
+      "expected_ok": false,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 63843 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 36246 of 1336007 compute units",
+        "Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0x13"
+      ],
+      "ok": false,
+      "signature": "4bZ6zdZAFkvWByagqgu5H68CJzatHuQo4rcxnCfmphwEN68ubHkzqDH26FGzHezVXHLk37ereyoUeMjswSdQwmrQ",
+      "slot": 854,
+      "step": "NEG_withdraw_below_initial_margin_refused"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 84244,
+      "err": "InstructionError(2, Custom(11))",
+      "expected_ok": false,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 65759 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 18335 of 1334091 compute units",
+        "Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0xb"
+      ],
+      "ok": false,
+      "signature": "4bYEfPh9ymTuyn4eiinJnsi5brJ46LARM2TFHC9mbBKAFA3s8zm1ysCmYpyhppZYLA5FnwEoeBp7bYX34iRZ8NAm",
+      "slot": 855,
+      "step": "NEG_deposit_more_than_wallet_refused"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 74398,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 67675 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6573 of 1332175 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3JtdJtPy3mQ8iQBd5yFx1sRoNng3vhiCTjdYV9scVL9k1tRERCnEAENuBu1HVfeQBvD9aAinf1HV9MiBvKYVZqhR",
+      "slot": 856,
+      "step": "push_index_1.04"
+    },
+    {
+      "compute_units": 113364,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5KByZR4wuVFxcZ2pjqwF6pWavYbuGHTeEkdTTgrsQ6Ggtw3mED6mopAVyZone7ZNHm4nNQADfxkYsvYFkmdrCX5f",
+      "slot": 857,
+      "step": "crank_funding_0_alice"
+    },
+    {
+      "compute_units": 118778,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3xUxeV1JjCNYPpcRjYz9pgbDdH8cahvV2BX1FDXhZ2ZaEE9AAtqhq6EnadX3TcRmuw59jkcYhDvr8dgLUR8zF4qP",
+      "slot": 858,
+      "step": "crank_funding_0_bob"
+    },
+    {
+      "compute_units": 131320,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4zv644GWiRgoRCwwebGTuG2iK6BGtjR2zRn8KsAGcL3DC8T73oydJhLTwvX576iYc5HsoAVVNwdbYre7Wh4Fkk5b",
+      "slot": 860,
+      "step": "crank_funding_1_alice"
+    },
+    {
+      "compute_units": 120211,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2qoRGML97kMroQ5qxBMtk1GSxw9bRELQTyN2s8RroDbnJuqsctrcBRmqVQv2ERFJky6Af6WQ5LLUV4Q6dDh22GCq",
+      "slot": 861,
+      "step": "crank_funding_1_bob"
+    },
+    {
+      "compute_units": 131325,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4mZ5iJz4WWFyoTmDLAmx1w4kfgRUJbNDU3jkEDyFufF6sgD5Pjp1p7varmi1trRDHH4dYhUhwembuo8qCYRZHqiw",
+      "slot": 863,
+      "step": "crank_funding_2_alice"
+    },
+    {
+      "compute_units": 120213,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2ewfomhKj8Ab3TJ1ig3iAetAs2sMEuVMRP37FJQwcgM4ZxeH9bB4fobcKSspVqj2tBnUf4euc2t8w8ynP8SMjXjc",
+      "slot": 864,
+      "step": "crank_funding_2_bob"
+    },
+    {
+      "compute_units": 131318,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2tTbjHr9Chve71enkMYm75RVtRwifTMJsu6FCKNwcy14vYBwBVBybd1TZYkQVyf8BHRpYBmKq5WokBm75t3rxjR1",
+      "slot": 866,
+      "step": "crank_funding_3_alice"
+    },
+    {
+      "compute_units": 120210,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "59vSDaJnaPgi6zdRrYomZboaqFAjKQ5gfjDzFkAgRjxMTb4yYQSFrrJMgeABkGtEJFMyiWGs7CDMywxjguSRYAUt",
+      "slot": 867,
+      "step": "crank_funding_3_bob"
+    },
+    {
+      "compute_units": 131328,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "zd8raAvVHEd5HrZkrBXtZVcuMac7aE9o1NB2Aqo5EyvGv1K8aGzPBy2s4r3CTpAMN4VBpvBm1ns92VqQ9ZspuWp",
+      "slot": 869,
+      "step": "crank_funding_4_alice"
+    },
+    {
+      "compute_units": 120214,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "224bubXsCXbGKjAE1TspkJoNEidi5Qy4QM5DqBgNdmLubaa4U4WLHVQPtDwCVSh4AjQhmTetWiwEQbtJeyHJFWUM",
+      "slot": 870,
+      "step": "crank_funding_4_bob"
+    },
+    {
+      "compute_units": 131329,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4tjXhPzQ5t8H6CeV4vs8KXYZLpfkuEDLHbJed6hZyCJP6JksgLwZhEZ3BTGhMUe9TjDV3phpstBhkim3BiQKAfxB",
+      "slot": 872,
+      "step": "crank_funding_5_alice"
+    },
+    {
+      "compute_units": 120214,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4WtaFgJfL4Ho6JFSwsFrXAvDa7PyhBATgd4gchqdr8EsnkujxqTCVQDALVfHhdGa8yh2qAG8BjTCRh25tDqdr6z3",
+      "slot": 873,
+      "step": "crank_funding_5_bob"
+    },
+    {
+      "compute_units": 131307,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2wBT7Xe3VSN38ELuhNxmKNyA8pu8Z3aZvj4DeDsEyDxc9D6rZhk3EG4MFVgQmESFvQHVAVaUnemU35t8hiqoXsrG",
+      "slot": 875,
+      "step": "crank_funding_6_alice"
+    },
+    {
+      "compute_units": 120207,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Ek9LKSKjkERCL7idAjw7ciieURQWLnUoXmv7fJ6Rni6rr4ieeDw6biuZs21h99z7GSC9v1qXa6FuCNFz7E4jrhv",
+      "slot": 876,
+      "step": "crank_funding_6_bob"
+    },
+    {
+      "compute_units": 128542,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5et9aFyukeeChbVCvyQs7R8DjonSJLs7dx2dn2ztTVQgRFdFxt6HiWvgx62ZJ86ERz8hZqC4xq3njjSn3FwueT1Y",
+      "slot": 878,
+      "step": "crank_funding_7_alice"
+    },
+    {
+      "compute_units": 117501,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3XmS9GCJYMy1LxhH7EyTgPgJ4BqH73QKATf23RG96yMkiSEVKnPUcpteEzcc5b1Np1NzFaRJyNkW3kLnZiyzJyMb",
+      "slot": 879,
+      "step": "crank_funding_7_bob"
+    },
+    {
+      "compute_units": 117602,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "nMKcwYeTdJjDMMsAg52nEvfpSwWrUUrx3uFnFonj8gra8B9F5peMiijZnXvEr86n6AvH8fKhkH5xK9kwKApPCqZ",
+      "slot": 881,
+      "step": "crank_funding_8_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5oogPvAx2TprV8q9j3U4DNF2yS95j5CLmjiL1N5zpwWUNE4hpkz328RhAXasSb3KUaWtrF7Y4VGrKgcDpRqsQx5t",
+      "slot": 882,
+      "step": "crank_funding_8_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3JTPKSgftEYcf12aXYtvCYfaCYpLwzsLFLkoJzcBgivx2X1vBRmvua5aEGpV4VGVUfxEENAxJvnXggvVF7x78CAU",
+      "slot": 884,
+      "step": "crank_funding_9_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2iXHaWy2n9pTL5FeTNSYsvFCChRPYMzSLEREhaXfRg4SjAX1ocmFXXjkhWbQczDzXzDoiQzKj9P9JZDseE3SD2GL",
+      "slot": 885,
+      "step": "crank_funding_9_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5i8XrQzsGouuRa2ga3tPL6S7ma822ej7touhSVTNMe8KyaAVeicGVuYcpscXH8tEkcvBdFyUH3xL6kHYZoZGSyX7",
+      "slot": 887,
+      "step": "crank_funding_10_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4uKmdN5HvncyvycmU6zpngThoRqQuyeAuQAP18V41vdWwAYTxCDAHsmpag9o49fqALK3q6nmfLm7ijQSLjDWXaQf",
+      "slot": 888,
+      "step": "crank_funding_10_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5yncuGNGtymCyzfQJxafcgA1jt9NecxQhVUmdGUGFv5nqKjBmvvvfD8NMoNbPveV9mV7RQVU5kjSVFEeKgH6jixm",
+      "slot": 890,
+      "step": "crank_funding_11_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4UVY8c4kN8S4pZYXgh2rjRAZMoECxVWZKrDqvjZqmKb2oqFZso5LP776dKEM2MBGxEr4b1afhkdWovkrdjbYXi9L",
+      "slot": 891,
+      "step": "crank_funding_11_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "ndkC22egK1hriWvorxQsigTwkkqbSLzwWU5ZZZwdfEA1nNez4H1CYZRXpqRtN8Vuz8THwVqVDqeTthwN6rTay5X",
+      "slot": 893,
+      "step": "crank_funding_12_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "9wsok16qnammJbiyxaGMSqBadToQSCUBLDzbTvmthgNctQZN7YwabFnGupfj9L8tBGVkWe15zTqMcT7ok7s38Pd",
+      "slot": 894,
+      "step": "crank_funding_12_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2pL2es4QjEPsZ7uQ3na6NKLe7scHBNTc7LRHZrZoEXSY8Gy971ngkyqU3CUEf3yhU9ZFygUrDnjqCav1YwJjaUpi",
+      "slot": 896,
+      "step": "crank_funding_13_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2QhRCxZxUYpaxb7hUxQgEWiQY4mrDfQQVtXdeJ9rstr7n1Q2Ggzeeh6hG5y1pyXKX26ScvaM42rP8yB1mTXCKkPz",
+      "slot": 897,
+      "step": "crank_funding_13_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5SF1rYgTpkdvGJyWkcR41wudqKK7CHYpnKkF5sQ2v2655nNCMpz7iT7o2XACKaSdeuaXe5yPD8Bvvrf8xyDosknR",
+      "slot": 899,
+      "step": "crank_funding_14_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "49Gma9f8HUZP3iGpjGZm8p3tmsr2AtK41H2ia1EG69ecscLYDZkTnMMNCfQT5wQKDNYMmKhrAntUZaEhao7q8Xm2",
+      "slot": 900,
+      "step": "crank_funding_14_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "45TNJfH2CJ4L62E5whKTRvr9EecQnRj6qNTUEvW3Vjf22R1bf2u4X7g5orKjqAMvwXPxoMUfpFbkthjxdFoksJ4o",
+      "slot": 902,
+      "step": "crank_funding_15_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "L1jveVNXtJ3kY1nKo2uxmmtA8NbZboAaZbHtfHzbBY3wbwiUdGbGG135jGQzzTGAV31TL8Ekp1dZWXcUGfDxWou",
+      "slot": 903,
+      "step": "crank_funding_15_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4XD7cjDNdBUCa6AbgXvwmdtEQkjoynCXdp2Tqt5kUyKMUKXF42aHzTSkqdMCWD2HwCvtzfPqhi7eP8qnejV9Kv4L",
+      "slot": 905,
+      "step": "crank_funding_16_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "XYsHcrhN53XbSkYsHcMkS6qiKnkxDRx7LmGFm8DwBgfPKsrb6o1wEDFN5u9Rgq2gJ6VahLdQZbrm98hEQYyHZz5",
+      "slot": 906,
+      "step": "crank_funding_16_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5qdzUm3S9cYKc9wv4snDXxq9RB2LKh5HyDJhhsx7ogVnXu4TxKW1JeaRimgzghRbyQr2MmgGEgboLAoACD9D5vWg",
+      "slot": 908,
+      "step": "crank_funding_17_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4x4EBE19tsnsM2oXjZuyioE7bdBRYNZn3v3ZnTPVeb9iw2sd9z4djZGttd847opxSGCMA7eYxc1dP9yYhT47nfyt",
+      "slot": 909,
+      "step": "crank_funding_17_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3jVkGUW2zekodC4wPLpPqr6F3aSbx9fjSLKRg4FKDZFvBbTT9gszMrEE5azmRHfzUMJvn2YatU5W2mHyACqTJgmG",
+      "slot": 911,
+      "step": "crank_funding_18_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "cqgKLbEbr1NtHGYEsgctnr9CkFCMw9ggaYgW3h26WCgAK5FS3QLnj8sLGvxc4H3PEetLLrFLDspRDuzSnTsQn9i",
+      "slot": 912,
+      "step": "crank_funding_18_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "33EfUWa3prkPCKFULCHgWbo4Nem3fJC1Q4UTaKVMZAbErdpF6W2V5ZFbHETFdqp4Kk5aktMQzLcRwL53X1xioEqx",
+      "slot": 914,
+      "step": "crank_funding_19_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2EBzf2EqTS7JNZmRqg9sTvvSp2prJzg8nakY6sKEwJcMcPdJgp1EEjnQcBHGRY7pDNWByvgbomr6pMSi2gMCeEcL",
+      "slot": 915,
+      "step": "crank_funding_19_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2YrQbQpXSMcaSZBgYKjEGy7Bj4e8ePSn8y1V9JXtmxYSpeQykpkhJvRrDnsFVFMo1dYKqLujEub4S7FbNCBE9VGe",
+      "slot": 917,
+      "step": "crank_funding_20_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "64eH9CvLfZ3FEVuTp28gaVuc8WJwoedpetaCJLQW76tUi9aGHYM7okx5BMhfhMh2VRpaDxAd7W37auzfXSGA7UEh",
+      "slot": 918,
+      "step": "crank_funding_20_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2DZVvq7rAR9GCtcKVUkCCc8yEcXuKEf1iCLWpfiKQcXPqVtL6t8fmdKWTLu4iuerxfkH91EJojgU1um8pVsg3Foi",
+      "slot": 920,
+      "step": "crank_funding_21_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3J6Ugr2ZgUqTNsxb9EjigYtb5wABGU14rShRD3z5ZHqfwmM3HeTaNBJnqYsdZVkcxx6CoR2CgikY8P98AkJDHzuM",
+      "slot": 921,
+      "step": "crank_funding_21_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "CPUKnKbmpws2GR9ZKVLz8wVwNicGNLGwGPzKpyKjGdypBwcqqhZvzoTTMZiqHBmmp2PEwve6QVAV1Pp6XrhxGUL",
+      "slot": 923,
+      "step": "crank_funding_22_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "25Vbv4D73D6kgregbheHDQryCXm9qLQcdM6oqgbQfzTxVt74LedeqB9axv3PgKTyZLaGEGJmi1zEjMrt4N5C4vvf",
+      "slot": 924,
+      "step": "crank_funding_22_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5Wky69zVzXMpMWJDLcdmYxtqN9Hr9rJ9wv1ymijnD5kckAPMisv9vn1yVd9ffVvuN8QiXwYx7WRVzvg2fhv6MXQ3",
+      "slot": 926,
+      "step": "crank_funding_23_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2xFk3M5w2VKfHLzkAWo19eJyBeQH6SBtE4URn79ZzGJmTSKk5388yGJh2T9KecXagu4cyH5GnwaHAPZ7m1sv63LK",
+      "slot": 927,
+      "step": "crank_funding_23_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5j9hCFMqos7zTGB9cpBbh5YH4RmsPau3BNv1Pr38tbLV4ADY6bXnZoFf5AXtmxrbhPodC4LUpqsima12n5c8gzvM",
+      "slot": 929,
+      "step": "crank_funding_24_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5HoT777sqG6FS8MNEi6M1YciV3gqJKEtphqHvPzMXWxbigAAZCzwd11ngyRt23AvECwMjFQaxdQtnQLdnM4iwBKd",
+      "slot": 930,
+      "step": "crank_funding_24_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4aYxRrmvuX5c4zh8Ent3uA6doEFJRGXuUPYfbvyVm6KhdymLT1tFfPjMs7KB3NQqJf19QvT1Bz2Y8NFG5W4cvRYB",
+      "slot": 932,
+      "step": "crank_funding_25_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4z6MfKNJsE6hR3D3yHrMDe6qnHT9ivkN6QmHs8BfGwKTHqZVSstL4d9DF3b7Ute59hAxpPKxGNmQ6dezfYAx2jUH",
+      "slot": 933,
+      "step": "crank_funding_25_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "672csN5DuBuJDth1c7WUT3VGW2gB9py8vM3KnBbcCAwrLD4LdrCsYHg6VV2WWg6tfH9tSeEGk94VBv9no98MYzCN",
+      "slot": 935,
+      "step": "crank_funding_26_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ErTdURgRxEokcTrZvNaqxFd5ndez5gV71WW2Q9w8SUHy31RCKJSe8dLCxQ93xQLnCfSSGhNakaNxs2w2h3QQBHv",
+      "slot": 936,
+      "step": "crank_funding_26_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4zZvW1rdLFJYPzdq6Q9NfyogAfkT4B9Qm2W6MYRZqYFuRm1oNFeKonLodozUHU7TjSDwxoZGJYCt18yZqXZmL5hp",
+      "slot": 938,
+      "step": "crank_funding_27_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4X1pnbqkHjxo8mcPcxo5Y2wVGEy4eJMuz3JbgdBMvmRyg32WgmF4V6fD2WdNDcZS7WF6S1U5P9MtZL9UdHhF4Bhq",
+      "slot": 939,
+      "step": "crank_funding_27_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5gWf1NRCcZuTrqKnkmUtvJ4G3yacxVBXVZo7sjFCLh9s6HEKD3pRwvE4hiGBgpsTXgYB4ZX1smMLepxSWNTtif5h",
+      "slot": 941,
+      "step": "crank_funding_28_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4XvXBAnYR9KnyRyTadDaMXVzyDriEKjraNxymuJALGCGSDLmnfc9zVP5wCNA9GrmT3fCTB2UpZoKnY99v6rrFFo8",
+      "slot": 942,
+      "step": "crank_funding_28_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3bc3rY1gEy1aqbornLpt2nG14k4kcL3sZWPYrj74u5DL3AD7chFf2UNsCUSTKVFK9Cxy61tj4LtUMd8GZCA4yrNR",
+      "slot": 944,
+      "step": "crank_funding_29_alice"
+    },
+    {
+      "compute_units": 60489,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "wJNUTuEyNgCHTmiqDEgEbY3RjqwW7WVQ9geHELZYyNVz1j5EDQZ83g2dyFnWaNsk7c9xBoRhgLLqyrMXcfRSAbk",
+      "slot": 945,
+      "step": "crank_funding_29_bob"
+    },
+    {
+      "compute_units": 62658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2TNUm9rhqsgLPP68Cn2kiPBV8Hhk3GySUPZPCPTv2Zy7SZmowjUkG76KQBe9UgYusa5MWp6yJfRZSJRPP3tXpT4W",
+      "slot": 947,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 66490,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4NoC6nD2HaBh5sSX8qBbVj2yYQaAE3s7cfBtEGJ9AEEkuYfWrTV3e6PmmdizqQF1w23uTTSMJU9bxDGRkWc4ANJ3",
+      "slot": 951,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 68406,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4f419E4HPCQZhpAWu2MhWw9JpnrWG7hLoyLNhrcsmQdPveTt6gNFD7NzTPsWzbcBoSoRtY8D4V96E6RvxT2P294D",
+      "slot": 956,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 101233,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2q7GtUgekMwzmunz1MstuwJWnYMXhhBvfd2smyrG7kx9bLtDfFzXpchPrNfiSAvw2Uyc2PRP7z4p7rHXbqrhg7ku",
+      "slot": 961,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 120106,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2q8kq2iFAj9hQo7gyFNiou19wYV9zxnkKESK8RCPW4Ek99MoU8zckySWBh4ErZrCc6dKEx6EbEySZNbpVD1ySbJ2",
+      "slot": 965,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 67876,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5EzC6AT3fcya4n8UTYFPZ8q3RAcrLvgsgnia2se6H1qCiWgKst8NoqhcbvsJjf2gN5zwsKsBmAPS7gNf2ZUDSBGv",
+      "slot": 970,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 65960,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "GU9cbUezbyfTS8FBMraU9ndFXxos5Ai6vjiXjpvpcjedDBjy2RukSHe6q5BgpwxHwxq68cJncty4abcvGSMcJY9",
+      "slot": 974,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 67876,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3r5PgZumRsbkcb7XzuDGydKz7uehzHfQpPhCLNo14mRSkgEauk9uMoDDiJDPeZJMW8etcPaB1ZVBZDPLofPzCJU2",
+      "slot": 979,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 67876,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4rxJZ73bMyuk2rS1FJQ4qbWbTM3sdX3X4imTt23Nu9iq4SW5ppJSMciB9FTFV3BRziNHWSKkQ5qBVhZXTjKJUsNq",
+      "slot": 984,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 65960,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "uEwBQrh8WJmhWPmr9AyoFDEVLzp1LnqzdzU6JEzVovLLqGvWNDjMAQGqVCoXrjytCV6iHsnkNeSP6HpvkRgKPQv",
+      "slot": 988,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 67876,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "7Z51bayM8SeeVrZRLDVcVbP3pGYttmKwgc4dajNsH2jcLXhUfSAU7yPspifRBRbtxawScReX99DDN91jdP48WT6",
+      "slot": 993,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "compute_units": 65960,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5nuTo8DVhgigp511FnkYqKB9AhhqPdtH6TSHQUjSQDQQSGfWXWs3w6Y8T1mMyCEdXj5BRJWQ48amhPyd1koAJbVj",
+      "slot": 997,
+      "step": "crank_wait_deadline"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 254112,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 67876 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 186086 of 1331974 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2hyuehaCxBYEMNPBTUaLc4Sb23VkQRPReErGh5ZELcSvTzq4qvdiYjhRpj9pgCKHcPuNwJFGfyF1ko6FpAiVCdU1",
+      "slot": 1002,
+      "step": "post_deadline_partial_close_20u"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 149053,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 148903 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "Gxtg6iwi7yKZN2mY2tnJ1RQbp6tezqFqm4Mbiq7pBMTZyrsGxbWrV5htaU9m7DUVYEdAobJua15b1kodKQgMXBS",
+      "slot": 1003,
+      "step": "post_deadline_full_close_80u"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 80478,
+      "err": "InstructionError(2, Custom(21))",
+      "expected_ok": false,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 44266 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 36062 of 1355584 compute units",
+        "Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0x15"
+      ],
+      "ok": false,
+      "signature": "bi4cr2YrksdM4akbpvpqLprDaAyPjmEgP1QxYFU5cy86vG613b6rtEadUhW3NE6soAL48yy2c5ZLJ1XrF6Lxvxs",
+      "slot": 1004,
+      "step": "NEG_withdraw_more_than_capital_refused"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 104048,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1301082 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program Perco1ator111111111111111111111111111111111 consumed 57725 of 1353677 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3d5rYzFQptMwhdFSHZqtZuQSeTUjzSZYzpSjHndyzLJeYWrcSEjicgZD6cyyswJYhDq5U27hqPpKEzPXuGWjppjA",
+      "slot": 1005,
+      "step": "post_deadline_withdraw_alice_5"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 50489,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]",
+        "Program log: Instruction: Transfer",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 4645 of 1354641 compute units",
+        "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA success",
+        "Program Perco1ator111111111111111111111111111111111 consumed 50339 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3fPidWxbE6TAB8a57AbAotQDE6ZBF9jwKNpsVnMvk9b3dhfMxV7EBnGU721goQvTrSVa7kZ9sWy2jBBKn3FcTp7D",
+      "slot": 1006,
+      "step": "post_deadline_withdraw_bob_5"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 221403,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 74373 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 146880 of 1325477 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3uUCjdeKbhKPPyqmkagzviVByr2X6KRh7abxejmg44y8eDkvHhwuuaqaU6bCh5WJidMjAUPj77R2X3D19aZK6Ln3",
+      "slot": 1007,
+      "step": "reopen_alice_long_bob_short_100u"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 6730,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6580 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5z1YQKHYBaNzCAWR4a83QNRmz5VjY8d5Ma2B52Ax9Y1sAHHAekxKav15HJBmwqAXzAv1C15rFde4UMgK1avCGDc5",
+      "slot": 1008,
+      "step": "push_index_1.40"
+    },
+    {
+      "compute_units": 124825,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "hvmrHtb3Y2LZQX3iMVS1A9UHyvFrVmqr7dVKAT8fsRm4uzwQmjQVWu33Mdqd7BHYBX4gKnz88bVW3muN5y25hho",
+      "slot": 1009,
+      "step": "crank_liq_0_bob"
+    },
+    {
+      "compute_units": 127237,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5g8Be84F5zmhusjLLX4RBksSbqeHSC5PC1g3L1xuTfbtx2LxPx7uVHRmSdkM2vNHYCqZH2pLoQDikgL4B1AngvmU",
+      "slot": 1011,
+      "step": "crank_liq_1_bob"
+    },
+    {
+      "compute_units": 127241,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3fzait3KTCvTm3ZuE4AaZFebQLoPwrMh5d9ryUE1Vfv7encdQFXHcu4A2cztVMXqDMoAZZWbzrVyvGkyrbqmC5uu",
+      "slot": 1013,
+      "step": "crank_liq_2_bob"
+    },
+    {
+      "compute_units": 127236,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4naoremqkYxU3hsDEgRgbxtLdAuP7MeveNUQ34LP5TUoJJ5yezrmskPUBJdsT2B9qSyPPYKDfXrYc8YhEAby28VL",
+      "slot": 1015,
+      "step": "crank_liq_3_bob"
+    },
+    {
+      "compute_units": 127237,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5x1bWzBgSuLzELnXRb9dyrqvo32xUCcqpu18ChCYSmhjBbPeH2bDXB6YMPAaAXBJTZ6H3aZuvVWv1Wn5zcC4ST65",
+      "slot": 1017,
+      "step": "crank_liq_4_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140278,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133557 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266293 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "51KZ6PgNJj4cUZ3yZptijUdb2iiGF1MVXqQyX17s8jqgStNYqqkNmwryYVVQuTSZVoF6cMy8CyGuKws3Xrgt5mG2",
+      "slot": 1019,
+      "step": "repush_index_1.40_5"
+    },
+    {
+      "compute_units": 123549,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "38XyS1uXsK1ycoQihfLKF3qdhKuZqTFNofb9bKibxXAakCH2AhT6eo4h9j5QgKkp5JQCvq3vze8TCwQ1vKnzQzMs",
+      "slot": 1020,
+      "step": "crank_liq_5_bob"
+    },
+    {
+      "compute_units": 127242,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4UEwSQWZLWxN2Dg16ivQ9EnfspB3JhWhBUY6S1846wMqpV2Gf2i5TEHxsoPD5own2rGmvXU7qDGJvmq4SaNK7r6L",
+      "slot": 1022,
+      "step": "crank_liq_6_bob"
+    },
+    {
+      "compute_units": 127241,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4gtoMsR5bduwTHXmpEMUuiGGJutpbSMurKrgDa1bKrn3gPAfzHTEKaExee1jXJ2pswdM4DyoFLccVkGCzrYbsr1H",
+      "slot": 1024,
+      "step": "crank_liq_7_bob"
+    },
+    {
+      "compute_units": 127239,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "287a1fHVQ4ycQ7XPgJVJ6YqDrUg6NAvRPz5bZ9WBKNQd8QYFwYPYvFR4LqgGGNEdAVBseX6JjzSSke68WmbiEjpb",
+      "slot": 1026,
+      "step": "crank_liq_8_bob"
+    },
+    {
+      "compute_units": 127241,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2pa4NG9EUQD8XYaEFXUfCBxbor6F62u1ugTsWdXg53JKkZ6DGEskJhwT558NZy482LCtfoAqR494UtpcfzhArQBJ",
+      "slot": 1028,
+      "step": "crank_liq_9_bob"
+    },
+    {
+      "compute_units": 127243,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5UHimNHpaHsQFtfDFq5XX9vbH6GFCCDsj6jBq3NcSGkH8aa4J5rYdEzi7TNBYwfwLVNbs6j53rVB9bjy9aeK5qcz",
+      "slot": 1030,
+      "step": "crank_liq_10_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140279,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133558 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266292 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3a7zivP4xVn95t7bLMJkv79NfH7PtFn5YL3q1SmedqAohQLaEmyqtixe1Vo3KqQvrTrsXwa5cvbrC1nR6G92wtzt",
+      "slot": 1032,
+      "step": "repush_index_1.40_11"
+    },
+    {
+      "compute_units": 123550,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "H1XovLGc2NCdwyBTPw46p7fBV9j9UYNaamBtyqKiwZdTEeHFKXwAdkocammCTD77LVsK1bsgYWBk5Qh7qAJhW12",
+      "slot": 1033,
+      "step": "crank_liq_11_bob"
+    },
+    {
+      "compute_units": 127238,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5b4bJyRnL73ZNrd1zJ9KE8YKKzztTaNMek8t2ByXVy3k6aHyxowpQ9yfkpRmVYLV5haWrhfpSrct93abTpvdyTGN",
+      "slot": 1035,
+      "step": "crank_liq_12_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "45ecc5ePjgvU5NdyRMMK9ineGiAHGGG6rMcFc7hL5zXY7UVbFgXbZ8iYuP5aNX41v3ySPgtuTFfP4upBRqZd4oNV",
+      "slot": 1037,
+      "step": "crank_liq_13_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3S4yhRqpWv8HMdcJnMkU3CEt4Wgwb8jqCtZLH47rz58yECSz19tyrPZYWiRZedRUXYwNFSCG1mCLGGYbDLaiHcay",
+      "slot": 1039,
+      "step": "crank_liq_14_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2fD7giGHHwuchd5Jk88HiFKPb8HtEQeywPnBgVoeQXWqJDCfHGMCfUC9DzgWMv286gyt7EYCrpTEMkCeHxRjN68F",
+      "slot": 1041,
+      "step": "crank_liq_15_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "649oiW1USVssFgB398NobF7wwhx78fwfkw5ShXQTuDoNEtjNLribyNhfVaXWVRpyA1XHGTiYop3f9NBmk9xPfWtu",
+      "slot": 1043,
+      "step": "crank_liq_16_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140271,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133550 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266300 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "22BFv1kHZgnZ5TCxK6iRSipMvKNcGJM9cC41RHr5cszdkn7J63b1msAQ4RHYGSDn7gpuUh2vsq9XMnXy4LHKXX4J",
+      "slot": 1045,
+      "step": "repush_index_1.40_17"
+    },
+    {
+      "compute_units": 123540,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5A9S9fvQeNYMP6CyncuUVPeHcRsSbd2n3KF79ALSghzrFQffrQWeG7KrMgRYupCp4PEGVRCJL9yTvmffRyZdwjG3",
+      "slot": 1046,
+      "step": "crank_liq_17_bob"
+    },
+    {
+      "compute_units": 127237,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2yYHrqwspHobD3p6sdATJum3fUHQ9zxjZZ4X3yWdFrAx41P2S3HQeMC7iNMV54GCZ2G5tpsNwGVtYS2hEDDGp1DF",
+      "slot": 1048,
+      "step": "crank_liq_18_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3K92CzGMHhHjHjJGB2bi3yNJyN8p9HHeAywSK2PDNmfakGMrDNLdiYm6Zb7F2bwETPbgr2WQumzLSSjxmDDYBpwr",
+      "slot": 1050,
+      "step": "crank_liq_19_bob"
+    },
+    {
+      "compute_units": 127240,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4AWAuH1EZm9ULYXYEyP3BsLrp9spG19R9cFagaaGbWdwx9MLHxFztzhq2AtGmXapZYxhahZEsypTCo1FyhQcC3oF",
+      "slot": 1052,
+      "step": "crank_liq_20_bob"
+    },
+    {
+      "compute_units": 127245,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "8UsVU5pY5wLJkCTSJMx1hp2NxKjKjfzb3RVKMESvnTFySRKwLs67gDGjgpALePBn9JPH6XEkE9Uud9JHs9heF6Z",
+      "slot": 1054,
+      "step": "crank_liq_21_bob"
+    },
+    {
+      "compute_units": 127231,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5sgDUDtrrbdakwCuugzgPmpGNTwEfbcUtmGg8dPjARb9pSwSQx3qvJNKe6AGaRdMbJuaWAiHThKeKy47NSwmXHF",
+      "slot": 1056,
+      "step": "crank_liq_22_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140254,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133533 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266317 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "XA8YwyNAvtPgoJDLacbATb1rLoS5zZpvhS77uSCq5Jujxr7eh5C8Sv5G32Dviup7G2snXgLnHQUQUXHRRpQsPL6",
+      "slot": 1058,
+      "step": "repush_index_1.40_23"
+    },
+    {
+      "compute_units": 123547,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "ZGtMKaPDApGUYwE96qXhaDGaLYRGtXPGkiGAUZRQPKWrfMkivLfYkT11PRSveTipphzc2KCXJLTyVnQ8x6Cybif",
+      "slot": 1059,
+      "step": "crank_liq_23_bob"
+    },
+    {
+      "compute_units": 127236,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4dPjaS2ZTPqiKPSdp4nng1MCmRfoqQGWX4kLioxZ42z2qdBECogjLuYpBY3aFU7FdYmsKKBDFjcgKDqKcPfJUwe6",
+      "slot": 1061,
+      "step": "crank_liq_24_bob"
+    },
+    {
+      "compute_units": 127231,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5yX6JvKoBnxKrMJ7iCgqJsvH1vVLGSgAfmXR9VigF4hFX8fycncMRboxiSYSRM35o22qrGrPAv5aNAqLBG7ZEK9b",
+      "slot": 1063,
+      "step": "crank_liq_25_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4ZR22rF98DDFH395Bf8UefwogimQywCqpxUYQpFXgmztjYgsyR3vXSvRpFu8bfP6eE7sqT8Mwc32oSu7iRCTdxp8",
+      "slot": 1065,
+      "step": "crank_liq_26_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3e1EngFsjDzMYCPibEWgvvzMFgjVc27eKj3KZTq9gtnGc3RNZtqQoS5F8tdVvhaTUYECUzwZdYf9L83yzc21VdMp",
+      "slot": 1067,
+      "step": "crank_liq_27_bob"
+    },
+    {
+      "compute_units": 127225,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5YqH7n3GYc8JVjJFsLJJyBzEmwK1miMAGokgWoaQdGZZRHvUmaiDuMUAobkQXMYgxYef4jELx47A4qgSta9WzN82",
+      "slot": 1069,
+      "step": "crank_liq_28_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140254,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133533 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266317 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "kTZQCZUHbk83gZCEHZ3uaJcDdTbSezKgfSqKFPMhhxFeFLtSYvet8ohvArgoHm1mK2SzGdvzzwxCq69kuCedB6k",
+      "slot": 1071,
+      "step": "repush_index_1.40_29"
+    },
+    {
+      "compute_units": 123537,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Y3D8LzXCiwcJ19LFsuZWMdaw2tyWTpEcJkrmDHGyN7HaGRoqUv2WFYSQzRFy12UHX8dUH7J4cMwwyk8mVcNAifL",
+      "slot": 1072,
+      "step": "crank_liq_29_bob"
+    },
+    {
+      "compute_units": 127231,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "53XTsQtrS14TFxfbxTzNoCMRm679SF6wg1WJk4U7okATSxa6Zg7FY5PXGebvYBeaAGYj8SX9vnX1RCvu7rGGgggD",
+      "slot": 1074,
+      "step": "crank_liq_30_bob"
+    },
+    {
+      "compute_units": 127231,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3R2RQjNPUAF8PijdVPQVsiGpcBQMA1GsbHw4zvera5wfwHAPmoiu54vDtxhevWEq5NQKogjMPTsrHB61dkNDk3Zn",
+      "slot": 1076,
+      "step": "crank_liq_31_bob"
+    },
+    {
+      "compute_units": 127225,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "qEH44VvibiFx4rdvYLA1g51tdcghga3TQ8ngRKESoBruFGWRxn2LWRDv3W82TpQqMmncLCdXBaVSKwJxR6EvxaM",
+      "slot": 1078,
+      "step": "crank_liq_32_bob"
+    },
+    {
+      "compute_units": 127232,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5s4BbGaM2aeKgojH5pK7WMKFoFcBN3PR3574vpvtfc6QDEi27rFxZHWhYwuyxFS9cTFsZSD4gfeM6ktyHxJ3JN4x",
+      "slot": 1080,
+      "step": "crank_liq_33_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5gouaFSKuuysi39dnHb8i8qSzMRztB3pb2yKbXT2pGk35bsYqpMuc43kouhnPDupsgoLwqK5aouzyWZvaK7RgWjH",
+      "slot": 1082,
+      "step": "crank_liq_34_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140328,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133607 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266243 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5Bc1vbQoTjz6iXAySMfxAPa1hGKfnT9meMS4an54AHdnfpmtdogpJxV39swmi8hFPs3bjQCX6vyEoE1Ldn6veeBW",
+      "slot": 1084,
+      "step": "repush_index_1.40_35"
+    },
+    {
+      "compute_units": 123532,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3HSJZ2rgUUx8vR3h6ZQgN7NvE9mWU9z1cj1YhBQD7tKgrj2kE4UXUzMchXBSqYLwX7NBtfwMsXcUSWZX1zqLkdXB",
+      "slot": 1085,
+      "step": "crank_liq_35_bob"
+    },
+    {
+      "compute_units": 127240,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "265JDc1piXVTcKroJpxazNbsTMk3gYYiv11ii3bkzwRLaKFutjzCwMkwHgifjHEqHnPMkGQLBiQFLQSbPFhj1PbT",
+      "slot": 1087,
+      "step": "crank_liq_36_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4vaECMwVwCZNR6MgpRtYg6rCwT7xamUk6294BZT6Gb54AQuGRvawGG1eWekjZQTUQqHKmJTiGn97Rw85c2T8B7rV",
+      "slot": 1089,
+      "step": "crank_liq_37_bob"
+    },
+    {
+      "compute_units": 127239,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2v5NoEix1T1ZrQtJY5MzchDs27GafikbTFgNWuENoQggy4xy5msnxyPNwMQA9JiD4u2pbAtP5Ng43Lupe4QWftip",
+      "slot": 1091,
+      "step": "crank_liq_38_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5aDRWh5TdTkwiCwzZfjZJfdEV1kUQwCUC7efqEu9m5anCTbpncE5GyJGu3WpWopi13yPmUJjy9ghVvVW6kCRCj4S",
+      "slot": 1093,
+      "step": "crank_liq_39_bob"
+    },
+    {
+      "compute_units": 127237,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3MRzSDga1DbuPhNvrP27d41AnbSzUdqPiaQfJcwX54Mx827zFrsV1jCKXNVHVhjN2YazJQ747w1rD5CfzkVKehbE",
+      "slot": 1095,
+      "step": "crank_liq_40_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140347,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133626 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266224 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "23JmbFqU6FNvXx4VzsPYRpAt4bTVRRMExBeC7A3HB2Z8F6pjsPEQzQFe4Qm6tUDJzspgrS89kCZq9dy1kDwiCyjQ",
+      "slot": 1097,
+      "step": "repush_index_1.40_41"
+    },
+    {
+      "compute_units": 123540,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ggmYdDF3YCnev768Y7yVyYNXHLPm5zLtXFiJV2VHNUFy3wjWLL2C8aHAvLTfya5GjrHseGFx7Pdvao8rnvwKt94",
+      "slot": 1098,
+      "step": "crank_liq_41_bob"
+    },
+    {
+      "compute_units": 127242,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3cYeGjLPevVUP6BvQ3X1C5WnNkQ6pjv48vUmLFR9LyxjWyJDFajqPjTHQMM4ie2cj3TjPVDQfvfgz8oefoyJweDb",
+      "slot": 1100,
+      "step": "crank_liq_42_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "oewd8SSDEs1KH9iSdArdGmr45fDmoqTb7NF5t7hE2Jo1ML4gpgnwYCqTJeX9e98DCHBpaBY1ZfTJJgKMcKLfqhP",
+      "slot": 1102,
+      "step": "crank_liq_43_bob"
+    },
+    {
+      "compute_units": 127239,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4D9QqeR3jLdKzcjsZgKpKtEbX3ffkSvewyiSzijtDhLwCRynYFx29ZjFz7DFwrVScHgbGruNKGL4C7YGpQ53HrDJ",
+      "slot": 1104,
+      "step": "crank_liq_44_bob"
+    },
+    {
+      "compute_units": 127234,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5CrG9cZBmpNUf4Te4p4VHCGAL71VsZE8HUic4g4zXy9GZAjnEdd1rSFCRBiEjZkHMoMGqXQdiVk4y6aDpHWzRHHv",
+      "slot": 1106,
+      "step": "crank_liq_45_bob"
+    },
+    {
+      "compute_units": 127236,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5aoW2edhcEoqJ5pqhnjtyKj6RjTy3qRJVqzTprWPuQTucSubm8vSGdMw3XH1NdMet8FGwv4pFPWJo3T3TYfrB52V",
+      "slot": 1108,
+      "step": "crank_liq_46_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 107485,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 100763 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6572 of 1299087 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2BXNdmMtyb7GMKvgH3z5os4JJTCb4dstiPfLLpsgKYTFFZGvfrBS6CxCcu8dWmRDykjdn6GchWaWHuxPXWhGivXt",
+      "slot": 1110,
+      "step": "repush_index_1.40_47"
+    },
+    {
+      "compute_units": 122078,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4UHuh89hk7ujz3UPx2wG8SYQ8qnPBqdBQTgUNpVEB4vi9hZZPUhx9YcLQ89QksLusuTzT33ZDpk9QkBavSKZVhmN",
+      "slot": 1111,
+      "step": "crank_liq_47_bob"
+    },
+    {
+      "compute_units": 127239,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5MPPUen9zkun5rWE7rubTXtHnnWicEGfJMD7g9nmp1LQbEukZiDCWDquVTC8BBhkoc9bnnn55DCe1JipHcpYhnwj",
+      "slot": 1113,
+      "step": "crank_liq_48_bob"
+    },
+    {
+      "compute_units": 127226,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5o2LJ1JTNmUc9Ap94DPYWuefanwBE4HNSpKxSsDuvJ8j6GeyXwMG4WcU8nmiVNkHTrvH2fHWYxFVGnUCpm2A2Ru1",
+      "slot": 1115,
+      "step": "crank_liq_49_bob"
+    },
+    {
+      "compute_units": 127236,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5BaPaPQtkpZ7NoUZTsqQDEPSYZeZpr6g9LCRY5kqYt8zugKfv1DAkJy9JxpoY642W68akSCdxi8mvwyZJpcK8LJi",
+      "slot": 1117,
+      "step": "crank_liq_50_bob"
+    },
+    {
+      "compute_units": 127231,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4DAzERY2tUoqKgS6RW5QzawzRyYK69u5E2XyNgwwNPqbi2NJkzgi1PoNbXzEEDDYvUAGSpJJtYX62Mgo6xgnXfxW",
+      "slot": 1119,
+      "step": "crank_liq_51_bob"
+    },
+    {
+      "compute_units": 127235,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3cEQkuwneT5ewfP2fgojyrXc8w6A2e74HeLvetVdU6oPtDmgRdQ9RHGaxjwzbJTbvksBrPZF8j619WHZFsprSR8s",
+      "slot": 1121,
+      "step": "crank_liq_52_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140453,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133732 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266118 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "cxUV6Yb7zN1j9ppQyK1nNYGbj5JFHmbMf8EcNtRWqzrzMLiyvV7gaoXkdpw3LCsBKDUvc5MrtbFW7xiSHGDVMYq",
+      "slot": 1123,
+      "step": "repush_index_1.40_53"
+    },
+    {
+      "compute_units": 123543,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "25HvYZHoLp7isd9WUbv5tjAjTHzuAxFsG3WfJ7gzqPgLSQBXvhcpigSxm71kDkcAUBXswgjyj3kxFDuTQJkYHKwv",
+      "slot": 1124,
+      "step": "crank_liq_53_bob"
+    },
+    {
+      "compute_units": 127235,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Gnxf4j4aNsEi9pv9ZjoHR2xyTNDq7gBQxPu2ipNenXWCejYnQSwtdUSqUKfU3gKnTxUw1SpnZ6bsvsxAsU6GRmm",
+      "slot": 1126,
+      "step": "crank_liq_54_bob"
+    },
+    {
+      "compute_units": 127233,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4Un2CbvDvhEgq9dgP5G23pQkm6qJSKph2HwWRejV36oYgq52zkrhWvbqz6Sm4iqJDuskLzyu7nEmTGsppADKb7Lp",
+      "slot": 1128,
+      "step": "crank_liq_55_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "MLPzx2R1sdb4y5BocoCrwFeGQL3cQydbobVSKzySJn7wA4yofjoMbaBEYjoFEUWx9AQcBbuGAm7Z4Ps3BbmPYWf",
+      "slot": 1130,
+      "step": "crank_liq_56_bob"
+    },
+    {
+      "compute_units": 127222,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3gKhq3pp3CzE96nZBZM4dQPqmTotxdwkP5GSBjUwEvi2fKThJreMSVxsGx1paGinqFHcN9HAPTMUtxiVgCs9Pc7",
+      "slot": 1132,
+      "step": "crank_liq_57_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ZqNWSYFJTkELyJWFmAEzmHmhcfnpgzFXAkmWGGYRUDsPPkVfGhAgBqGwyZaA6V5qM3GaLduQusNZV8eCKcvaQ2t",
+      "slot": 1134,
+      "step": "crank_liq_58_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140265,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133544 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266306 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "4fXFFDyVMiRopGQestbGMsKg3UWXQAY9RVei3dGm8ZJPzrwBF97cdYBSwQAAEDve8wLfiSXr6cyHDHo1BifMsJog",
+      "slot": 1136,
+      "step": "repush_index_1.40_59"
+    },
+    {
+      "compute_units": 123533,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2hkuvab14K3JP6ZDr6w1NMKuUPa7BPP39TScZQCy2Re4YM1N4j7z8RqDH5LEcZiixUmmb7vr4Wq4AnZH8X9dbrME",
+      "slot": 1137,
+      "step": "crank_liq_59_bob"
+    },
+    {
+      "compute_units": 127227,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5THJvGJMfnLT17Gz86EWfPrj87zDSNHXU69YzKXGUs5Psnb398AkpXWoQf9hCoocivRpWmVWEccATj8Lh3egsGv9",
+      "slot": 1139,
+      "step": "crank_liq_60_bob"
+    },
+    {
+      "compute_units": 127228,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2yJ3MxUr3f8mG2AXm3no1QQy6aCnSbUav5mCSZu2NZiZuVgpJkxnj2Kcqt9AkoBEdCvcDEduyZvfvoA5mh8Tj26w",
+      "slot": 1141,
+      "step": "crank_liq_61_bob"
+    },
+    {
+      "compute_units": 127216,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2LbDwBNKZ5prqkKECUHC5LcFV3vZHKH6iV7cDNXQh6CS5FE2QMzKQXiYCZBQKX3mxwuqjmmhNZbchMY9GPVgGNkH",
+      "slot": 1143,
+      "step": "crank_liq_62_bob"
+    },
+    {
+      "compute_units": 127219,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "67APCCzLE1BCvipf1VTawVbkB2eq6FqWsGZ8wruSnsrMi6ZDdFfE1U1V88dYaXtQZCA3DmCwWL4iVZ2z53VDq2am",
+      "slot": 1145,
+      "step": "crank_liq_63_bob"
+    },
+    {
+      "compute_units": 127223,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4st6XYGHE92WyNwaGofSFqmX6m2kf7AGtSTsPkgSwoMEGs2oGtEYeLYs9YCs6zRL7GZruJaUM4PYkmuPf9WYuKda",
+      "slot": 1147,
+      "step": "crank_liq_64_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140249,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133528 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6571 of 1266322 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "4V3jLsPk2885MPD8h8f29cXcA43sBdZPLxJdi9dPBaVT6JFSC9rFbBMnpobYX7pgTrANqiJDzqJsfmM8V5rcuzmT",
+      "slot": 1149,
+      "step": "repush_index_1.40_65"
+    },
+    {
+      "compute_units": 123529,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "57WoqAUWNkkre9U1aF81TvUgGdeQ9yX63r3Uh7UJKExy8Fymyexteshnn6E3Vk1m4REV1Tz8PmLRBUFs45S9M5HN",
+      "slot": 1150,
+      "step": "crank_liq_65_bob"
+    },
+    {
+      "compute_units": 127232,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2zfQM3qXYKWqA8YEpYVWrHdybCXAx5VEdwGBE9Xe9VCkCstr6cC971QRzFVZsCtm1iHsWNWMidVb3Hmh3VU126QQ",
+      "slot": 1152,
+      "step": "crank_liq_66_bob"
+    },
+    {
+      "compute_units": 127229,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3rurakPJwZXgTkUDXBxyqDc8U3CjEFAfiw1yRBgzjChpoeARZMQ2zWYX8bwbzXKqS1WLRbJn2JLRJ4e8jBuXRNBq",
+      "slot": 1154,
+      "step": "crank_liq_67_bob"
+    },
+    {
+      "compute_units": 127222,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "q5vgS84eYfw6mTKTpGqtPqD5wGN7QDK5uYCfXyXw5RBucBkcXdkpHdQ4nDLKrDeaZavxbDcaod6E8C8odeQ2znV",
+      "slot": 1156,
+      "step": "crank_liq_68_bob"
+    },
+    {
+      "compute_units": 127221,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3UuDtxVJwCxyhWf5uKBXYFdc5BLdm5pTmuiMZc3KiCGRHfYbhBEntPYPyQ6D2oj1wv4RMVULXdfaRjoeAhHt4xPg",
+      "slot": 1158,
+      "step": "crank_liq_69_bob"
+    },
+    {
+      "compute_units": 127221,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Tvtp1JnsLB6NC6iv3dZB9LP5XJPwLPbNAeX43EwPq5XzaTZYKBSSo85ZFW46MkxxsFAHmvU7KvyG9Q3caeF1sQD",
+      "slot": 1160,
+      "step": "crank_liq_70_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140969,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 134059 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6760 of 1265791 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "MkWXmTFU18iF6ymT6UvifBLx2RUubUdtPTqsg2WruN6yzfbTXx12Cu8Ukrc3VyaN6o6Xe6c4q5tbkXc18PxnuDA",
+      "slot": 1162,
+      "step": "repush_index_1.40_71"
+    },
+    {
+      "compute_units": 123962,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "WyEBbugL41jnN6R9GkVHji68QpWLXuqXjccPzxGiKBNT3kqvKSmXyB65MpBsmDXkje8pWNW4zYwhCLXFjgCTabN",
+      "slot": 1163,
+      "step": "crank_liq_71_bob"
+    },
+    {
+      "compute_units": 127656,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "ZdjpTZqCr5yMF5kceBx3DyFhFe4Q9bhqG45rpxhmgVs4qMjRg3Uxrrsa1dchVeNeQ8KrDbpb32X4AkTWq8F9QyQ",
+      "slot": 1165,
+      "step": "crank_liq_72_bob"
+    },
+    {
+      "compute_units": 127658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4huDK9Pqy6QxFVxiUUiakREg7kUniRp8Di2PQ8Tp5SYYjsxgKdhheY7FsHDD424NhCoWb8FWYHhFJHF5oFxdicxP",
+      "slot": 1167,
+      "step": "crank_liq_73_bob"
+    },
+    {
+      "compute_units": 127656,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5JDmvoCZN4X6yLm2dLgKqwe6GdhT1Z8pY8pvxZsM577uCyEK6PTVVYmuFo4rc6XPwpFsfb1PH8pFFFpygqESCpoY",
+      "slot": 1169,
+      "step": "crank_liq_74_bob"
+    },
+    {
+      "compute_units": 127657,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5yJD5jAVQhM66Z31XCtfs188CKuqKewWAdGBmbf4tQaDCDgJ3kGj7r8ZunnvfsRU5uUzGbvxaa9dBYpvG7HKWak1",
+      "slot": 1171,
+      "step": "crank_liq_75_bob"
+    },
+    {
+      "compute_units": 127662,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "255L9WgQst91fF4g6E5LXZpnM8abCsRZsNubrPFdJJB67mN7qckGj3kuzaFXLDdHUFYNSFUXUwFG72xxzK4hTjjt",
+      "slot": 1173,
+      "step": "crank_liq_76_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140925,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 134004 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6771 of 1265846 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3cPPrQ31esFUmzrA144vDfmSNXgsFjXBmL92fktHXmLMKszrtDNNf6nM15ntpm7LRRwtJKVMJ76iNscVDSKiiJKN",
+      "slot": 1175,
+      "step": "repush_index_1.40_77"
+    },
+    {
+      "compute_units": 123968,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "HD6qLYZronLnssNza7oEzUGEK5mZwrM4b2BjGSRSRJeCm64jQqRN5Da2W6tZyzadnWXmMKCniJLSnHyPNkEpp1Y",
+      "slot": 1176,
+      "step": "crank_liq_77_bob"
+    },
+    {
+      "compute_units": 127658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "1r4ZofR7Hs1B4WRe9GJ4i1nPG2TCbnZ3siuGJga1GjfJPtFZBxURAYMdE5MhSMM6fgBcVbAZ511VgNtSN8ZLKsU",
+      "slot": 1178,
+      "step": "crank_liq_78_bob"
+    },
+    {
+      "compute_units": 127662,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5TR9mwZmTA5rujXMmXEWroXMHEUtkZo2wNgjjgJ4RyCjaHEpgteHCNaFNqjspdbmBs9j6PVY8wGjRy2x6vFomSKu",
+      "slot": 1180,
+      "step": "crank_liq_79_bob"
+    },
+    {
+      "compute_units": 127660,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4AvPthNP5FLAmuHKTzDn96rF1j94f2sr7WuweEQF4Fg7Ts6QdY7ASWKSJy5vp3NkLNZXmaLK672UPCtiV45FYFmb",
+      "slot": 1182,
+      "step": "crank_liq_80_bob"
+    },
+    {
+      "compute_units": 127652,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "yiviSEhUPBFA47v79eWqyNR1unMmcKVVAE2tfQy4LSdvzouGgdemZo7sWZG3UEn482qgc1SHzXXM7eEiJC5JCqJ",
+      "slot": 1184,
+      "step": "crank_liq_81_bob"
+    },
+    {
+      "compute_units": 127658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4sYo3zTuAWXb63da5LjeuTfqkr8E8U1iCC1xzrG4GsoRDyAjhYfvwyG2BVpedq5Cqctc51jEzXGnHxpTQN1oM9Ev",
+      "slot": 1186,
+      "step": "crank_liq_82_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140855,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 134007 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265843 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "4quZ2wCBD7yRqVGeDfLemXajHM7gqGSnsypA1NmC5riUPJqQL7phJa9MVxMG2w88TrdRwZa13imfevboiDeFeK6P",
+      "slot": 1188,
+      "step": "repush_index_1.40_83"
+    },
+    {
+      "compute_units": 123965,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "hoKX3JyNXSnEW6hErHKoBTMZZbuN5RBJ6MbfE48svJeS494NE41CwXoPSaeAZab2UD9sZwQFnX3hbyLVBZJLbHY",
+      "slot": 1189,
+      "step": "crank_liq_83_bob"
+    },
+    {
+      "compute_units": 127664,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4QuxJ6btgbZyTnFcfojc9WBhBXdCFRjA3aK5bBBNxMJHpgA3BBtnYBqFe4aJ73LEVsNRGtRivGXL8oSvNmeF8xp9",
+      "slot": 1191,
+      "step": "crank_liq_84_bob"
+    },
+    {
+      "compute_units": 127673,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Yt67ux47FdbpGkyPHbdxnTwDHXqdQUaiiFuB9pfxbixUoidCzhsJQwb9itm2sb4wr2FKpZxRHwqg7NmME9h9Raq",
+      "slot": 1193,
+      "step": "crank_liq_85_bob"
+    },
+    {
+      "compute_units": 127657,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "51ys6aQsEVQetktXK1bnUZbBvVsNrU6wjmughaH1nqms8juyws264sytg99ymT87ZPLzCBJsyu7hx4WfvpDEsN8e",
+      "slot": 1195,
+      "step": "crank_liq_86_bob"
+    },
+    {
+      "compute_units": 127664,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2LqF1EjQU7Tf8LBAqACYErSoBJoLWeo2uZJVbiMZjrAxVRZb4YKAvaK2RJY9jAa6ewWY5hqSFRY4HeERWrtPMv7S",
+      "slot": 1197,
+      "step": "crank_liq_87_bob"
+    },
+    {
+      "compute_units": 127656,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3SWm6qKN8qWM2tTrN7uoMbkBSJVji9NKGQehqDwYf8q6q4FeevSqYyU3SUyCeKYd9zSA6UP1SBVVSti9KmZkfYmK",
+      "slot": 1199,
+      "step": "crank_liq_88_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140869,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 134021 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265829 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5MH6qNTyK9sfHPLrWKXqxNfZ537naNREnLkdBKDiXvQiF6meV7cCqHpMFZ3UxxzL4sCfaMSyDSc7CqpfTdPeva1A",
+      "slot": 1201,
+      "step": "repush_index_1.40_89"
+    },
+    {
+      "compute_units": 123956,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4JFD3xFeGmJQTfTQYQhNBccA8kZ7LP7ZsgfsXcFAMc664T8odnZH92u4driDdifCopoLVgBgbFES721Wb3Q2Bayt",
+      "slot": 1202,
+      "step": "crank_liq_89_bob"
+    },
+    {
+      "compute_units": 127652,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2vKFC3uBC4t4MrA6ovpCA3tFXiMVsE33vmb3wcCkTviDXeT1YbMPeejLoJKgJQ1m2LzjUQcSE6W6BS5JPX3Rw82d",
+      "slot": 1204,
+      "step": "crank_liq_90_bob"
+    },
+    {
+      "compute_units": 127658,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2rPvH5JAmsv6PjYfyw3BBSLgMDowzdtFKStP7BYPi8ZSM9YvxpQN3yCm6yqHwm439RLv5yBsiG3qiV79aXwsNvwt",
+      "slot": 1206,
+      "step": "crank_liq_91_bob"
+    },
+    {
+      "compute_units": 127655,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3mdKibyUzfPUgdQFpCa3nFxAaAhXAj6RTh5kaaTnxyeRSVNrpKPYsz9xwSr72o5xEzbZ1BhPUCtf8U5YAyK8obNY",
+      "slot": 1208,
+      "step": "crank_liq_92_bob"
+    },
+    {
+      "compute_units": 127669,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "HibL8qmc6cegJyUkxXTEDuPbxfFt7oycznMmYp1gTJDaVsbLRaTMeGigdcPJ9XZ9FaQU9ovp9zvUQRjd5edS5rM",
+      "slot": 1210,
+      "step": "crank_liq_93_bob"
+    },
+    {
+      "compute_units": 142257,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5qXPep3iobKxyb6TXtN6SvPhPSFafGZ6rafFtKwa4mUUxi1CC8fmvQVtiTeodSpFW4a1s66tBV3Frtr4AKismoz9",
+      "slot": 1212,
+      "step": "crank_liq_94_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140790,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133942 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265908 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5ts2Bz2R6RYHWHyLnc1RDhNJ5cEqoGQ3cFNWY7gueD9m4cHz6vzAzA8RZV5MANA7iUBUtoECHot9xFjTo7QhDR2t",
+      "slot": 1214,
+      "step": "repush_index_1.40_95"
+    },
+    {
+      "compute_units": 124063,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4fregV8X3ZzfrnM8zuwTjRELPjr9UAMasRJpFMdgDSV13udoorVWXDn7S6yzqGJEwh2159ZQpeVMkUCGYXZiaTtQ",
+      "slot": 1215,
+      "step": "crank_liq_95_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5UWNfzi3Ne9RYEpMeZjt4yqDhYR7xNE5gbSLJeby5tvMHGRT1hjq6S67X7Po3hKF38ZvNyBo2wwhzBVNsgoSDHyZ",
+      "slot": 1217,
+      "step": "crank_liq_96_bob"
+    },
+    {
+      "compute_units": 108466,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3E7F6ibc1gykazDuMwjCnxxHsyNF9hmfUj5EWjGB63nKH22XvbRqVdozYeNnBRcHntBCxzDEmc1QLxvSCViJdwjT",
+      "slot": 1219,
+      "step": "crank_liq_97_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3AGEaqU2BJSWd5t8VETZBWGrSVME7vkonAyeG9cgDL5KBYHJPAzfHkiWacBTZJ5kypVZ7NYrtNSXA9su7jxAFbWK",
+      "slot": 1221,
+      "step": "crank_liq_98_bob"
+    },
+    {
+      "compute_units": 108466,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "dnbJSJbyMrWK8Rkka73rVuC1mG8zMQBNimCWi78RbFKmoXCSgGZ9vw8dwvFTVJ2yCWuA5DThAhykGMUWse9fCgK",
+      "slot": 1223,
+      "step": "crank_liq_99_bob"
+    },
+    {
+      "compute_units": 108465,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "44Gq367RYJKbgnPGitsMC3eoJSHaL9W9FECNgAbwhw76ws7fDU9a2y88cjEHDw7rUA1SedbRLzENScSfQMMBRW5",
+      "slot": 1225,
+      "step": "crank_liq_100_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140808,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133960 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265890 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "JXQNKHaqK7DDDN1HqsxLi7yGEKaBi2GToioJsrm6ddAJMdv4UEqjFBLkikz4pxgM7ERKQMLhzRQEnMWJPvFjtUi",
+      "slot": 1227,
+      "step": "repush_index_1.40_101"
+    },
+    {
+      "compute_units": 104773,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "46ic8juKF8MXH3xb5j6e3hDpkquZyLTfeDAh1NiGeFpf4GDN7NS2v97PLLQTiEfyLRDAvWeNHh7Uu65VwaPuperb",
+      "slot": 1228,
+      "step": "crank_liq_101_bob"
+    },
+    {
+      "compute_units": 108466,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ewBEvbAwmJoaJtMVRQcu3ZscXVd8acraj3mBwBA4Cs9TJ1gPEtHt7pke22tdA3ZtzDGjbR9T4jMc1a3tAujVvFk",
+      "slot": 1230,
+      "step": "crank_liq_102_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3k9iLuf34XmRYJBP6SYMGaXxkGwXVuPPG8KSdjxWf5n8cAjYqkPSme38hN13oGcQfW5fPbyW8X4DNseBhKsdTFcM",
+      "slot": 1232,
+      "step": "crank_liq_103_bob"
+    },
+    {
+      "compute_units": 108468,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2gnKxLPwcWDcH3jy9ZrdMZjfQsrXTQECZJAcLfPMYsw7Hb41dqA5fYRZVoU1BfTjWmGmCq6ySqud6Bgap1RbMcnq",
+      "slot": 1234,
+      "step": "crank_liq_104_bob"
+    },
+    {
+      "compute_units": 108465,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5fNqeLoZjkBpR8wFcV23nUzPnee2Xgx5uvvyTMyympSgXgYENWaPUWketAevCK3nrnTpg2nHVGEWT3tK4CiUPf3z",
+      "slot": 1236,
+      "step": "crank_liq_105_bob"
+    },
+    {
+      "compute_units": 108465,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "dS6XXQ76eVYuxs4oiNkUrWqiTmtdvgoKqX76GRCM5KAicfhURdS3SKtsRgVZ8iKUFDGxjawSuXhNXfjyqP5vz8g",
+      "slot": 1238,
+      "step": "crank_liq_106_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140808,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133960 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265890 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3x1fT7KmtMcftU7akde22hkNc3VhmmKnoLhEwVbUM3wptT6X4sqDuT354MkDGYLWaZxZ1xpqYgdZYbxHg3nXTgeM",
+      "slot": 1240,
+      "step": "repush_index_1.40_107"
+    },
+    {
+      "compute_units": 104773,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "65yGLQSN1zZY2KxBZ3gpyA5qKe7E4Ur1XaP7U8Scw49z7mhMijGkmKZdxF8xWM4FRWqQ7sNRFuv75FerpbaPMimk",
+      "slot": 1241,
+      "step": "crank_liq_107_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4HLGEYoxgc7F7xC1LBZEDinaxXvp4PdFHt8sPFZhTwSgLY9NVmhPuKztv7qgjEAWaVkauKc9tGdNakLKETcDiPbn",
+      "slot": 1243,
+      "step": "crank_liq_108_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "xFWXhVLHGcAsg8RQnFUMcQQLkhZPx4npVfwPw31n3SKTSVcCincgTCcccYTiqEiLQ88KAJBzmdb8o9YzGpJfy3G",
+      "slot": 1245,
+      "step": "crank_liq_109_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5hFcokjxpitmUWp6mRyY5W2afn3gqz4EEuFa9V3FUv6FW16tKWZvAY7rvV9shQpJux3PeKa92pqupH66CP4eAYcm",
+      "slot": 1247,
+      "step": "crank_liq_110_bob"
+    },
+    {
+      "compute_units": 108470,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2yk7YW4xqXN6sVPtmZVjheV97qJy3wPtGteKwnMahEDuyt6ubeRD52T7F4EtvMqoVR6XgLiHmqwTk49BvPDeTcAq",
+      "slot": 1249,
+      "step": "crank_liq_111_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "59AFrT8sQKWW62JSWDBRMDJwCLPnRFFuy6q1H8uCex153zhagi9kEpQ7iPHN2DMETDgsfPtQRwVfaid5WEpkeBmM",
+      "slot": 1251,
+      "step": "crank_liq_112_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140811,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133963 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265887 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "3eAWs2am7eCBnfqg7wBux2TwJBe41USGMjA3V4n9VMAqeLthQc2S8QiXjrRMJ24k9jXVe4zVfCg3z1zx4oEKMJKw",
+      "slot": 1253,
+      "step": "repush_index_1.40_113"
+    },
+    {
+      "compute_units": 104775,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3EGzLbHKtrcuABzZkHo7SmHbB9tyHCpXFMgZnQyzGqBNigrrD5C2D5CPYRBwzXxyPmYgUDQ1Gu7xu18qP96tWsYf",
+      "slot": 1254,
+      "step": "crank_liq_113_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5KDyFpPPLHi9knCVweKxWv5KSxtTKFKEbx3CKH4WvahhKVScW7MfHnZmQLGjgc8RAf3h4QPHu2CrEvhyydu5RpNe",
+      "slot": 1256,
+      "step": "crank_liq_114_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Ptsu91cLCxGHr7Pd6gqb4ED7PL1qGLrrcHED97DMrop1k9DtVwKHq8kHwGXQ2tpRiUZTM8CQC3QjZsfMzWgwN97",
+      "slot": 1258,
+      "step": "crank_liq_115_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "32FXGGFAo3KTStQaLT7sqoHGBTN1UHTfBkY84Q2tvtdA9GpTjRCpJK2s3Kj9UyLWiVTnLcDhprAjKve2aLYCF9we",
+      "slot": 1260,
+      "step": "crank_liq_116_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "468WnzwTMPsHg7UyPF3Ziw3EiYGsD3Taxx6ANiwXs2PYiiaQVSo7omtergKvkK9XBWKynfMZjgdVaZv8f3PTue4h",
+      "slot": 1262,
+      "step": "crank_liq_117_bob"
+    },
+    {
+      "compute_units": 108471,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ckxYeVspsfLPrmixq3eSWAZRWnq6KHJq5doFUbJSQ6HLCMz7GqpR3eUMbHbzy6N5762rc51PsyU9sjuZorv5jzn",
+      "slot": 1264,
+      "step": "crank_liq_118_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140809,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133961 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265889 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "5Pk7DRLvDQNYaEdPchnbFNG1BmfUrH7sSoTtWvqo4qDWgGzPmeetdH2dmxDQZgxfTRfT1DXSyaUZrmYMss9qSpTa",
+      "slot": 1266,
+      "step": "repush_index_1.40_119"
+    },
+    {
+      "compute_units": 104777,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5yri1zCPckX2fSXhauLg3bjQiCJ9MfzdgB7aZ8LGRz6rQMFNMenG3DFPdJvgzEK9DTsYMm9No8ZHDc76mbNScWFZ",
+      "slot": 1267,
+      "step": "crank_liq_119_bob"
+    },
+    {
+      "compute_units": 108468,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "51FUdWJBqBKr4MuUg9v5XyDau4SYWYHdjU12vHp8q1w8JH2d4F57Ebw1J9gGeSvB9CWbWSmYsCPPEQS433NprCwB",
+      "slot": 1269,
+      "step": "crank_liq_120_bob"
+    },
+    {
+      "compute_units": 108470,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4LdRVvdkLj59JSRX1Jw9jWspth11YMrEy7fcFQY5hR1NoXG4WWQPZUA3L3A4abKQ8zydp36ugtSo8xw7hqJqty7t",
+      "slot": 1271,
+      "step": "crank_liq_121_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4RscBnjqbbiMFmZrJXygmpcaezVTemA5Am4DF1YrRq648WtGftLcjk6SmNrBKTP4a3ChtaXusf2JpcGuFH2tVpYu",
+      "slot": 1273,
+      "step": "crank_liq_122_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "426rMNM5rM5q2TSSs3jsTk9WBL1ELRAv2SWcUXr19SkZr5oRFwMXBGfxXzQfN14g6kk9SoVWob1G5xC51W24gdfx",
+      "slot": 1275,
+      "step": "crank_liq_123_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2ncVZPRjVA41NmiCg1XLxXNqzSmWcr4HHrEfUH8aGpPUKrzcYRk3KUipH8AVDaj31ugXp3MoukRNvdSrGHZvahLc",
+      "slot": 1277,
+      "step": "crank_liq_124_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140810,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133962 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265888 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2iUutPQbumDZ4RfF565EUTdZMnb6kUMRj5fqDSHPLWwHWsgQ3c1jApW4VxexZH9Csd6dEaANQ9QQUn6C4GN9vwa",
+      "slot": 1279,
+      "step": "repush_index_1.40_125"
+    },
+    {
+      "compute_units": 104776,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "35r9f2VCdsyGDsqKVhz2BcbuAsGARQ35LjpKCVaqbwsRuTxEa5JKwnTp242budYEnXNUvc5tBMeczuh6itTjbqHu",
+      "slot": 1280,
+      "step": "crank_liq_125_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3rBePQNwxTnTqwnG8YoQ2y81BQCkQkvfgEFQW4hrMqzHBjKmZ4976c3ctbbDN3TC7EygpxhSvhwSqcbJvSSFqg4R",
+      "slot": 1282,
+      "step": "crank_liq_126_bob"
+    },
+    {
+      "compute_units": 108470,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3ZBdGhnK6KTNsfWbFT4VxEh9gED6TFa2LFa1rGX36byuFppHRxbABBiZWLekVP5irTysEPQcTgqAjz3ZbHUqGfR1",
+      "slot": 1284,
+      "step": "crank_liq_127_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "orZ2RniGi2XZnvonaRg7yTvsNnkcQLQqbw2LaAQo63ryaxirggFK3atsXQ7Ejyoszb9fpbQmVRGHRExbc3XFG9H",
+      "slot": 1286,
+      "step": "crank_liq_128_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4mHGpMQWH6dbZvBxcVvE86jmSyMswBZ6Vynizhj6UR7fUUCS3J4oeM5wFFD2cg4xtUgroAGRMJwpYLwxxj1upSc1",
+      "slot": 1288,
+      "step": "crank_liq_129_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3PYdis1XmCgxFKK24Uq7VLmkf6vZry59BHDwSf8oNS8v2pShb1Xamyrz6kqGXaVTtjW14QocAAGkuqysNGhTnSjV",
+      "slot": 1290,
+      "step": "crank_liq_130_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140812,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133964 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265886 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2wWeXxjByvuNZmvAnUc6YFFiUCYMqPdwpX8958ZoMcL8jjpcd1VHba7Ks4AyrVVusFFwoNmdMST7FkwWX4KDQuLJ",
+      "slot": 1292,
+      "step": "repush_index_1.40_131"
+    },
+    {
+      "compute_units": 104775,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3Am3oWQqUwfeDRGKUGSwueypJ27brz4q3EqoXWpoNLaczZVG9cUXASG9BHrSx3fVoCixFPrrbPdpq2si7rjCHqaT",
+      "slot": 1293,
+      "step": "crank_liq_131_bob"
+    },
+    {
+      "compute_units": 108468,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "5ZJzTBSRvdcHu9HkkiRfBkvf7gUt9hNHy1Q65oWQ9MhUF1JQu7kY5yiKWZFaD57vGwaZuamvFnB9K1jkbVwp3hsL",
+      "slot": 1295,
+      "step": "crank_liq_132_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "7xVsbaNVZB8rR1ZxhjmaKV7UiDZPso7fzfURdN1NUj4RhcnmYGwvaHfe2WCAb49jKKzLUniGTY5j2zQLmhnxS3e",
+      "slot": 1297,
+      "step": "crank_liq_133_bob"
+    },
+    {
+      "compute_units": 108467,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "23RsfL6grF5uMbtULpgV1ap3cRuzVAxaYMkAmEserM1z9X6e8cYWuFDN9v76a4RsiLxoJ8Nh8FFeodSKhLi33EsB",
+      "slot": 1299,
+      "step": "crank_liq_134_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4wLnm3dcEUEtUCZGDyVrB63LNXYkS63fmnG1PAyVHFAXvzFkvtXf9dAxoB2otHHjJDBVrJGDPBjpnkJz2g2ztWek",
+      "slot": 1301,
+      "step": "crank_liq_135_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2QYqXEQBmUqDngtuVP43KXWWbmRGd1AVkXfpt6VoTaJqw1jXJwD4egS9Q97RnA5Zk4VudmdMdRybAHns9forqX15",
+      "slot": 1303,
+      "step": "crank_liq_136_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 140807,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 133959 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6698 of 1265891 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "63jBtMxdtqJow289drknwu1vP1pWrJbxx14nWkfPV4DwE7XtXRmzebjvcnnAgzH71ENnGF7ZkgWHTHhttpyGJHkr",
+      "slot": 1305,
+      "step": "repush_index_1.40_137"
+    },
+    {
+      "compute_units": 104777,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "55xgGhhw7RUdwMiW36NRsA7tVsL9NHTdZLtJkYXyT9A6xy7y9yfSuvMHFhcKC3iKLxJdkBA5N9FALJJ2813XyMHr",
+      "slot": 1306,
+      "step": "crank_liq_137_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4rwZXyUqsQ4nc3d2HiMHGz5BdsTuna2H5vwae4iEQYjvqS4PgwBaahchEeYHmKNZB4XAQBiXW7RKpwvyvjZ9cNvW",
+      "slot": 1308,
+      "step": "crank_liq_138_bob"
+    },
+    {
+      "compute_units": 108470,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3mkcKzmPQuXzNoXwWs9DZgYbU2WGL2Ch3nPdK8h4JWdcdTT8nDFSCw7mXpnHWkbdcYDzFAJn7FQHNUs97DvN61pe",
+      "slot": 1310,
+      "step": "crank_liq_139_bob"
+    },
+    {
+      "compute_units": 108470,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2o3tP6LWLHoA4TEW5Z7mnjkJ5SZovxJNbCodRzqApBsZWQGe1ANWv3Yyj5oPGGFhGnVojbbggE5AZnm4uSSkugq2",
+      "slot": 1312,
+      "step": "crank_liq_140_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "KbiwJoiCgnHrXgmcmkpvnWwbhstXyPK1JztmyshfGyT4wsaEyBGpFnt9t8VpW35Jo8fKXRUfkemi1zvTNgZFwae",
+      "slot": 1314,
+      "step": "crank_liq_141_bob"
+    },
+    {
+      "compute_units": 108469,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3cNz5xvXcNwf5an7HMhZzkL49aZK1QusSZoZ7dwyscfk3t1v8QnagFbF9MjjH4cfVoP4LcEQxSGgKfPCES1xX4fc",
+      "slot": 1316,
+      "step": "crank_liq_142_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 107927,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 101078 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6699 of 1298772 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2XuG5icC1RUAAWxkWy3x8wuangnLaDS1KmgM4NvRAu1qtTBm8WoJFnRFUnuQF1shwq7QgeseLirb75Z4RgPCmetp",
+      "slot": 1318,
+      "step": "repush_index_1.40_143"
+    },
+    {
+      "compute_units": 104127,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4UKaUrjjYVJwN1LFMb7ZDypRD9xJWvbJyTEvUe3YdhiRvVDLRiLHWds3c4haijHu8FTdtK7Mp33hpufZ1qdn8H79",
+      "slot": 1319,
+      "step": "crank_liq_143_bob"
+    },
+    {
+      "compute_units": 107816,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4wzSE2neM8d2XhXcdaPvR8ypmowGHWdx6CX6kn1knE9jaxd9LKaEEZb7eb4B529fJ95SsXpSb4zXK8b7g2RbRuvP",
+      "slot": 1321,
+      "step": "crank_liq_144_bob"
+    },
+    {
+      "compute_units": 107816,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2mfHw1MjnkZLeWixTssaDbsB22aiF8JLXyBNnrxGgsBsQZmHDZE4jqUk2g4gq1chz5i6tceTrWq4QRfPD4EHQPLm",
+      "slot": 1323,
+      "step": "crank_liq_145_bob"
+    },
+    {
+      "compute_units": 107819,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "37yQ7U5nNEaFetDCQf2zMfJ85GBxCs1xhTA4CFaf8QskyWRtEejNXn4c2uLpqDqTbDodS8EK797URvyipCfbY9Xi",
+      "slot": 1325,
+      "step": "crank_liq_146_bob"
+    },
+    {
+      "compute_units": 107817,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "tnbWwevZ45f4NP7uaMNDoNeP8SXPHRS7A5HDzt6E15HhrsrNAiBoKkjQeufvT4HQVhjjxL7xkQWpDCRPGv8WBpY",
+      "slot": 1327,
+      "step": "crank_liq_147_bob"
+    },
+    {
+      "compute_units": 107819,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2CZPMMZszuF2JEoR26payn5HdCKvdiAXRTwjdcgaucv8HteHbjRKDv56xfrsAtHcXpE2VCT949YRnDcvMRe1vWm",
+      "slot": 1329,
+      "step": "crank_liq_148_bob"
+    },
+    {
+      "as_expected": true,
+      "compute_units": 134246,
+      "err": null,
+      "expected_ok": true,
+      "log_tail": [
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 127397 of 1399850 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success",
+        "Program Perco1ator111111111111111111111111111111111 invoke [1]",
+        "Program Perco1ator111111111111111111111111111111111 consumed 6699 of 1272453 compute units",
+        "Program Perco1ator111111111111111111111111111111111 success"
+      ],
+      "ok": true,
+      "signature": "2HJWgspgBSVpzctwTXCyt1S7NHdLQBouVso2RRHLUvPvsdfQLuiVFFfsVdXBUm9CmuCm212HSTJMWcJnCZbCUxRn",
+      "slot": 1331,
+      "step": "repush_index_1.40_149"
+    },
+    {
+      "compute_units": 104126,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "anXgchRHTCBSdV3FSpVKtXxAJ4mPASKpdSKCNpRQoCgnR5UxMd6yZ9XKnSNuWS2DATCrhAjg5B96wKtD6M5sRpm",
+      "slot": 1332,
+      "step": "crank_liq_149_bob"
+    },
+    {
+      "compute_units": 127215,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "3LyuThSBEN1SoQc6MXn9s73Jh5E2zZnhjnP2q7FqR8w9koiwP6oS8kD51nBoWaRgVDtd8JHCEa8P7QFvhdZeVDRr",
+      "slot": 1334,
+      "step": "crank_settle_alice_0"
+    },
+    {
+      "compute_units": 126014,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "2SBRJfK6EpNrsPQX57cbt7Ad4uXtY7uHapTdyTu7hQMorDjupMQjmWCFZv4xMNn69HraWvLewgNoqvEM8tB3jcT1",
+      "slot": 1336,
+      "step": "crank_settle_alice_1"
+    },
+    {
+      "compute_units": 62311,
+      "err": null,
+      "kind": "crank",
+      "ok": true,
+      "signature": "4RcqtR55cSpyaN528zctMNsUTYVzomPAhtxJSdcs76Vc2TNCjSvW25bUdtADhfeJ18ZGajYSrCHhpw35Xqi3mpu4",
+      "slot": 1338,
+      "step": "crank_settle_alice_2"
+    }
+  ]
+}
