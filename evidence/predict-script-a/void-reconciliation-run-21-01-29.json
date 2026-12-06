@@ -1,0 +1,33 @@
+{
+ "inflow_committers_plus_traders": 110000000,
+ "pre_resolution_market_vault_plus_bet_vault": 109900000,
+ "dao_fee": 100000,
+ "identity_inflow_eq_vaults_plus_dao_fee": true,
+ "committer_refunds": {
+  "playerA": 58458729,
+  "playerB": 38972486
+ },
+ "committer_refund_total": 97431215,
+ "committer_net_loss": {
+  "playerA": 1541271,
+  "playerB": 1027514
+ },
+ "committer_loss_split_pro_rata": true,
+ "locked_in_market_vault_after_void": 12468785,
+ "identity_vaults_eq_refunds_plus_locked": true,
+ "locked_decomposition": {
+  "traders_net_inflow_after_fees": 9800000,
+  "committers_liquidity_left_in_market": 2668785,
+  "check_committer_loss_eq_liquidity_left_minus_creator_fee": true
+ },
+ "outstanding_single_side_tokens": {
+  "YES_traderC": 7948748,
+  "NO_traderD": 12468784
+ },
+ "redeemable_only_as_complete_pairs": 7948748,
+ "unredeemable_surplus_even_if_pairs_combined": 4520037,
+ "claim_winnings_after_void": {
+  "traderC": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_",
+  "traderD": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_"
+ }
+}

@@ -46,10 +46,10 @@ async function main() {
   const [resolver] = web3.PublicKey.findProgramAddressSync([Buffer.from("resolver"), world.toBuffer()], WK);
   const [infraAuth] = web3.PublicKey.findProgramAddressSync([Buffer.from("infra"), world.toBuffer()], WK);
   const demands = [500_000, 650_000, 1_150_000, 700_000, 600_000, 500_000, 400_000, 400_000];
-  const P = L.commitPath(world, demands.map((d, i) => ({ demand: d, indexE6: 80_000_000 + i * 7_000_000 })));
+  const P = L.commitPath(world, demands.map((d, i) => ({ demand: d, indexE6: 1_000_000 + i * 20_000 })));
   const rules = { merkleRoot: [...P.root], rulesHash: [...Buffer.alloc(32, 1)], startTs: new BN(start), tickIntervalSecs: new BN(TICK), tickCount: NTICKS,
     eventDeadlineTs: new BN(start + DEADLINE_OFF), demandThreshold: new BN(900_000), demandMax: new BN(2_000_000),
-    indexMinE6: new BN(10_000_000), indexMaxE6: new BN(500_000_000), livenessGraceSecs: new BN(120) };
+    indexMinE6: new BN(500_000), indexMaxE6: new BN(5_000_000), livenessGraceSecs: new BN(120) };
   await L.send(c, rec, "create_world", [await wk.methods.createWorld(worldId, rules).accounts({ author: K.author.publicKey, world, collateralMint: mint }).instruction()], [K.author]);
   const vaultId = new BN(Math.floor(Math.random() * 2 ** 40));
   await L.send(c, rec, "init event bet vault (resolver = world PDA)", [await sdk.buildInitializeBetVault(ctx, { authority: K.author.publicKey, vaultId, name: "Heatwave peak > 900k",
@@ -136,11 +136,15 @@ async function main() {
   }
 
   // ---- consequences: build infrastructure from settled credit
+  // infrastructure is priced in the world's latest verified index
+  const wNow = await wk.account.world.fetch(world);
+  const unitCost = INFRA_UNIT_COST * BigInt(wNow.lastIndexE6.toString()) / 1_000_000n;
+  rec.step({ label: "unit cost at build time", index_e6: wNow.lastIndexE6.toString(), unitCost: unitCost.toString() });
   const sa = await wk.account.session.fetch(S.ana.session);
-  const anaUnits = Number(BigInt(sa.available.toString()) / INFRA_UNIT_COST);
+  const anaUnits = Number(BigInt(sa.available.toString()) / unitCost);
   await L.send(c, rec, `ana: build_infrastructure ${anaUnits} units from settled proceeds`, [await buildIx("ana", anaUnits)], [K.ana]);
   const sb = await wk.account.session.fetch(S.ben.session);
-  const benUnits = Number(BigInt(sb.available.toString()) / INFRA_UNIT_COST);
+  const benUnits = Number(BigInt(sb.available.toString()) / unitCost);
   if (benUnits > 0) await L.send(c, rec, `ben: build_infrastructure ${benUnits} units`, [await buildIx("ben", benUnits)], [K.ben]);
 
   const report = async n => {

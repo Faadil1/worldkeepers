@@ -17,6 +17,8 @@ use anchor_lang::solana_program::instruction::{AccountMeta, Instruction};
 use anchor_lang::solana_program::program::invoke_signed;
 
 pub mod treasury;
+pub mod perp;
+use perp::*;
 pub use treasury::*;
 
 declare_id!("2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2");
@@ -208,6 +210,30 @@ pub mod worldkeepers {
     pub fn city_outcome(ctx: Context<CityOutcome>) -> Result<()> {
         treasury::city_outcome(ctx)
     }
+    pub fn bind_perp(ctx: Context<BindPerp>, asset_index: u16, market_id: u64, authority_epoch: u64) -> Result<()> {
+        perp::bind_perp(ctx, asset_index, market_id, authority_epoch)
+    }
+    pub fn push_world_mark(ctx: Context<PushWorldMark>, observation_sequence: u64, authority_epoch: u64) -> Result<()> {
+        perp::push_world_mark(ctx, observation_sequence, authority_epoch)
+    }
+    pub fn perp_open(ctx: Context<PerpSession>) -> Result<()> {
+        perp::perp_open(ctx)
+    }
+    pub fn perp_deposit(ctx: Context<PerpFunds>, portfolio_id: u64, expected_sequence: u64, amount: u64) -> Result<()> {
+        perp::perp_deposit(ctx, portfolio_id, expected_sequence, amount)
+    }
+    pub fn perp_withdraw(ctx: Context<PerpFunds>, portfolio_id: u64, expected_sequence: u64, amount: u64) -> Result<()> {
+        perp::perp_withdraw(ctx, portfolio_id, expected_sequence, amount)
+    }
+    pub fn perp_trade(ctx: Context<PerpTrade>, t: TradeArgs) -> Result<()> {
+        perp::perp_trade(ctx, t)
+    }
+    pub fn perp_trade_sessions(ctx: Context<PerpTradeSessions>, t: TradeArgs) -> Result<()> {
+        perp::perp_trade_sessions(ctx, t)
+    }
+    pub fn perp_convert_pnl(ctx: Context<PerpSession>, portfolio_id: u64, position_epoch: u64, amount: u64) -> Result<()> {
+        perp::perp_convert_pnl(ctx, portfolio_id, position_epoch, amount)
+    }
 }
 
 // ---------------------------------------------------------------- state
@@ -247,6 +273,11 @@ pub struct World {
     pub event_status: u8,
     pub bump: u8,
     pub resolver_bump: u8,
+    /// Continuous-exposure leg: Percolator market whose mark only this world can push.
+    pub perp_market: Pubkey,
+    pub perp_asset_index: u16,
+    pub perp_market_id: u64,
+    pub perp_oracle_bump: u8,
 }
 
 impl World {
@@ -432,4 +463,6 @@ pub enum WkError {
     #[msg("Insufficient accounted credit")] InsufficientCredit,
     #[msg("Vault delta does not match the accounted amount")] ReconciliationFailed,
     #[msg("Leg already settled")] AlreadySettled,
+    #[msg("Not this world's perp market")] WrongPerpMarket,
+    #[msg("No verified world index yet")] NoIndexYet,
 }

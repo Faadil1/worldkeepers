@@ -1,0 +1,67 @@
+# Worldkeepers — V0.3 localnet feasibility slice (PRIVATE)
+
+A playable strategic world in which a city must keep its lights on through a season. One
+canonical world state (Merkle-committed ticks, revealed in order) drives:
+
+- **Conditional event protection**: a pm-AMM (PREDICT) Bet Vault v2 that only the world's
+  resolver PDA can resolve, from the world's own revealed demand predicate.
+- **Continuous exposure**: a Percolator perpetual whose mark only the world's oracle PDA can
+  push, and only from the latest verified tick index. The human oracle and asset-admin roles
+  are handed over and burned at bind time.
+- **Consequences**: each player's session treasury funds both legs from one budget. It credits
+  only measured, settled token deltas, and buys city infrastructure priced in the same world
+  index. Capacity against the revealed demand peak decides whether the city keeps its lights on.
+
+Everything here runs on a local validator with disposable keys. All accounts in the proofs are
+scripted test identities, **not users**. No devnet or mainnet transactions are made.
+
+## Layout
+| Path | What |
+|---|---|
+| `programs/worldkeepers/src/lib.rs` | world state: immutable rules, Merkle tick verification, ordered reveals, predicate resolution through a PDA CPI, liveness failure |
+| `programs/worldkeepers/src/treasury.rs` | session treasury: event leg, idempotent measured settlement, infrastructure, city report |
+| `programs/worldkeepers/src/perp.rs` | Percolator binding, world-driven mark push, session perp leg |
+| `fixtures/programs/` | pm-AMM and Metaplex binaries dumped read-only from devnet, the pinned Percolator build, and `SHA256SUMS` |
+| `proofs/predict/script-a.js` | PREDICT primitive proof: mint checks, ticks, resolution, YES/NO/void, claims |
+| `proofs/session/script-s.js` | event leg plus session treasury plus infrastructure |
+| `proofs/perp/` | Percolator primitive proof (Rust) and `wk_perp_tool` (market setup and state reader) |
+| `proofs/integrated/script-i.js` | **integrated vertical slice**: both primitives on one world, five sessions |
+| `proofs/analysis/void-reconcile.py` | void-scenario balance reconciliation from script A evidence |
+| `evidence/` | raw run JSON (every tx signature, error, balance), console logs, binary hashes |
+
+## Pinned versions
+- Agave / solana-test-validator **3.0.14**, platform-tools **v1.52** (rustc 1.89), Anchor **1.0.1**.
+- pm-AMM program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`:
+  - Proofs use the **binary dumped from devnet** (sha256 `f8c52a12…3460`).
+  - The source build of `d5b407b` is **not** byte-identical to it.
+- `@pm-amm/sdk` 0.2.0, `@solana/web3.js` 1.99.0, `@anchor-lang/core` 1.2.2.
+- Percolator:
+  - `aeyakovenko/percolator-prog@121d73ae`, engine `percolator@7a712baa`.
+  - Built from source, sha256 `f6316ec6…8a5a8c`.
+  - Unaudited.
+
+## Reproduce (Linux or WSL2 Debian; toolchain under `$WK_ROOT/toolchain`)
+```bash
+. scripts/env.sh
+scripts/build-sbf.sh programs/worldkeepers && anchor idl build -p worldkeepers -o target/idl/worldkeepers.json
+(cd proofs && npm ci) && (cd proofs/perp && cargo build --release)
+scripts/localnet.sh start                       # verifies fixture hashes, loads all four programs
+(cd proofs && node predict/script-a.js)         # ~13 min (waits for pm-AMM market and void clocks)
+(cd proofs && node session/script-s.js)         # ~7 min
+(cd proofs && node integrated/script-i.js)      # ~9 min
+```
+To run scripts in parallel, give each one its own validator:
+`WK_LOCALNET_NAME=x WK_RPC_PORT=28899 scripts/localnet.sh start` with `WK_RPC=http://127.0.0.1:28899`.
+Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
+
+## Known limits (see the V0.3 evidence report)
+- Localnet only. The devnet cluster itself is untested.
+- The perp counterparty is a scripted market maker. The PREDICT counterparties are scripted
+  accounts. This is not traction.
+- Percolator needs a keeper (double-crank liquidation, crank before any action) and per-side
+  backing before winners can convert profit.
+- After a liquidation with two or more opposite-side holders, 1-atom prior-epoch legs can block
+  `FinalizeResetSide` and winners' `ConvertReleasedPnl`. See `evidence/integrated-script-i/RUN6_LIQUIDATION_DUST.md`.
+  The integrated slice margins its losing short so that it is not liquidated.
+- A pm-AMM void leaves single-side outside traders unable to claim. See
+  `evidence/predict-script-a/void-reconciliation.json`.

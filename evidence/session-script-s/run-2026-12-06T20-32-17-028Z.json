@@ -1,0 +1,795 @@
+{
+  "name": "session-script-s",
+  "started": "2026-12-06T20:32:17.028Z",
+  "finished": "2026-12-06T20:39:30.102Z",
+  "genesis": "9bCtxPZHnS8hVH2K9kzproT6trhdjmGT3Bq7c3yRZpRz",
+  "world": "FAuKS9YZggokCkWuim5brfpoEQAbBakXAg5qiJGAy23i",
+  "betVault": "66KS1dgvTSKU8ataqdLZJaDiQkvKF668SskeFA7tvN6Y",
+  "market": "6v6tFyCGoVHR9VcMhkLbZUkH5diEAVeQ8nNv8qKsEjCo",
+  "sessions": {
+    "ana": {
+      "session": "EEPukX5CgGH8sN3gzBwkmH8wVpfZMbKY6w8cEcfQEVzL",
+      "vault": "6qZrtr5i9NdUeqiNJ4S6CAKxeHjV4rZxz1JLW4QkGNV5"
+    },
+    "ben": {
+      "session": "DbW14XyF53stEKtiE5fn2aefTvrdQMywKuBfPUvkb54f",
+      "vault": "FqD1QBuy6KJU1jUt38v7UjKoFAFLntubybWA45nHwToc"
+    }
+  },
+  "settled": {
+    "ana": {
+      "vaultDelta": "99999999",
+      "creditDelta": "99999999",
+      "proceeds": "99999999"
+    },
+    "ben": {
+      "vaultDelta": "0",
+      "creditDelta": "0",
+      "proceeds": "0"
+    }
+  },
+  "city": {
+    "ana": {
+      "session": "EEPukX5CgGH8sN3gzBwkmH8wVpfZMbKY6w8cEcfQEVzL",
+      "peak_demand": "1150000",
+      "capacity": "1400000",
+      "lights_on": "true",
+      "unserved_demand": "0",
+      "available": "7999999",
+      "vault_balance": "7999999",
+      "unaccounted_external": "0",
+      "liability_covered": "true",
+      "season_complete": false,
+      "index_e6": "1100000",
+      "unit_cost": "11000000",
+      "event_proceeds": "99999999",
+      "perp_collateral": "0",
+      "perp_proceeds": "0",
+      "infra_units": "12"
+    },
+    "ben": {
+      "session": "DbW14XyF53stEKtiE5fn2aefTvrdQMywKuBfPUvkb54f",
+      "peak_demand": "1150000",
+      "capacity": "1050000",
+      "lights_on": false,
+      "unserved_demand": "100000",
+      "available": "5000000",
+      "vault_balance": "505000000",
+      "unaccounted_external": "500000000",
+      "liability_covered": "true",
+      "season_complete": false,
+      "index_e6": "1100000",
+      "unit_cost": "11000000",
+      "event_proceeds": "0",
+      "perp_collateral": "0",
+      "perp_proceeds": "0",
+      "infra_units": "5"
+    }
+  },
+  "checks": [
+    {
+      "id": "T01.genesis_guard",
+      "pass": true,
+      "detail": {
+        "genesis": "9bCtxPZHnS8hVH2K9kzproT6trhdjmGT3Bq7c3yRZpRz"
+      }
+    },
+    {
+      "id": "T07.over_allocation_refused",
+      "pass": true,
+      "detail": {
+        "label": "ana commits 150 with budget 100",
+        "signature": "2zQ5RJVVBRqiN9iJqN77qAL6WaUhTLBVkM3EYA69GaePfwZijed9cnq5xRk5f5PMgcnh2e3uC5vicmdM2amka5VE",
+        "expected": "InsufficientCredit",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:149. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      }
+    },
+    {
+      "id": "T07.foreign_market_refused",
+      "pass": true,
+      "detail": {
+        "label": "ana commits to a vault not bound to this world",
+        "signature": "ZzfufKAXvHqeMkXfhc3odP1U8arQEtjb8vUb5BYwamQAKz9TQRpLgvWeNVo32AD7rZ4NcySMW223NbPR2UFuNNw",
+        "expected": "WrongEventVault",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6017}]} | Program log: AnchorError caused by account: bet_vault. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781"
+      }
+    },
+    {
+      "id": "T07.only_player_controls_session",
+      "pass": true,
+      "detail": {
+        "label": "stranger spends ana's session",
+        "signature": "5m1X4VhWacw8tN7jFkT3Ek7Q1CKj4Qc2sRGRKSfxsCHeMwWfgLuXxGf3jyy1yMbxNf7SCPxayhUT2CJwGwKQrD5T",
+        "expected": "NotAuthor",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: session. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778"
+      }
+    },
+    {
+      "id": "T07.single_event_leg",
+      "pass": true,
+      "detail": {
+        "label": "ana commits twice",
+        "signature": "28yG6M5oUanx9AaK21LfsfEKzkKCgvvfigsGjWSyaGSzKYVZBy9HeJQHEd3g69Np7LNKJbj7x7RmgKo2og4mVWPr",
+        "expected": "SessionError",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6021}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:148. Error Code: SessionError. Error Number: 6021. Error Message: Session error. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1785"
+      }
+    },
+    {
+      "id": "WORLD.pre_settlement_credit_insufficient",
+      "pass": true,
+      "detail": {
+        "anaCreditAfterCommit": 40,
+        "maxUnits": 4,
+        "capacity": 1000000,
+        "plannedPeak": 1150000
+      }
+    },
+    {
+      "id": "T07.cannot_build_beyond_credit_before_settlement",
+      "pass": true,
+      "detail": {
+        "label": "ana builds 5 units (50) with 40 credit",
+        "signature": "2pWViyFMHGPjZTJp9pnCJmesapbXLyjZkYCzhJaiCFZ29vaZqZXzT91PrQDW5FG7tZns8pCedGuUc1rBPpqGVNgt",
+        "expected": "InsufficientCredit",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      }
+    },
+    {
+      "id": "T07.external_topup_not_credited",
+      "pass": true,
+      "detail": {
+        "label": "ben builds 7 units (70) with 60 accounted credit despite 560 in vault",
+        "signature": "3Un5hCNu1BAvHqtCAQvwRjt2s1Vf3rBFVJNYTTBCFDp9TQodLBbbKpbDbgZvuGWv7ab1PgwEmjsHQCTotM5BX8D9",
+        "expected": "InsufficientCredit",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      }
+    },
+    {
+      "id": "T08.settle_before_resolution_refused",
+      "pass": true,
+      "detail": {
+        "label": "settle ana before the world resolves",
+        "signature": "2aUWSEiJijHBeJqrsnfZvsGiZ8MAkUzV73qDpgM3ycKhVFKZJH4c5EM6uMEyaRX8QeKPSPu5TdEXXxmCYWG6xn3t",
+        "expected": "NotResolvable",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:218. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      }
+    },
+    {
+      "id": "T07.ana_credit_equals_measured_delta",
+      "pass": true,
+      "detail": {
+        "vaultDelta": "99999999",
+        "creditDelta": "99999999",
+        "proceeds": "99999999"
+      }
+    },
+    {
+      "id": "T08.ana_retry_cannot_double_credit",
+      "pass": true,
+      "detail": {
+        "retrySig": "4QqiYfNrv8LGXhv8Hhp297W8cPmQ5DE5dNSkLK46H5NbJ7g3rJq9zjgccjWFDaPhyY3r1r57CvYskhwQe3Dqf3Fc",
+        "err": "{\"InstructionError\":[1,{\"Custom\":6024}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220."
+      }
+    },
+    {
+      "id": "T07.ben_credit_equals_measured_delta",
+      "pass": true,
+      "detail": {
+        "vaultDelta": "0",
+        "creditDelta": "0",
+        "proceeds": "0"
+      }
+    },
+    {
+      "id": "T08.ben_retry_cannot_double_credit",
+      "pass": true,
+      "detail": {
+        "retrySig": "2Cegagheo57Y9crCpzawxnYhLtgoxvWqpXjZVU4tWYjjc6kLcCtGCv4rqxSASiKV76YKi1cYPJ6NMDt2eTKJeZ7U",
+        "err": "{\"InstructionError\":[1,{\"Custom\":6024}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220."
+      }
+    },
+    {
+      "id": "WORLD.proceeds_change_city_outcome",
+      "pass": true,
+      "detail": {
+        "ana": {
+          "session": "EEPukX5CgGH8sN3gzBwkmH8wVpfZMbKY6w8cEcfQEVzL",
+          "peak_demand": "1150000",
+          "capacity": "1400000",
+          "lights_on": "true",
+          "unserved_demand": "0",
+          "available": "7999999",
+          "vault_balance": "7999999",
+          "unaccounted_external": "0",
+          "liability_covered": "true",
+          "season_complete": false,
+          "index_e6": "1100000",
+          "unit_cost": "11000000",
+          "event_proceeds": "99999999",
+          "perp_collateral": "0",
+          "perp_proceeds": "0",
+          "infra_units": "12"
+        },
+        "ben": {
+          "session": "DbW14XyF53stEKtiE5fn2aefTvrdQMywKuBfPUvkb54f",
+          "peak_demand": "1150000",
+          "capacity": "1050000",
+          "lights_on": false,
+          "unserved_demand": "100000",
+          "available": "5000000",
+          "vault_balance": "505000000",
+          "unaccounted_external": "500000000",
+          "liability_covered": "true",
+          "season_complete": false,
+          "index_e6": "1100000",
+          "unit_cost": "11000000",
+          "event_proceeds": "0",
+          "perp_collateral": "0",
+          "perp_proceeds": "0",
+          "infra_units": "5"
+        }
+      }
+    },
+    {
+      "id": "T06.session_liability_covered",
+      "pass": true,
+      "detail": {
+        "ana": {
+          "session": "EEPukX5CgGH8sN3gzBwkmH8wVpfZMbKY6w8cEcfQEVzL",
+          "peak_demand": "1150000",
+          "capacity": "1400000",
+          "lights_on": "true",
+          "unserved_demand": "0",
+          "available": "7999999",
+          "vault_balance": "7999999",
+          "unaccounted_external": "0",
+          "liability_covered": "true",
+          "season_complete": false,
+          "index_e6": "1100000",
+          "unit_cost": "11000000",
+          "event_proceeds": "99999999",
+          "perp_collateral": "0",
+          "perp_proceeds": "0",
+          "infra_units": "12"
+        },
+        "ben": {
+          "session": "DbW14XyF53stEKtiE5fn2aefTvrdQMywKuBfPUvkb54f",
+          "peak_demand": "1150000",
+          "capacity": "1050000",
+          "lights_on": false,
+          "unserved_demand": "100000",
+          "available": "5000000",
+          "vault_balance": "505000000",
+          "unaccounted_external": "500000000",
+          "liability_covered": "true",
+          "season_complete": false,
+          "index_e6": "1100000",
+          "unit_cost": "11000000",
+          "event_proceeds": "0",
+          "perp_collateral": "0",
+          "perp_proceeds": "0",
+          "infra_units": "5"
+        }
+      }
+    },
+    {
+      "id": "T07.external_topup_reported_unaccounted",
+      "pass": true,
+      "detail": {
+        "ben": {
+          "session": "DbW14XyF53stEKtiE5fn2aefTvrdQMywKuBfPUvkb54f",
+          "peak_demand": "1150000",
+          "capacity": "1050000",
+          "lights_on": false,
+          "unserved_demand": "100000",
+          "available": "5000000",
+          "vault_balance": "505000000",
+          "unaccounted_external": "500000000",
+          "liability_covered": "true",
+          "season_complete": false,
+          "index_e6": "1100000",
+          "unit_cost": "11000000",
+          "event_proceeds": "0",
+          "perp_collateral": "0",
+          "perp_proceeds": "0",
+          "infra_units": "5"
+        }
+      }
+    },
+    {
+      "id": "T06.token_conservation",
+      "pass": true,
+      "detail": {
+        "supply": "3000000000",
+        "sum": "3000000000"
+      }
+    },
+    {
+      "id": "T06.infra_sink_matches_spend",
+      "pass": true,
+      "detail": {
+        "sink": "187000000",
+        "spent": "187000000"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-06T20:32:20.555Z",
+      "label": "identities (scripted, not users)",
+      "keys": {
+        "payer": "4JvjARbzqjYMvSwVbxxRxTeugcLy2ED4RxCvxUEZRMTh",
+        "author": "9QGZXV6B2227N7BpTwSiZLGDLmwSH7drgt23L6oh3XLs",
+        "ana": "GUyNbnwpco2Kmugxc8kit6KFToqaWb1Hnpjo97QncAhZ",
+        "ben": "8NWGWuExumCK3Ktt9Gi9Dt1dfwexFpoCBkVeYQiQJP8a",
+        "keeper": "SJRTKmBg3gpLr8cUBT8tyUonZMHubpVayjfr8eXp5KZ",
+        "stranger": "2jR4mVBpT1hUWyitMe379VWGPqfvyHwYp3bUDMG9ZQoN",
+        "donor": "6ghZhYsQi55icnbrvSKTKVU7XjGBXwRBg51TF8uJbQ2k"
+      }
+    },
+    {
+      "at": "2026-12-06T20:32:24.295Z",
+      "label": "create_world",
+      "signature": "3c1bCNvKHjK74LBvk9RG2HHrPoA9CMTvbsRHtHwLvzunMBhXT4ikt5113dZCjMDwAzDXsuwCm2cTTp4gS5jJz4Sw",
+      "ok": true,
+      "err": null,
+      "cu": 11580,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:24.773Z",
+      "label": "init event bet vault (resolver = world PDA)",
+      "signature": "Htvk5Zz7u18qx9vcLFvG1gGaC6hvkHZfHTkDE5DhiugijZ8CJqXQveHKZCzx2MVq2FjFeCaRocCnYMYVAHNEmrc",
+      "ok": true,
+      "err": null,
+      "cu": 45698,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:25.135Z",
+      "label": "bind_event",
+      "signature": "4yjVDuogL8qKu97WXu9bLqxk3xvNpo4mSWvhfxjhsJRN3KmpmZmU69PUiYuUrLJ4Ap7HG7FBxw1GZ9AgScLhM9Ey",
+      "ok": true,
+      "err": null,
+      "cu": 6440,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:25.573Z",
+      "label": "create infra sink ATA",
+      "signature": "3MuFz5nifCk2YAUgipEwhWQmk46yCS7guRurMimBtE5REyEoDmnCpXqiuonBDnvoPh8hmuZVSFHmMhhpW1j76cdC",
+      "ok": true,
+      "err": null,
+      "cu": 22148,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:25.963Z",
+      "label": "ana: open_session budget 100",
+      "signature": "wpuFUUKFXheQVfavMavS2vfHNyi3wYyajb2JT1i3wqqRr3wxUU1kaEjufAbnMSLfMdn6KA5RX8eARKDvhcRoJaU",
+      "ok": true,
+      "err": null,
+      "cu": 65934,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:26.382Z",
+      "label": "ben: open_session budget 100",
+      "signature": "62BbLc762dEM1aVqwPnHHa7A7b9x5B6PVk8zdVXm5EaEptPSN5m8ofoRrrknsaG4AWQk8b1YvQWj5j3ENVXSH6Xq",
+      "ok": true,
+      "err": null,
+      "cu": 55434,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:26.880Z",
+      "label": "ana commits 150 with budget 100",
+      "signature": "2zQ5RJVVBRqiN9iJqN77qAL6WaUhTLBVkM3EYA69GaePfwZijed9cnq5xRk5f5PMgcnh2e3uC5vicmdM2amka5VE",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6022
+          }
+        ]
+      },
+      "cu": 10270,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:149. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: CommitEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:149. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 10120 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:27.218Z",
+      "label": "init unrelated bet vault",
+      "signature": "3RSKScVRXyTFoNMerW8Gfhimho82LRMaBA665Qx1A84x4QPhAcZqFEpDqfwDWvyQXBhMueZjfkQpWvLrGEwTKe9T",
+      "ok": true,
+      "err": null,
+      "cu": 42703,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:27.681Z",
+      "label": "ana commits to a vault not bound to this world",
+      "signature": "ZzfufKAXvHqeMkXfhc3odP1U8arQEtjb8vUb5BYwamQAKz9TQRpLgvWeNVo32AD7rZ4NcySMW223NbPR2UFuNNw",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6017
+          }
+        ]
+      },
+      "cu": 10274,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6017}]} | Program log: AnchorError caused by account: bet_vault. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: CommitEvent",
+        "Program log: AnchorError caused by account: bet_vault. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault.",
+        "Program log: Left:",
+        "Program log: 7UUAAcvdiVbszXofA8DveiL7RgZZNVHevys9syKL4iWd",
+        "Program log: Right:",
+        "Program log: 66KS1dgvTSKU8ataqdLZJaDiQkvKF668SskeFA7tvN6Y",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 10124 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:28.031Z",
+      "label": "stranger spends ana's session",
+      "signature": "5m1X4VhWacw8tN7jFkT3Ek7Q1CKj4Qc2sRGRKSfxsCHeMwWfgLuXxGf3jyy1yMbxNf7SCPxayhUT2CJwGwKQrD5T",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6008
+          }
+        ]
+      },
+      "cu": 8591,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: session. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: CommitEvent",
+        "Program log: AnchorError caused by account: session. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this.",
+        "Program log: Left:",
+        "Program log: GUyNbnwpco2Kmugxc8kit6KFToqaWb1Hnpjo97QncAhZ",
+        "Program log: Right:",
+        "Program log: 2jR4mVBpT1hUWyitMe379VWGPqfvyHwYp3bUDMG9ZQoN",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 8441 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:28.482Z",
+      "label": "ana: commit_event YES 60 (protection)",
+      "signature": "5ppJJLCwcbHjMFHAdqxkpnmgU5bLoDFC3YknUP61V1LZXLuUGiqkSkGFwaSrnvQZAtFZ56AKkour8Y22tNk58HSn",
+      "ok": true,
+      "err": null,
+      "cu": 45609,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:28.895Z",
+      "label": "ben: commit_event NO 40",
+      "signature": "39zKZ1oxYe5kPQTHDzQ5m2ccKwruKhqGaf8L5eg9ZAfXz4tmkYZVXJC3uLLZoWNNPChcQ47qcPaFdKqFpmV89FsJ",
+      "ok": true,
+      "err": null,
+      "cu": 42668,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:29.383Z",
+      "label": "ana commits twice",
+      "signature": "28yG6M5oUanx9AaK21LfsfEKzkKCgvvfigsGjWSyaGSzKYVZBy9HeJQHEd3g69Np7LNKJbj7x7RmgKo2og4mVWPr",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6021
+          }
+        ]
+      },
+      "cu": 10134,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6021}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:148. Error Code: SessionError. Error Number: 6021. Error Message: Session error. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1785",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: CommitEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:148. Error Code: SessionError. Error Number: 6021. Error Message: Session error.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 9984 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1785"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:29.787Z",
+      "label": "ana builds 5 units (50) with 40 credit",
+      "signature": "2pWViyFMHGPjZTJp9pnCJmesapbXLyjZkYCzhJaiCFZ29vaZqZXzT91PrQDW5FG7tZns8pCedGuUc1rBPpqGVNgt",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6022
+          }
+        ]
+      },
+      "cu": 14745,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BuildInfrastructure",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 14595 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:30.124Z",
+      "label": "donor transfers 500 directly into ben's session vault (external top-up)",
+      "signature": "5Q1W9xF13Ba8vzm8um7SGkKzoPL6PSCdJjZfKbgeVVtxYgLn9gEQGEFxPZgtMdGwnGqroyTKsUzmNZUyF1whxfbd",
+      "ok": true,
+      "err": null,
+      "cu": 4794,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:30.587Z",
+      "label": "ben builds 7 units (70) with 60 accounted credit despite 560 in vault",
+      "signature": "3Un5hCNu1BAvHqtCAQvwRjt2s1Vf3rBFVJNYTTBCFDp9TQodLBbbKpbDbgZvuGWv7ab1PgwEmjsHQCTotM5BX8D9",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6022
+          }
+        ]
+      },
+      "cu": 14743,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6022}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BuildInfrastructure",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:277. Error Code: InsufficientCredit. Error Number: 6022. Error Message: Insufficient accounted credit.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 14593 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1786"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:32:30.987Z",
+      "label": "reveal tick0",
+      "signature": "2mkxxq55ZsmPLv2XVGTxt4AxSetLRV1CMbpHj46YPqkEUXdU84YVGcS6w9FTECLPzCXK8bd1XpyM48r9r9gctQtv",
+      "ok": true,
+      "err": null,
+      "cu": 5948,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:32:49.313Z",
+      "label": "reveal tick1",
+      "signature": "2cgbTHMSa3qGYbPhZTeYBr5GQGatdwk8DuDwiQFnJpSKXVzZVu4EZZM3YYB7tNtKwzDbDbroHQdMpn373uJVQ2qG",
+      "ok": true,
+      "err": null,
+      "cu": 5949,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:33:09.862Z",
+      "label": "reveal tick2",
+      "signature": "YJTGu8Ztt1kd6cpNZipuBEn5tEn9hdy9wwcL66mPvaHmjRcnnMFZWciZufspMBUXdcyJEtKwMStEaW4aTFscABp",
+      "ok": true,
+      "err": null,
+      "cu": 5952,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:33:26.192Z",
+      "label": "launch event market (pm-AMM)",
+      "signature": "4SRFYqPp6fJCtNXiKxjKKGq3Jnomn5wVFo45zBDwWnyYgVSZVUUPxHgrvGtKxtxrRgL36J8io1qPh8UDgi38KBLE",
+      "ok": true,
+      "err": null,
+      "cu": 708548,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:33:30.598Z",
+      "label": "reveal tick3",
+      "signature": "2i93FpDHnuMTc6K6jn5hpwSoGqGuUCG7Wduav48Senvf1zVG7wMRP66ukcURyYx1tL7SnPZ6H9Eo1bndoVs9gPzv",
+      "ok": true,
+      "err": null,
+      "cu": 5944,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:33:51.037Z",
+      "label": "reveal tick4",
+      "signature": "4ktRMbRk5EWXeUX4qN7UPUJXD7bhrkGGAyuKGBp4UwsMuyMjcfemq7JhxC6wUJ6rDfoNYf7xVhUxTuSCidiB7xRm",
+      "ok": true,
+      "err": null,
+      "cu": 5943,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:34:09.371Z",
+      "label": "reveal tick5",
+      "signature": "4jyEdX8hsBMwoCnYZ7VY1g34mXJVWy5Spb6bJW9kjcnx4gB5XQXVEzpHeNbovC9ppJNjHfqGsDt8RBQpzCmHiWpa",
+      "ok": true,
+      "err": null,
+      "cu": 5944,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:34:09.729Z",
+      "label": "settle ana before the world resolves",
+      "signature": "2aUWSEiJijHBeJqrsnfZvsGiZ8MAkUzV73qDpgM3ycKhVFKZJH4c5EM6uMEyaRX8QeKPSPu5TdEXXxmCYWG6xn3t",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6016
+          }
+        ]
+      },
+      "cu": 9850,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:218. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: SettleEventLeg",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:218. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 9700 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:39:26.378Z",
+      "label": "resolve_event (permissionless keeper)",
+      "signature": "5GE4vRt43XvZNAEqhgnCxLRm9UmQNdeyfPcDiicutrYvZmh5turTePTcHuMDg71Vaff5kFtqpqaY4Cy2MHJCLKQ7",
+      "ok": true,
+      "err": null,
+      "cu": 20834,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:26.838Z",
+      "label": "settle_bet_vault (pm-AMM, permissionless)",
+      "signature": "5rpwRybtDh6yTFVwu7afeYSaEsLgZhrk1ZzbrLNpewVRFQrECzQvMAmkQgmh9Cad129Myd1ygVMyqx96kLYryaJY",
+      "ok": true,
+      "err": null,
+      "cu": 29024,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:27.201Z",
+      "label": "ana: settle_event_leg",
+      "signature": "2QKz4RmMoq2VoN8B6UjqjitjhxhMNtzhjP2DRrfm9ifzdy6YN1aZqigcFpcDdGvNFrBUrgbBCnb3AC5P4pRoA8Vg",
+      "ok": true,
+      "err": null,
+      "cu": 38711,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:27.641Z",
+      "label": "ana: settle_event_leg retry",
+      "signature": "4QqiYfNrv8LGXhv8Hhp297W8cPmQ5DE5dNSkLK46H5NbJ7g3rJq9zjgccjWFDaPhyY3r1r57CvYskhwQe3Dqf3Fc",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6024
+          }
+        ]
+      },
+      "cu": 9843,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6024}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220. Error Code: AlreadySettled. Error Number: 6024. Error Message: Leg already settled. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1788",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: SettleEventLeg",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220. Error Code: AlreadySettled. Error Number: 6024. Error Message: Leg already settled.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 9693 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1788"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:39:28.037Z",
+      "label": "ben: settle_event_leg",
+      "signature": "2F2k1opUKBMBZ3U6Bn6Se827UM5DLD3MVYSMcVEEm54JM7LmcqPTefsRy8P7ziTi9ze3RKZJrrpEduEMnsacNj15",
+      "ok": true,
+      "err": null,
+      "cu": 32132,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:28.452Z",
+      "label": "ben: settle_event_leg retry",
+      "signature": "2Cegagheo57Y9crCpzawxnYhLtgoxvWqpXjZVU4tWYjjc6kLcCtGCv4rqxSASiKV76YKi1cYPJ6NMDt2eTKJeZ7U",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6024
+          }
+        ]
+      },
+      "cu": 9841,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6024}]} | Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220. Error Code: AlreadySettled. Error Number: 6024. Error Message: Leg already settled. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1788",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: SettleEventLeg",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/treasury.rs:220. Error Code: AlreadySettled. Error Number: 6024. Error Message: Leg already settled.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 9691 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1788"
+      ]
+    },
+    {
+      "at": "2026-12-06T20:39:28.456Z",
+      "label": "unit cost at build time",
+      "index_e6": "1100000",
+      "unitCost": "11000000"
+    },
+    {
+      "at": "2026-12-06T20:39:28.945Z",
+      "label": "ana: build_infrastructure 12 units from settled proceeds",
+      "signature": "3haTeGHRBXLtorfzVQZ2rHKosmSo4An6CB2c2Ji9BVfxBscKHpmsyNSnTLtVHHhTbPq2UWGBxqb3mEKGDq5BVqpe",
+      "ok": true,
+      "err": null,
+      "cu": 20777,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:29.345Z",
+      "label": "ben: build_infrastructure 5 units",
+      "signature": "4Rxb1iMEK5zPAda2NVpXaTyWQztDsmDuMHnawxfpkMu1R5ZuAGVdJHCH3GdPNp34nsX5UpjwP5VXX7Sg94wmEYdy",
+      "ok": true,
+      "err": null,
+      "cu": 20775,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:29.672Z",
+      "label": "ana: city_outcome",
+      "signature": "2vhZ6DUq1k8mVzEwQxMnmyhM6z7LyctDWELgVJYd99cmuNjESjqNHdvZT82JatgGK3aXKwXRvGtT4i94pdfRaUdj",
+      "ok": true,
+      "err": null,
+      "cu": 5663,
+      "errText": null
+    },
+    {
+      "at": "2026-12-06T20:39:30.079Z",
+      "label": "ben: city_outcome",
+      "signature": "5Nspj4mkd8K4teMo6mTiuU3xr3M86emWgNGS6p7dDn1o9N18z16YyLSWa2m34BRoBiKqGABPvsVDENBDqD5WgoUF",
+      "ok": true,
+      "err": null,
+      "cu": 5664,
+      "errText": null
+    }
+  ]
+}

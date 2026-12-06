@@ -28,6 +28,15 @@ pub const CLAIM_BET_DISC: [u8; 8] = [60, 61, 185, 215, 180, 119, 174, 126];
 pub const INFRA_UNIT_COST: u64 = 10_000_000; // 10 tokens per unit
 pub const INFRA_UNIT_CAPACITY: u64 = 50_000; // demand units per unit
 pub const BASE_CAPACITY: u64 = 800_000;
+/// Infrastructure is priced in the world's index (e.g. fuel/materials): cost scales with the
+/// latest VERIFIED index; before any reveal the reference price 1.000000 applies.
+pub const INDEX_ONE: u64 = 1_000_000;
+
+pub fn unit_cost(w: &World) -> Result<u64> {
+    let idx = if w.revealed_count == 0 || w.last_index_e6 == 0 { INDEX_ONE } else { w.last_index_e6 };
+    let c = (INFRA_UNIT_COST as u128) * (idx as u128) / (INDEX_ONE as u128);
+    Ok(u64::try_from(c).map_err(|_| WkError::Overflow)?)
+}
 /// Lamports moved to the session signer at open so it can pay rent for pm-AMM position accounts.
 pub const SIGNER_RENT_FUND: u64 = 20_000_000;
 
@@ -54,6 +63,7 @@ pub struct Session {
     pub infra_spent: u64,
     pub bump: u8,
     pub signer_bump: u8,
+    pub perp_portfolio: Pubkey,
 }
 
 #[derive(Accounts)]
@@ -263,7 +273,7 @@ pub struct BuildInfrastructure<'info> {
 /// Spend accounted credit (never raw vault balance) on infrastructure capacity.
 pub fn build_infrastructure(ctx: Context<BuildInfrastructure>, units: u64) -> Result<()> {
     require!(units > 0, WkError::SessionError);
-    let cost = units.checked_mul(INFRA_UNIT_COST).ok_or(WkError::Overflow)?;
+    let cost = units.checked_mul(unit_cost(&ctx.accounts.world)?).ok_or(WkError::Overflow)?;
     require!(cost <= ctx.accounts.session.available, WkError::InsufficientCredit);
     let session_key = ctx.accounts.session.key();
     let bump = ctx.accounts.session.signer_bump;
@@ -312,6 +322,13 @@ pub fn city_outcome(ctx: Context<CityOutcome>) -> Result<()> {
         vault_balance: vault,
         unaccounted_external: vault.saturating_sub(s.available),
         liability_covered: vault >= s.available,
+        season_complete: w.revealed_count == w.rules.tick_count,
+        index_e6: w.last_index_e6,
+        unit_cost: unit_cost(w)?,
+        event_proceeds: s.event_proceeds,
+        perp_collateral: s.perp_collateral,
+        perp_proceeds: s.perp_proceeds,
+        infra_units: s.infra_units,
     });
     Ok(())
 }
@@ -335,4 +352,11 @@ pub struct CityReport {
     pub vault_balance: u64,
     pub unaccounted_external: u64,
     pub liability_covered: bool,
+    pub season_complete: bool,
+    pub index_e6: u64,
+    pub unit_cost: u64,
+    pub event_proceeds: u64,
+    pub perp_collateral: u64,
+    pub perp_proceeds: u64,
+    pub infra_units: u64,
 }

@@ -355,6 +355,17 @@ fn main() -> Result<()> {
 
     deposit(&mut c, &alice, pa, ta, 30 * ONE, "deposit_alice_30", true)?;
     deposit(&mut c, &bob, pb, tb, 30 * ONE, "deposit_bob_30", true)?;
+    // Positive PnL is a junior claim backed per (asset, side) domain. Back both domains so a winner
+    // can convert released PnL into withdrawable capital (domain 1 = short side backs long winners).
+    for (dom, step) in [(1u16, "top_up_backing_domain1_short_side_50"), (0u16, "top_up_backing_domain0_long_side_50")] {
+        let (_, g) = c.market(&market);
+        let sq = c.seqs(&market);
+        let exp = c.slot() + 1_000_000;
+        c.send(step, vec![pix(&program, PIx::TopUpBackingBucket {
+            domain: dom, market_id: g.assets[0].market_id, intent_id: sq.backing_top_up + 1, authority_epoch: sq.authority_epoch,
+            backing_fee_bps: 0, insurance_share_bps: 0, amount: (50 * ONE) as u128, expiry_slot: exp,
+        }, vec![AccountMeta::new(admin.pubkey(), true), AccountMeta::new(market, false), AccountMeta::new(tadm, false), AccountMeta::new(vault, false), AccountMeta::new_readonly(spl_token::ID, false)])], &[&admin], true)?;
+    }
     snaps.push(snapshot(&c, "after_deposits"));
     c.prefix = Some((market, vec![pa, pb]));
     // Matched position: alice long 100 units, bob short 100 units at 1.0 (notional 100, IM 20 each).
@@ -457,7 +468,16 @@ fn main() -> Result<()> {
     if cap_a > 0 { let _ = withdraw(&mut c, &alice, pa, ta, cap_a, "final_withdraw_alice_all_capital", true); }
     if cap_b > 0 { let _ = withdraw(&mut c, &bob, pb, tb, cap_b, "final_withdraw_bob_all_capital", true); }
     let pa_pnl = c.portfolio(&pa).pnl.get();
-    if pa_pnl > 0 { let _ = withdraw(&mut c, &alice, pa, ta, 1, "probe_withdraw_alice_1_atom_after_capital_withdrawn", true); }
+    if pa_pnl > 0 {
+        let _ = withdraw(&mut c, &alice, pa, ta, 1, "NEG_withdraw_unconverted_pnl_refused", false);
+        let (pid, ep) = (c.pid(&pa), c.pepoch(&pa));
+        let _ = c.send("convert_released_pnl_alice", vec![pix(&c.program.clone(), PIx::ConvertReleasedPnl { portfolio_id: pid, position_epoch: ep, amount: pa_pnl as u128 },
+            vec![AccountMeta::new(alice.pubkey(), true), AccountMeta::new(market, false), AccountMeta::new(pa, false)])], &[&alice], true);
+        snaps.push(snapshot(&c, "after_convert_released_pnl"));
+        let cap = c.portfolio(&pa).capital.get() as u64;
+        if cap > 0 { let _ = withdraw(&mut c, &alice, pa, ta, cap, "withdraw_alice_converted_pnl", true); }
+        snaps.push(snapshot(&c, "after_withdraw_converted_pnl"));
+    }
     snaps.push(snapshot(&c, "final"));
     for s in &snaps { println!("SNAP {}", s); }
 
