@@ -183,6 +183,10 @@ fn main() -> Result<()> {
     c.wait(&sig).ok();
     while c.rpc.get_balance(&c.payer.pubkey())? == 0 { std::thread::sleep(Duration::from_millis(300)); }
 
+    if args.get(3).map(|s| s.as_str()) == Some("cpi") {
+        return cpi_probe(&mut c, Pubkey::from_str(&args[4])?, &out_path, &genesis);
+    }
+
     // Disposable identities.
     let admin = Keypair::new(); // market authority AND price (oracle) authority for asset 0
     let alice = Keypair::new(); // long
@@ -338,6 +342,13 @@ fn main() -> Result<()> {
                 "asset0_slot_last": asset.slot_last,
             },
             "engine_vault_equals_token_vault": g.vault == vault_tokens as u128,
+            // Liabilities: senior capital + insurance + junior positive PnL (gross of haircuts).
+            "reconciliation": {
+                "liabilities_capital_plus_insurance_plus_pos_pnl": (g.c_tot + g.insurance + g.pnl_pos_tot).to_string(),
+                "vault_minus_liabilities": (vault_tokens as i128 - (g.c_tot + g.insurance + g.pnl_pos_tot) as i128).to_string(),
+                "vault_minus_senior_capital_and_insurance": (vault_tokens as i128 - (g.c_tot + g.insurance) as i128).to_string(),
+                "negative_pnl_sum": ([a.pnl.get(), b.pnl.get()].iter().filter(|x| **x < 0).sum::<i128>()).to_string(),
+            },
             "alice": port(&a), "bob": port(&b),
         })
     };
@@ -393,12 +404,17 @@ fn main() -> Result<()> {
     snaps.push(snapshot(&c, "after_reopen"));
     push_mark(&mut c, 1_400_000, "push_index_1.40")?;
     let mut liquidated_at = None;
+    let mut liq_trace: Vec<Value> = vec![];
+    let leg_q = |c: &Ctx, p: &Pubkey| -> i128 { c.portfolio(p).legs.iter().filter(|l| l.active != 0).map(|l| l.basis_pos_q.get()).sum() };
+    let mut last_q = leg_q(&c, &pb);
+    let mut unchanged = 0;
     for i in 0..400 {
         if i % 6 == 5 && i < 150 { let _ = push_mark(&mut c, 1_400_000, &format!("repush_index_1.40_{i}")); }
         // Liquidation needs a CURRENT health certificate; in a moving market a lone crank only
         // refreshes (the oracle epoch moves again before the next tx). Two cranks of bob in one
         // transaction: the first refreshes and certifies, the second can dispatch Liquidate.
-        if i >= 20 && i % 2 == 0 {
+        let double = i >= 20 && i % 2 == 0;
+        if double {
             let s = c.slot();
             let mk = |c: &Ctx| pix(&c.program, PIx::PermissionlessCrank { now_slot: s, observations: vec![CrankObservationHint { asset_index: 0, oracle_accounts: 0 }] },
                 vec![AccountMeta::new(c.payer.pubkey(), true), AccountMeta::new(market, false), AccountMeta::new(pb, false)]);
@@ -407,16 +423,41 @@ fn main() -> Result<()> {
         } else {
             crank(&mut c, pb, &format!("crank_liq_{i}_bob"))?;
         }
-        let b = c.portfolio(&pb);
-        if !b.legs.iter().any(|l| l.active != 0) { liquidated_at = Some(i); break; }
+        let q = leg_q(&c, &pb);
+        let (_, g) = c.market(&market);
+        if q != last_q {
+            if liquidated_at.is_none() { liquidated_at = Some(i); }
+            let tx = c.log.last().unwrap().clone();
+            liq_trace.push(json!({"iteration": i, "double_crank": double, "signature": tx["signature"], "slot": tx["slot"], "bob_basis_q_before": last_q.to_string(), "bob_basis_q_after": q.to_string(),
+                "insurance": g.insurance.to_string(), "effective_price": g.assets[0].effective_price.to_string()}));
+            unchanged = 0;
+        } else if liquidated_at.is_some() { unchanged += 1; }
+        last_q = q;
+        if q == 0 || unchanged >= 12 { break; }
         std::thread::sleep(Duration::from_millis(400));
     }
-    snaps.push(snapshot(&c, "after_liquidation_attempts"));
-    for i in 0..3 {
+    for t in &liq_trace { println!("LIQ {t}"); }
+    snaps.push(snapshot(&c, "after_liquidation"));
+
+    // ---- 6. Wind down: close the residual matched position, let PnL warm up, withdraw everything
+    // withdrawable, and reconcile vault tokens against engine liabilities.
+    let rem = -leg_q(&c, &pb);
+    if rem > 0 {
+        let (_, g) = c.market(&market);
+        trade(&mut c, &bob, pb, &alice, pa, rem, g.assets[0].effective_price, "close_residual_after_liquidation", true)?;
+    }
+    for i in 0..12 {
         crank(&mut c, pa, &format!("crank_settle_alice_{i}"))?;
         crank(&mut c, pb, &format!("crank_settle_bob_{i}"))?;
         std::thread::sleep(Duration::from_millis(500));
     }
+    snaps.push(snapshot(&c, "after_close_and_warmup"));
+    let cap_a = c.portfolio(&pa).capital.get() as u64;
+    let cap_b = c.portfolio(&pb).capital.get() as u64;
+    if cap_a > 0 { let _ = withdraw(&mut c, &alice, pa, ta, cap_a, "final_withdraw_alice_all_capital", true); }
+    if cap_b > 0 { let _ = withdraw(&mut c, &bob, pb, tb, cap_b, "final_withdraw_bob_all_capital", true); }
+    let pa_pnl = c.portfolio(&pa).pnl.get();
+    if pa_pnl > 0 { let _ = withdraw(&mut c, &alice, pa, ta, 1, "probe_withdraw_alice_1_atom_after_capital_withdrawn", true); }
     snaps.push(snapshot(&c, "final"));
     for s in &snaps { println!("SNAP {}", s); }
 
@@ -430,10 +471,83 @@ fn main() -> Result<()> {
             "alice_portfolio": pa.to_string(), "bob_portfolio": pb.to_string(), "alice_token": ta.to_string(), "bob_token": tb.to_string(), "admin_token": tadm.to_string()},
         "total_minted_atoms": total_minted,
         "event_deadline_unix": event_deadline,
-        "bob_liquidated_after_crank_iteration": liquidated_at,
+        "bob_liquidated_after_crank_iteration": liquidated_at, "liquidation_trace": liq_trace,
         "transactions": c.log, "snapshots": snaps,
     });
     std::fs::write(&out_path, serde_json::to_string_pretty(&out)?)?;
+    println!("wrote {out_path}");
+    Ok(())
+}
+
+/// Item 8: can another program's PDA act as the Percolator market/price authority via CPI?
+/// The relay probe (proofs/perp-relay) forwards an instruction with its PDA as signer.
+fn cpi_probe(c: &mut Ctx, relay: Pubkey, out_path: &str, genesis: &str) -> Result<()> {
+    let program = c.program;
+    let (pda, bump) = Pubkey::find_program_address(&[b"wk-mark-authority"], &relay);
+    let relay_ix = |inner: Instruction| -> Instruction {
+        let mut accounts = vec![AccountMeta::new_readonly(inner.program_id, false)];
+        accounts.extend(inner.accounts.iter().map(|m| AccountMeta { pubkey: m.pubkey, is_signer: false, is_writable: m.is_writable }));
+        let mut data = vec![bump];
+        data.extend(inner.data);
+        Instruction { program_id: relay, accounts, data }
+    };
+    let mint_kp = Keypair::new();
+    let market_kp = Keypair::new();
+    let stranger = Keypair::new();
+    let (mint, market) = (mint_kp.pubkey(), market_kp.pubkey());
+    let payer_pk = c.payer.pubkey();
+    let rent_mint = c.rpc.get_minimum_balance_for_rent_exemption(spl_token::state::Mint::LEN)?;
+    let mlen = state::market_account_len_for_capacity(1).map_err(|e| anyhow!("{e:?}"))?;
+    let rent_m = c.rpc.get_minimum_balance_for_rent_exemption(mlen)?;
+    c.send("cpi_setup_mint_and_market_account", vec![
+        system_instruction::create_account(&payer_pk, &mint, rent_mint, spl_token::state::Mint::LEN as u64, &spl_token::ID),
+        spl_token::instruction::initialize_mint2(&spl_token::ID, &mint, &payer_pk, None, 6)?,
+        system_instruction::create_account(&payer_pk, &market, rent_m, mlen as u64, &program),
+        system_instruction::transfer(&payer_pk, &stranger.pubkey(), 10_000_000),
+    ], &[&mint_kp, &market_kp], true)?;
+    // InitMarket with the relay PDA as admin (= marketauth = default per-asset oracle authority).
+    let init = pix(&program, PIx::InitMarket {
+        max_portfolio_assets: 1, h_min: 0, h_max: 10, initial_price: PRICE_1,
+        min_nonzero_mm_req: 1_000_000, min_nonzero_im_req: 2_000_000,
+        maintenance_margin_bps: 1_000, initial_margin_bps: 2_000, max_trading_fee_bps: 10_000, trade_fee_base_bps: 0,
+        liquidation_fee_bps: 100, liquidation_fee_cap: (1_000 * ONE) as u128, min_liquidation_abs: 0,
+        max_price_move_bps_per_slot: 10, max_accrual_dt_slots: 8, max_abs_funding_e9_per_slot: 10_000, min_funding_lifetime_slots: 20,
+        max_account_b_settlement_chunks: 1, max_bankrupt_close_chunks: 1, max_bankrupt_close_lifetime_slots: 100, maintenance_fee_per_slot: 0,
+    }, vec![AccountMeta::new(pda, true), AccountMeta::new(market, false), AccountMeta::new_readonly(mint, false)]);
+    c.send("cpi_init_market_admin_is_relay_pda", vec![relay_ix(init)], &[], true)?;
+    let (_, g) = c.market(&market);
+    let market_id = g.assets[0].market_id;
+    let sq = c.seqs(&market);
+    let s = c.slot();
+    let cfg = pix(&program, PIx::ConfigureEwmaMark { asset_index: 0, market_id, now_slot: s, initial_mark_e6: PRICE_1,
+        mark_ewma_halflife_slots: 10, mark_min_fee: 0, observation_sequence: sq.oracle_observation + 1, authority_epoch: sq.authority_epoch },
+        vec![AccountMeta::new(pda, true), AccountMeta::new(market, false)]);
+    c.send("cpi_configure_ewma_mark_via_pda", vec![relay_ix(cfg)], &[], true)?;
+    let push = |c: &Ctx, auth: Pubkey, mark: u64| -> Instruction {
+        let sq = c.seqs(&market);
+        pix(&program, PIx::PushEwmaMark { asset_index: 0, market_id, now_slot: c.slot(), mark_e6: mark,
+            observation_sequence: sq.oracle_observation + 1, authority_epoch: sq.authority_epoch },
+            vec![AccountMeta::new(auth, true), AccountMeta::new(market, false)])
+    };
+    let ix = push(c, pda, 1_050_000);
+    let raw_push_bytes = ix.data.clone();
+    c.send("cpi_push_ewma_mark_1.05_via_pda", vec![relay_ix(ix)], &[], true)?;
+    let ix = push(c, stranger.pubkey(), 1_100_000);
+    c.send("NEG_push_ewma_mark_by_stranger_key_refused", vec![ix], &[&stranger], false)?;
+    // The same relay signing for a different PDA bump is rejected by the runtime/relay.
+    let mut bad = relay_ix(push(c, pda, 1_100_000));
+    bad.data[0] = bump.wrapping_sub(1);
+    c.send("NEG_relay_with_wrong_bump_refused", vec![bad], &[], false)?;
+    let (cfg_after, g) = c.market(&market);
+    let out = json!({
+        "relay_program": relay.to_string(), "relay_pda": pda.to_string(), "bump": bump, "market": market.to_string(),
+        "genesis_hash": genesis,
+        "marketauth_after_init": Pubkey::new_from_array(cfg_after.marketauth).to_string(),
+        "mark_ewma_e6_after": cfg_after.mark_ewma_e6, "asset0_effective_price": g.assets[0].effective_price.to_string(),
+        "push_ewma_mark_raw_bytes_hex": raw_push_bytes.iter().map(|b| format!("{b:02x}")).collect::<String>(),
+        "transactions": c.log,
+    });
+    std::fs::write(out_path, serde_json::to_string_pretty(&out)?)?;
     println!("wrote {out_path}");
     Ok(())
 }

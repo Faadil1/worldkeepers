@@ -1,0 +1,17 @@
+[package]
+name = "wk-mark-relay"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Localnet-only CPI feasibility probe: a program PDA signs Percolator instructions via invoke_signed."
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "1.18"
+
+[profile.release]
+overflow-checks = true
