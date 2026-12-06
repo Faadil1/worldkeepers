@@ -2,6 +2,10 @@
 
 Localnet only. Scripted test identities, not users. The probes ran on the run6 ledger after script I stopped.
 
+**Status: an unconfirmed integration observation, not a confirmed Percolator defect.** It may come from a keeper or
+settlement step this integration does not perform. Percolator is published upstream as experimental and unaudited,
+and not for use with real funds. The observation still needs an upstream answer.
+
 ## Sequence observed
 1. Ben's session short (50u on 12 collateral) was partially liquidated by the keeper's double crank.
 2. Percolator auto-deleveraged **every** long holder: a_long went to 0.618 and later 0.5.

@@ -1,4 +1,4 @@
-# Worldkeepers — V0.3 localnet feasibility slice (PRIVATE)
+# Worldkeepers — V0.3 localnet feasibility slice
 
 A playable strategic world in which a city must keep its lights on through a season. One
 canonical world state (Merkle-committed ticks, revealed in order) drives:
@@ -65,3 +65,7 @@ Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
   The integrated slice margins its losing short so that it is not liquidated.
 - A pm-AMM void leaves single-side outside traders unable to claim. See
   `evidence/predict-script-a/void-reconciliation.json`.
+
+## Licensing
+- Third-party binaries and their licenses are listed in `THIRD_PARTY_NOTICES.md`, with full texts in `licenses/`.
+- The license for the Worldkeepers source in this repository has not been chosen yet.
