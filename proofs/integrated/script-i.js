@@ -24,7 +24,7 @@ const BN = require("bn.js");
 
 const PM_AMM = new web3.PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
 const PERC = new web3.PublicKey("Perco1ator111111111111111111111111111111111");
-const WK_IDL = JSON.parse(fs.readFileSync(path.join(L.REPO, "target/idl/worldkeepers.json"), "utf8"));
+const WK_IDL = L.loadIdl();
 const WK = new web3.PublicKey(WK_IDL.address);
 const TOOL = path.join(L.REPO, "proofs/perp/target/release/wk_perp_tool");
 const DEC = 1_000_000n;

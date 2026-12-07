@@ -1,0 +1,2876 @@
+{
+  "address": "2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2",
+  "metadata": {
+    "name": "worldkeepers",
+    "version": "0.3.0",
+    "spec": "0.1.0",
+    "description": "Worldkeepers world-state, event binding and session treasury (localnet proof)"
+  },
+  "instructions": [
+    {
+      "name": "bind_event",
+      "docs": [
+        "Bind the world's single event market (write-once). The Bet Vault must name",
+        "this world's resolver PDA as its only resolver, use the world's collateral",
+        "mint, and not end before the event deadline."
+      ],
+      "discriminator": [
+        240,
+        156,
+        35,
+        141,
+        87,
+        100,
+        198,
+        176
+      ],
+      "accounts": [
+        {
+          "name": "author",
+          "signer": true,
+          "relations": [
+            "world"
+          ]
+        },
+        {
+          "name": "world",
+          "writable": true
+        },
+        {
+          "name": "bet_vault"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "bind_perp",
+      "discriminator": [
+        136,
+        82,
+        84,
+        106,
+        148,
+        176,
+        223,
+        123
+      ],
+      "accounts": [
+        {
+          "name": "author",
+          "signer": true,
+          "relations": [
+            "world"
+          ]
+        },
+        {
+          "name": "world",
+          "writable": true
+        },
+        {
+          "name": "perp_market",
+          "writable": true
+        },
+        {
+          "name": "perp_oracle",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  112,
+                  95,
+                  111,
+                  114,
+                  97,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              }
+            ]
+          }
+        },
+        {
+          "name": "percolator_program",
+          "address": "Perco1ator111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "asset_index",
+          "type": "u16"
+        },
+        {
+          "name": "market_id",
+          "type": "u64"
+        },
+        {
+          "name": "authority_epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "build_infrastructure",
+      "discriminator": [
+        167,
+        20,
+        165,
+        24,
+        18,
+        12,
+        11,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "infra_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  102,
+                  114,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              }
+            ]
+          }
+        },
+        {
+          "name": "infra_sink",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "units",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "city_outcome",
+      "discriminator": [
+        48,
+        50,
+        76,
+        89,
+        107,
+        215,
+        175,
+        155
+      ],
+      "accounts": [
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session"
+        },
+        {
+          "name": "session_signer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "commit_event",
+      "discriminator": [
+        248,
+        70,
+        178,
+        42,
+        219,
+        74,
+        229,
+        199
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault_collateral",
+          "writable": true
+        },
+        {
+          "name": "bet_position",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "yes",
+          "type": "bool"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_world",
+      "discriminator": [
+        117,
+        96,
+        81,
+        112,
+        15,
+        209,
+        71,
+        63
+      ],
+      "accounts": [
+        {
+          "name": "author",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "world",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  111,
+                  114,
+                  108,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "author"
+              },
+              {
+                "kind": "arg",
+                "path": "world_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collateral_mint"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "world_id",
+          "type": "u64"
+        },
+        {
+          "name": "rules",
+          "type": {
+            "defined": {
+              "name": "WorldRules"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "declare_liveness_failure",
+      "docs": [
+        "Permissionless: after `event_deadline_ts + liveness_grace_secs`, if the",
+        "predicate still cannot be evaluated, record LIVENESS_FAILED. The world never",
+        "picks a default winner; further reveals are refused and the pm-AMM void",
+        "path (refund of committers) is the only exit for the event market."
+      ],
+      "discriminator": [
+        139,
+        88,
+        6,
+        222,
+        86,
+        164,
+        117,
+        243
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "world",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_session",
+      "discriminator": [
+        130,
+        54,
+        124,
+        7,
+        236,
+        20,
+        104,
+        104
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "world"
+        },
+        {
+          "name": "session",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "session_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "session_signer"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "player_token",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "budget",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "perp_convert_pnl",
+      "discriminator": [
+        166,
+        87,
+        4,
+        138,
+        204,
+        34,
+        231,
+        253
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "perp_market",
+          "writable": true
+        },
+        {
+          "name": "portfolio",
+          "writable": true
+        },
+        {
+          "name": "percolator_program",
+          "address": "Perco1ator111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "portfolio_id",
+          "type": "u64"
+        },
+        {
+          "name": "position_epoch",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "perp_deposit",
+      "discriminator": [
+        92,
+        29,
+        29,
+        118,
+        205,
+        97,
+        81,
+        98
+      ],
+      "accounts": [
+        {
+          "name": "inner",
+          "accounts": [
+            {
+              "name": "player",
+              "signer": true,
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "world",
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "session",
+              "writable": true
+            },
+            {
+              "name": "session_signer",
+              "writable": true,
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      115,
+                      101,
+                      115,
+                      115,
+                      105,
+                      111,
+                      110,
+                      95,
+                      115,
+                      105,
+                      103,
+                      110,
+                      101,
+                      114
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "session"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "session_vault",
+              "writable": true
+            },
+            {
+              "name": "perp_market",
+              "writable": true
+            },
+            {
+              "name": "portfolio",
+              "writable": true
+            },
+            {
+              "name": "percolator_program",
+              "address": "Perco1ator111111111111111111111111111111111"
+            }
+          ]
+        },
+        {
+          "name": "perp_vault",
+          "writable": true
+        },
+        {
+          "name": "perp_vault_authority"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "portfolio_id",
+          "type": "u64"
+        },
+        {
+          "name": "expected_sequence",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "perp_open",
+      "discriminator": [
+        136,
+        119,
+        33,
+        249,
+        12,
+        88,
+        194,
+        136
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "perp_market",
+          "writable": true
+        },
+        {
+          "name": "portfolio",
+          "writable": true
+        },
+        {
+          "name": "percolator_program",
+          "address": "Perco1ator111111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "perp_trade",
+      "discriminator": [
+        23,
+        138,
+        77,
+        32,
+        45,
+        70,
+        175,
+        118
+      ],
+      "accounts": [
+        {
+          "name": "inner",
+          "accounts": [
+            {
+              "name": "player",
+              "signer": true,
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "world",
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "session",
+              "writable": true
+            },
+            {
+              "name": "session_signer",
+              "writable": true,
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      115,
+                      101,
+                      115,
+                      115,
+                      105,
+                      111,
+                      110,
+                      95,
+                      115,
+                      105,
+                      103,
+                      110,
+                      101,
+                      114
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "session"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "session_vault",
+              "writable": true
+            },
+            {
+              "name": "perp_market",
+              "writable": true
+            },
+            {
+              "name": "portfolio",
+              "writable": true
+            },
+            {
+              "name": "percolator_program",
+              "address": "Perco1ator111111111111111111111111111111111"
+            }
+          ]
+        },
+        {
+          "name": "counterparty",
+          "docs": [
+            "Counterparty portfolio owner (signs its own side; Percolator takes it writable)."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "counterparty_portfolio",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "t",
+          "type": {
+            "defined": {
+              "name": "TradeArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "perp_trade_sessions",
+      "discriminator": [
+        197,
+        72,
+        174,
+        211,
+        40,
+        40,
+        120,
+        86
+      ],
+      "accounts": [
+        {
+          "name": "inner",
+          "accounts": [
+            {
+              "name": "player",
+              "signer": true,
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "world",
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "session",
+              "writable": true
+            },
+            {
+              "name": "session_signer",
+              "writable": true,
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      115,
+                      101,
+                      115,
+                      115,
+                      105,
+                      111,
+                      110,
+                      95,
+                      115,
+                      105,
+                      103,
+                      110,
+                      101,
+                      114
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "session"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "session_vault",
+              "writable": true
+            },
+            {
+              "name": "perp_market",
+              "writable": true
+            },
+            {
+              "name": "portfolio",
+              "writable": true
+            },
+            {
+              "name": "percolator_program",
+              "address": "Perco1ator111111111111111111111111111111111"
+            }
+          ]
+        },
+        {
+          "name": "player_b",
+          "docs": [
+            "The other player (signs for their own session)."
+          ],
+          "signer": true
+        },
+        {
+          "name": "session_b"
+        },
+        {
+          "name": "session_signer_b",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session_b"
+              }
+            ]
+          }
+        },
+        {
+          "name": "portfolio_b",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "t",
+          "type": {
+            "defined": {
+              "name": "TradeArgs"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "perp_withdraw",
+      "discriminator": [
+        17,
+        19,
+        193,
+        239,
+        65,
+        17,
+        47,
+        164
+      ],
+      "accounts": [
+        {
+          "name": "inner",
+          "accounts": [
+            {
+              "name": "player",
+              "signer": true,
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "world",
+              "relations": [
+                "session"
+              ]
+            },
+            {
+              "name": "session",
+              "writable": true
+            },
+            {
+              "name": "session_signer",
+              "writable": true,
+              "pda": {
+                "seeds": [
+                  {
+                    "kind": "const",
+                    "value": [
+                      115,
+                      101,
+                      115,
+                      115,
+                      105,
+                      111,
+                      110,
+                      95,
+                      115,
+                      105,
+                      103,
+                      110,
+                      101,
+                      114
+                    ]
+                  },
+                  {
+                    "kind": "account",
+                    "path": "session"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "session_vault",
+              "writable": true
+            },
+            {
+              "name": "perp_market",
+              "writable": true
+            },
+            {
+              "name": "portfolio",
+              "writable": true
+            },
+            {
+              "name": "percolator_program",
+              "address": "Perco1ator111111111111111111111111111111111"
+            }
+          ]
+        },
+        {
+          "name": "perp_vault",
+          "writable": true
+        },
+        {
+          "name": "perp_vault_authority"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": [
+        {
+          "name": "portfolio_id",
+          "type": "u64"
+        },
+        {
+          "name": "expected_sequence",
+          "type": "u64"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "push_world_mark",
+      "discriminator": [
+        54,
+        174,
+        231,
+        198,
+        76,
+        197,
+        248,
+        55
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "world"
+        },
+        {
+          "name": "perp_market",
+          "writable": true
+        },
+        {
+          "name": "perp_oracle",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  101,
+                  114,
+                  112,
+                  95,
+                  111,
+                  114,
+                  97,
+                  99,
+                  108,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              }
+            ]
+          }
+        },
+        {
+          "name": "percolator_program",
+          "address": "Perco1ator111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "observation_sequence",
+          "type": "u64"
+        },
+        {
+          "name": "authority_epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "refund_event_leg",
+      "discriminator": [
+        240,
+        0,
+        111,
+        34,
+        122,
+        164,
+        72,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault_collateral",
+          "writable": true
+        },
+        {
+          "name": "bet_position",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "resolve_event",
+      "docs": [
+        "Permissionless: resolve the bound Bet Vault with the side the predicate",
+        "dictates. Fails (changing nothing) while the predicate is incomplete."
+      ],
+      "discriminator": [
+        184,
+        55,
+        78,
+        47,
+        114,
+        38,
+        50,
+        90
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "world",
+          "writable": true
+        },
+        {
+          "name": "resolver",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  115,
+                  111,
+                  108,
+                  118,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              }
+            ]
+          }
+        },
+        {
+          "name": "bet_vault"
+        },
+        {
+          "name": "market",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "reveal_tick",
+      "docs": [
+        "Reveal the next committed tick. Anyone may submit it; only data matching",
+        "the committed Merkle root, in order, after its eligibility time, is accepted."
+      ],
+      "discriminator": [
+        241,
+        52,
+        76,
+        193,
+        224,
+        167,
+        89,
+        99
+      ],
+      "accounts": [
+        {
+          "name": "revealer",
+          "signer": true
+        },
+        {
+          "name": "world",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "tick_index",
+          "type": "u16"
+        },
+        {
+          "name": "demand",
+          "type": "u64"
+        },
+        {
+          "name": "index_e6",
+          "type": "u64"
+        },
+        {
+          "name": "salt",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "proof",
+          "type": {
+            "vec": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settle_city",
+      "discriminator": [
+        154,
+        88,
+        241,
+        161,
+        160,
+        201,
+        56,
+        150
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "infra_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  105,
+                  110,
+                  102,
+                  114,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "world"
+              }
+            ]
+          }
+        },
+        {
+          "name": "infra_sink",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "settle_event_leg",
+      "discriminator": [
+        188,
+        114,
+        42,
+        40,
+        81,
+        110,
+        88,
+        95
+      ],
+      "accounts": [
+        {
+          "name": "caller",
+          "signer": true
+        },
+        {
+          "name": "world",
+          "relations": [
+            "session"
+          ]
+        },
+        {
+          "name": "session",
+          "writable": true
+        },
+        {
+          "name": "session_signer",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  101,
+                  115,
+                  115,
+                  105,
+                  111,
+                  110,
+                  95,
+                  115,
+                  105,
+                  103,
+                  110,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "session"
+              }
+            ]
+          }
+        },
+        {
+          "name": "session_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault",
+          "writable": true
+        },
+        {
+          "name": "bet_vault_collateral",
+          "writable": true
+        },
+        {
+          "name": "bet_position",
+          "writable": true
+        },
+        {
+          "name": "pm_amm_program",
+          "address": "GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        }
+      ],
+      "args": []
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Session",
+      "discriminator": [
+        243,
+        81,
+        72,
+        115,
+        214,
+        188,
+        72,
+        144
+      ]
+    },
+    {
+      "name": "World",
+      "discriminator": [
+        145,
+        45,
+        170,
+        174,
+        122,
+        32,
+        155,
+        124
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "CityReport",
+      "discriminator": [
+        219,
+        182,
+        142,
+        6,
+        233,
+        58,
+        40,
+        51
+      ]
+    },
+    {
+      "name": "CitySettled",
+      "discriminator": [
+        52,
+        19,
+        33,
+        175,
+        111,
+        242,
+        37,
+        67
+      ]
+    },
+    {
+      "name": "EventBound",
+      "discriminator": [
+        150,
+        163,
+        126,
+        124,
+        212,
+        39,
+        17,
+        79
+      ]
+    },
+    {
+      "name": "EventLegCommitted",
+      "discriminator": [
+        8,
+        253,
+        9,
+        55,
+        205,
+        181,
+        242,
+        216
+      ]
+    },
+    {
+      "name": "EventLegSettled",
+      "discriminator": [
+        56,
+        201,
+        146,
+        123,
+        222,
+        18,
+        193,
+        122
+      ]
+    },
+    {
+      "name": "EventResolved",
+      "discriminator": [
+        10,
+        219,
+        196,
+        209,
+        32,
+        58,
+        80,
+        212
+      ]
+    },
+    {
+      "name": "InfrastructureBuilt",
+      "discriminator": [
+        101,
+        241,
+        178,
+        184,
+        14,
+        205,
+        172,
+        216
+      ]
+    },
+    {
+      "name": "LivenessFailed",
+      "discriminator": [
+        243,
+        83,
+        233,
+        106,
+        121,
+        172,
+        20,
+        144
+      ]
+    },
+    {
+      "name": "PerpBound",
+      "discriminator": [
+        78,
+        224,
+        9,
+        3,
+        199,
+        98,
+        208,
+        7
+      ]
+    },
+    {
+      "name": "PerpFundsMoved",
+      "discriminator": [
+        38,
+        84,
+        166,
+        63,
+        252,
+        198,
+        68,
+        250
+      ]
+    },
+    {
+      "name": "PerpTraded",
+      "discriminator": [
+        165,
+        142,
+        222,
+        86,
+        51,
+        237,
+        152,
+        73
+      ]
+    },
+    {
+      "name": "SessionOpened",
+      "discriminator": [
+        34,
+        79,
+        77,
+        95,
+        195,
+        207,
+        104,
+        223
+      ]
+    },
+    {
+      "name": "TickRevealed",
+      "discriminator": [
+        185,
+        115,
+        146,
+        9,
+        31,
+        23,
+        178,
+        174
+      ]
+    },
+    {
+      "name": "WorldCreated",
+      "discriminator": [
+        111,
+        190,
+        191,
+        12,
+        58,
+        35,
+        19,
+        80
+      ]
+    },
+    {
+      "name": "WorldMarkPushed",
+      "discriminator": [
+        24,
+        164,
+        162,
+        145,
+        52,
+        72,
+        115,
+        92
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidRules",
+      "msg": "Invalid world rules"
+    },
+    {
+      "code": 6001,
+      "name": "Overflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6002,
+      "name": "AlreadyBound",
+      "msg": "Event already bound"
+    },
+    {
+      "code": 6003,
+      "name": "WrongProgram",
+      "msg": "Account is not owned by pm-AMM"
+    },
+    {
+      "code": 6004,
+      "name": "NotABetVault",
+      "msg": "Account is not a pm-AMM BetVault"
+    },
+    {
+      "code": 6005,
+      "name": "ResolverMismatch",
+      "msg": "Bet vault resolver is not this world's resolver PDA"
+    },
+    {
+      "code": 6006,
+      "name": "MintMismatch",
+      "msg": "Collateral mint mismatch"
+    },
+    {
+      "code": 6007,
+      "name": "MarketEndsBeforeDeadline",
+      "msg": "Event market ends before the event deadline"
+    },
+    {
+      "code": 6008,
+      "name": "NotAuthor",
+      "msg": "Only the world author may do this"
+    },
+    {
+      "code": 6009,
+      "name": "WorldFrozen",
+      "msg": "World is frozen after a liveness failure"
+    },
+    {
+      "code": 6010,
+      "name": "TickOutOfRange",
+      "msg": "Tick index out of range"
+    },
+    {
+      "code": 6011,
+      "name": "TickReplay",
+      "msg": "Tick already revealed (replay)"
+    },
+    {
+      "code": 6012,
+      "name": "TickOutOfOrder",
+      "msg": "Tick revealed out of order"
+    },
+    {
+      "code": 6013,
+      "name": "TickNotYetEligible",
+      "msg": "Tick not yet eligible"
+    },
+    {
+      "code": 6014,
+      "name": "ValueOutOfBounds",
+      "msg": "Tick value outside the world bounds"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidProof",
+      "msg": "Merkle proof does not match the committed root"
+    },
+    {
+      "code": 6016,
+      "name": "NotResolvable",
+      "msg": "Event not in a resolvable state"
+    },
+    {
+      "code": 6017,
+      "name": "WrongEventVault",
+      "msg": "Wrong event vault"
+    },
+    {
+      "code": 6018,
+      "name": "PredicateIncomplete",
+      "msg": "Predicate cannot be evaluated yet (incomplete reveals)"
+    },
+    {
+      "code": 6019,
+      "name": "LivenessGraceNotElapsed",
+      "msg": "Liveness grace period has not elapsed"
+    },
+    {
+      "code": 6020,
+      "name": "PredicateComplete",
+      "msg": "Predicate is complete; resolve instead of failing"
+    },
+    {
+      "code": 6021,
+      "name": "SessionError",
+      "msg": "Session error"
+    },
+    {
+      "code": 6022,
+      "name": "InsufficientCredit",
+      "msg": "Insufficient accounted credit"
+    },
+    {
+      "code": 6023,
+      "name": "ReconciliationFailed",
+      "msg": "Vault delta does not match the accounted amount"
+    },
+    {
+      "code": 6024,
+      "name": "AlreadySettled",
+      "msg": "Leg already settled"
+    },
+    {
+      "code": 6025,
+      "name": "WrongPerpMarket",
+      "msg": "Not this world's perp market"
+    },
+    {
+      "code": 6026,
+      "name": "NoIndexYet",
+      "msg": "No verified world index yet"
+    },
+    {
+      "code": 6027,
+      "name": "SeasonOver",
+      "msg": "The season is over: capacity can no longer be built"
+    },
+    {
+      "code": 6028,
+      "name": "SeasonIncomplete",
+      "msg": "The season is not complete"
+    },
+    {
+      "code": 6029,
+      "name": "EventLegOpen",
+      "msg": "Settle the event leg before settling the city"
+    },
+    {
+      "code": 6030,
+      "name": "CityAlreadySettled",
+      "msg": "City already settled"
+    }
+  ],
+  "types": [
+    {
+      "name": "CityReport",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "peak_demand",
+            "type": "u64"
+          },
+          {
+            "name": "capacity",
+            "type": "u64"
+          },
+          {
+            "name": "lights_on",
+            "type": "bool"
+          },
+          {
+            "name": "unserved_demand",
+            "type": "u64"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          },
+          {
+            "name": "vault_balance",
+            "type": "u64"
+          },
+          {
+            "name": "unaccounted_external",
+            "type": "u64"
+          },
+          {
+            "name": "liability_covered",
+            "type": "bool"
+          },
+          {
+            "name": "season_complete",
+            "type": "bool"
+          },
+          {
+            "name": "index_e6",
+            "type": "u64"
+          },
+          {
+            "name": "unit_cost",
+            "type": "u64"
+          },
+          {
+            "name": "event_proceeds",
+            "type": "u64"
+          },
+          {
+            "name": "perp_collateral",
+            "type": "u64"
+          },
+          {
+            "name": "perp_proceeds",
+            "type": "u64"
+          },
+          {
+            "name": "infra_units",
+            "type": "u64"
+          },
+          {
+            "name": "blackout_ticks",
+            "type": "u16"
+          },
+          {
+            "name": "worst_shortfall",
+            "type": "u64"
+          },
+          {
+            "name": "repair_cost",
+            "type": "u64"
+          },
+          {
+            "name": "city_settled",
+            "type": "bool"
+          },
+          {
+            "name": "repair_paid",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "CitySettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "blackout_ticks",
+            "type": "u16"
+          },
+          {
+            "name": "repair_cost",
+            "type": "u64"
+          },
+          {
+            "name": "repair_paid",
+            "type": "u64"
+          },
+          {
+            "name": "survived",
+            "type": "bool"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventBound",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "bet_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_end_ts",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventLegCommitted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "yes",
+            "type": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventLegSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "proceeds",
+            "type": "u64"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EventResolved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "yes",
+            "type": "bool"
+          },
+          {
+            "name": "revealed_count",
+            "type": "u16"
+          },
+          {
+            "name": "peak_demand",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InfrastructureBuilt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "units",
+            "type": "u64"
+          },
+          {
+            "name": "cost",
+            "type": "u64"
+          },
+          {
+            "name": "total_units",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LivenessFailed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "revealed_count",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpBound",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "market",
+            "type": "pubkey"
+          },
+          {
+            "name": "oracle",
+            "type": "pubkey"
+          },
+          {
+            "name": "market_id",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpFundsMoved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "deposit",
+            "type": "bool"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "available",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PerpTraded",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "size_q",
+            "type": "i128"
+          },
+          {
+            "name": "exec_price",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Session",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "budget",
+            "type": "u64"
+          },
+          {
+            "name": "available",
+            "docs": [
+              "Internal liability: credit the player can allocate or spend."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "event_state",
+            "type": "u8"
+          },
+          {
+            "name": "event_side_yes",
+            "type": "bool"
+          },
+          {
+            "name": "event_stake",
+            "type": "u64"
+          },
+          {
+            "name": "event_proceeds",
+            "type": "u64"
+          },
+          {
+            "name": "perp_state",
+            "type": "u8"
+          },
+          {
+            "name": "perp_collateral",
+            "type": "u64"
+          },
+          {
+            "name": "perp_proceeds",
+            "type": "u64"
+          },
+          {
+            "name": "infra_units",
+            "type": "u64"
+          },
+          {
+            "name": "infra_spent",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "signer_bump",
+            "type": "u8"
+          },
+          {
+            "name": "perp_portfolio",
+            "type": "pubkey"
+          },
+          {
+            "name": "units_by_reveal",
+            "docs": [
+              "units_by_reveal[k] = units built while k ticks had been revealed; they serve ticks >= k."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                33
+              ]
+            }
+          },
+          {
+            "name": "city_settled",
+            "type": "bool"
+          },
+          {
+            "name": "repair_cost",
+            "type": "u64"
+          },
+          {
+            "name": "repair_paid",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SessionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "session",
+            "type": "pubkey"
+          },
+          {
+            "name": "budget",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TickRevealed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "tick_index",
+            "type": "u16"
+          },
+          {
+            "name": "demand",
+            "type": "u64"
+          },
+          {
+            "name": "index_e6",
+            "type": "u64"
+          },
+          {
+            "name": "event_hit",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TradeArgs",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "portfolio_id",
+            "type": "u64"
+          },
+          {
+            "name": "position_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "cp_portfolio_id",
+            "type": "u64"
+          },
+          {
+            "name": "cp_position_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "size_q",
+            "docs": [
+              "Positive = session goes long."
+            ],
+            "type": "i128"
+          },
+          {
+            "name": "exec_price",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "World",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "version",
+            "type": "u8"
+          },
+          {
+            "name": "world_id",
+            "type": "u64"
+          },
+          {
+            "name": "author",
+            "type": "pubkey"
+          },
+          {
+            "name": "collateral_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "rules",
+            "type": {
+              "defined": {
+                "name": "WorldRules"
+              }
+            }
+          },
+          {
+            "name": "revealed_count",
+            "type": "u16"
+          },
+          {
+            "name": "last_index_e6",
+            "type": "u64"
+          },
+          {
+            "name": "last_demand",
+            "type": "u64"
+          },
+          {
+            "name": "peak_demand",
+            "type": "u64"
+          },
+          {
+            "name": "event_hit",
+            "type": "bool"
+          },
+          {
+            "name": "event_hit_tick",
+            "type": "u16"
+          },
+          {
+            "name": "event_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "event_market",
+            "type": "pubkey"
+          },
+          {
+            "name": "event_status",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "resolver_bump",
+            "type": "u8"
+          },
+          {
+            "name": "perp_market",
+            "docs": [
+              "Continuous-exposure leg: Percolator market whose mark only this world can push."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "perp_asset_index",
+            "type": "u16"
+          },
+          {
+            "name": "perp_market_id",
+            "type": "u64"
+          },
+          {
+            "name": "perp_oracle_bump",
+            "type": "u8"
+          },
+          {
+            "name": "demands",
+            "docs": [
+              "Revealed demand and index of each tick (array position = tick); zero until revealed."
+            ],
+            "type": {
+              "array": [
+                "u64",
+                32
+              ]
+            }
+          },
+          {
+            "name": "indices_e6",
+            "type": {
+              "array": [
+                "u64",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "WorldCreated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "world_id",
+            "type": "u64"
+          },
+          {
+            "name": "merkle_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "WorldMarkPushed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "world",
+            "type": "pubkey"
+          },
+          {
+            "name": "tick",
+            "type": "u16"
+          },
+          {
+            "name": "mark_e6",
+            "type": "u64"
+          },
+          {
+            "name": "slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WorldRules",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "merkle_root",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "rules_hash",
+            "docs": [
+              "sha256 of the off-chain scenario document (informational, immutable)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "start_ts",
+            "type": "i64"
+          },
+          {
+            "name": "tick_interval_secs",
+            "type": "i64"
+          },
+          {
+            "name": "tick_count",
+            "type": "u16"
+          },
+          {
+            "name": "event_deadline_ts",
+            "type": "i64"
+          },
+          {
+            "name": "demand_threshold",
+            "type": "u64"
+          },
+          {
+            "name": "demand_max",
+            "type": "u64"
+          },
+          {
+            "name": "index_min_e6",
+            "type": "u64"
+          },
+          {
+            "name": "index_max_e6",
+            "type": "u64"
+          },
+          {
+            "name": "liveness_grace_secs",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ]
+}

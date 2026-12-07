@@ -82,7 +82,7 @@ class Season {
       await spl.mintTo(c, K.payer, mint, ata[n], K.payer, (n === "operator" ? 1000n : n === "mm" ? 500n : BUDGET) * DEC);
     }
     await spl.getOrCreateAssociatedTokenAccount(c, K.payer, mint, sdk.PROTOCOL_DAO, true);
-    const IDL = JSON.parse(fs.readFileSync(path.join(L.REPO, "target/idl/worldkeepers.json"), "utf8"));
+    const IDL = L.loadIdl();
     this.WK = new web3.PublicKey(IDL.address);
     this.wk = new anchor.Program(IDL, new anchor.AnchorProvider(c, new anchor.Wallet(K.payer), { commitment: "confirmed" }));
     this.parser = new anchor.EventParser(this.WK, new anchor.BorshCoder(IDL));

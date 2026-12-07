@@ -88,8 +88,9 @@ host controls keep those ports private:
 1. A Linux VM with at least 4 vCPU and 8 GB RAM, plus a DNS name. **This costs money or needs an
    existing authorized machine: owner decision.**
 2. `git clone --branch v0.4 https://github.com/Faadil1/worldkeepers.git /opt/worldkeepers`, then
-   follow the README "Reproduce" steps: the pinned toolchain, `anchor build`, `npm ci` in
-   `proofs/`, and `cargo build --release` in `proofs/perp/` for `wk_perp_tool`.
+   install Node ≥ 20, Rust **1.99.0** and Agave 3.0.14, then `npm ci` in `proofs/` and
+   `cargo +1.99.0 build --release --locked` in `proofs/perp/` for `wk_perp_tool`. Anchor is not
+   needed: the program binary and its IDL are committed in `evidence/v0.4/binaries/`.
 3. `useradd --system worldkeepers` and give it `/opt/worldkeepers`.
 4. Invites: `node deploy/invite.js benita` (shown once). Put the printed JSON lines into
    `/etc/worldkeepers/invites.json` as an array (chmod 600).
@@ -133,12 +134,19 @@ It changes nothing and reads no secrets.
    systemd=true
    ```
    Then run `wsl.exe --shutdown` from Windows. **This restarts every WSL distribution.**
-2. **Toolchain.** Node ≥ 20; Rust stable (for `wk_perp_tool`); the Agave 3.0.14 release
+2. **Toolchain.** Node ≥ 20; **Rust 1.99.0** (for `wk_perp_tool`); the Agave 3.0.14 release
    (`solana-test-validator`), as in the README "Reproduce" steps.
+   - **Rust 1.99.0 is the compatible host toolchain** (`rustup toolchain install 1.99.0`).
+     Rust 1.100.1 fails to compile `solana-client` 1.18.26 (a never-type inference change).
+     Confirmed on the OptiPlex host: 1.99.0 with `--locked` builds; 1.100.1 does not.
    - **Anchor is not needed.** The validator loads the committed, hash-checked build in
-     `evidence/v0.4/binaries/` (`deploy/run-validator.sh` verifies it).
+     `evidence/v0.4/binaries/` (`deploy/run-validator.sh` verifies it). The app and the proof
+     scripts load the committed IDL from the same folder,
+     `worldkeepers-v0.4-idl-ff7333f2.json`, and check its SHA-256 before use. `target/` is not
+     needed. To use a locally rebuilt IDL instead, set `WK_IDL=target/idl/worldkeepers.json`
+     (no checksum check then).
 3. **Build and dependencies:**
-   - `cargo build --release` in `proofs/perp/`;
+   - `cargo +1.99.0 build --release --locked` in `proofs/perp/`;
    - `npm ci` in `proofs/`.
 4. **Keep Windows awake during the playtest.** Set sleep to "never" on AC power, and keep one
    WSL terminal open: WSL may stop an idle distribution.

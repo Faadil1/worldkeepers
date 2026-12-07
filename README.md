@@ -160,7 +160,9 @@ security controls.
 | `media/` | current demo, thumbnail and archived recordings |
 
 ## Pinned versions
-- Agave / solana-test-validator **3.0.14**, platform-tools **v1.52** (rustc 1.89), Anchor **1.0.1**.
+- Agave / solana-test-validator **3.0.14**, platform-tools **v1.52** (rustc 1.89), Anchor **1.0.1** (development only).
+- Host Rust for `wk_perp_tool`: **1.99.0** with `--locked`. Rust 1.100.1 fails to compile `solana-client` 1.18.26.
+- Committed V0.4 program binary and IDL: `evidence/v0.4/binaries/` (see `SHA256SUMS`). The app and scripts load that IDL by default; set `WK_IDL=target/idl/worldkeepers.json` to use a fresh `anchor idl build` instead.
 - pm-AMM program `GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y`:
   - Proofs use the **binary dumped from devnet** (sha256 `f8c52a12…3460`).
   - The source build of `d5b407b` is **not** byte-identical to it.
@@ -174,7 +176,7 @@ security controls.
 ```bash
 . scripts/env.sh
 scripts/build-sbf.sh programs/worldkeepers && mkdir -p target/idl && anchor idl build -p worldkeepers -o target/idl/worldkeepers.json
-(cd proofs && npm ci) && (cd proofs/perp && cargo build --release)
+(cd proofs && npm ci) && (cd proofs/perp && cargo +1.99.0 build --release --locked)
 scripts/localnet.sh start                       # verifies fixture hashes, loads all four programs
 (cd proofs && node predict/script-a.js)         # ~13 min (waits for pm-AMM market and void clocks)
 (cd proofs && node session/script-s.js)         # ~7 min

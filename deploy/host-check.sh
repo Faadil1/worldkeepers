@@ -34,9 +34,11 @@ for c in node npm cargo rustc solana solana-test-validator anchor git; do
   if have "$c"; then printf '%-22s %s\n' "$c" "$("$c" --version 2>&1 | head -1)"; else printf '%-22s MISSING\n' "$c"; fi
 done
 have openssl && printf '%-22s %s\n' openssl "$(openssl version)"
-echo "need: node >= 20, cargo (stable), Agave solana-test-validator 3.0.14. Anchor is NOT needed on the host:"
-echo "      the validator loads the committed verified build (evidence/v0.4/binaries, sha256 8a1fc5c4...)."
-[ -x proofs/perp/target/release/wk_perp_tool ] && echo "wk_perp_tool: built" || echo "wk_perp_tool: not built (cargo build --release in proofs/perp)"
+echo "need: node >= 20, Rust 1.99.0 (1.100.x fails on solana-client 1.18.26), Agave solana-test-validator 3.0.14."
+echo "      Anchor is NOT needed on the host: the program binary (sha256 8a1fc5c4...) and its IDL"
+echo "      (sha256 ff7333f2...) are committed in evidence/v0.4/binaries."
+have rustup && { rustup toolchain list | grep -q '^1\.99\.0' && echo "rust 1.99.0: installed" || echo "rust 1.99.0: missing (rustup toolchain install 1.99.0)"; }
+[ -x proofs/perp/target/release/wk_perp_tool ] && echo "wk_perp_tool: built" || echo "wk_perp_tool: not built (cargo +1.99.0 build --release --locked in proofs/perp)"
 [ -d proofs/node_modules ] && echo "proofs/node_modules: present" || echo "proofs/node_modules: missing (npm ci in proofs/)"
 [ -r evidence/v0.4/binaries/SHA256SUMS ] && (cd evidence/v0.4/binaries && sha256sum -c SHA256SUMS 2>&1 | sed 's/^/verified build: /')
 

@@ -13,7 +13,7 @@ const { web3, spl } = L;
 const BN = require("bn.js");
 
 const PM_AMM = new web3.PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
-const WK_IDL = JSON.parse(fs.readFileSync(path.join(L.REPO, "target/idl/worldkeepers.json"), "utf8"));
+const WK_IDL = L.loadIdl();
 const WK = new web3.PublicKey(WK_IDL.address);
 const DEC = 1_000_000n;
 const usd = n => BigInt(Math.round(n * 1e6));

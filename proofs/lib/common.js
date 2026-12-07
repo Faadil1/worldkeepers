@@ -10,6 +10,19 @@ const J = (x, sp) => JSON.stringify(x, (k, v) => (typeof v === "bigint" ? v.toSt
 const DEVNET_GENESIS = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
 const MAINNET_GENESIS = "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"; // well-known constant; never contacted
 const REPO = path.resolve(__dirname, "../..");
+// Worldkeepers IDL: the committed, checksummed V0.4 artifact (no Anchor needed on the host).
+// WK_IDL may point elsewhere (e.g. target/idl/worldkeepers.json after a local anchor build).
+const IDL_ARTIFACT = "evidence/v0.4/binaries/worldkeepers-v0.4-idl-ff7333f2.json";
+const IDL_SHA256 = "ff7333f2993e0bc87c1f38e0ea58b5193ef06ffd65801fdbe26b6cc19447cdb3";
+function loadIdl() {
+  const f = process.env.WK_IDL ? path.resolve(process.env.WK_IDL) : path.join(REPO, IDL_ARTIFACT);
+  const raw = fs.readFileSync(f);
+  if (!process.env.WK_IDL) {
+    const h = crypto.createHash("sha256").update(raw).digest("hex");
+    if (h !== IDL_SHA256) throw new Error(`IDL checksum mismatch for ${f}: ${h}`);
+  }
+  return JSON.parse(raw.toString("utf8"));
+}
 
 class Recorder {
   constructor(name) {
@@ -155,4 +168,5 @@ function commitPath(world, ticks) {
 }
 
 module.exports = { web3, spl, RPC, REPO, Recorder, guardedConnection, newKey, airdrop, send, expectReject, sleep,
-  chainTime, waitUntil, mintSnapshot, tokenBal, commitPath, leafHash, DEVNET_GENESIS, MAINNET_GENESIS };
+  chainTime, waitUntil, mintSnapshot, tokenBal, commitPath, leafHash, DEVNET_GENESIS, MAINNET_GENESIS,
+  loadIdl, IDL_ARTIFACT, IDL_SHA256 };
