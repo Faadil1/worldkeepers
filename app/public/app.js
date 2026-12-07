@@ -156,7 +156,7 @@ function report() {
   const evLine = t.eventState === 0 ? "No cover bought." : ev.refunded ? `Market never opened: ${fmt(t.eventStake)} refunded.`
     : `${t.eventSide === "YES" ? "Insured" : "Bet against"} with ${fmt(t.eventStake)} → ${fmt(t.eventProceeds)} back. Heat wave: ${ev.outcome === "YES" ? "yes" : "no"}.`;
   const hedgeLine = t.perpCollateral === 0 ? "No hedge opened." : `${fmt(t.perpCollateral)} in → ${fmt(t.perpProceeds)} back (${signed(t.perpProceeds - t.perpCollateral)}).`;
-  const saved = S.repairsWithoutUnits - cost;
+  const saved = S.repairsWithoutUnits - cost, refOpen = !!(box.querySelector(".ref") || {}).open;
   box.innerHTML = `
     <div class="card-h"><h2>Season report</h2><span class="pill ${bt === 0 ? "good" : r.survived ? "" : "bad"}">${bt === 0 ? "no blackouts" : r.survived ? "repaired" : "left dark"}</span></div>
     <p class="headline">${head}</p>
@@ -172,6 +172,7 @@ function report() {
       <p>From the integrated test on this build (scripted players). Every city had the same 2 grid units, so every city suffered the same blackout. Only the financial tools differed.</p>
       <table><tr><th>Strategy</th><th>Repairs</th><th>Standing (credits left − unpaid)</th></tr>${REFERENCE.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</table></details>
     <p class="sig">Repairs settled on-chain in <code title="${r.settleSig}">${(r.settleSig || "").slice(0, 16)}…</code> · report <code title="${r.sig}">${(r.sig || "").slice(0, 16)}…</code></p>`;
+  if (refOpen) box.querySelector(".ref").open = true;
   if (box.hidden) { box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 

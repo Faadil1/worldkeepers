@@ -69,3 +69,19 @@ Unless the filename says otherwise, they come from the clean-checkout heat-wave 
 - `INJECTED-…`: the display check above. These are not gameplay.
 
 The earlier V0.4 screenshots were removed. They predate the display fixes.
+
+## Demo recording (2026-12-07, submission sprint)
+- **Two real heat-wave seasons were recorded** with `scripts/record-demo.js`, from a fresh
+  server each time (`WK_SCENARIO=heatwave`, disclosed).
+  - Take 1 ran 134.8 s, over the 2-minute target. It was discarded.
+  - Take 2 is `media/worldkeepers-demo.mp4`: 114.3 s, 0 page errors.
+  - Records: `playtest/demo-take1-…` and `playtest/demo-take2-…`. Take 2's shot log is in `media/demo-beats.json`.
+- **Take 2 outcome on-chain**:
+  - day 3 dark;
+  - insurance 25 → 50.00;
+  - hedge 15 → 30.83;
+  - repairs 71.88 paid by `settle_city`;
+  - 28.46 left.
+  These are the same numbers as the clean-checkout run.
+- **Bug found and fixed while recording.** The season report redrew every poll, which closed the
+  five-strategy table a player had just opened. It now stays open.

@@ -25,7 +25,8 @@ This gives each primitive a distinct role:
 - Grid units **prevent** damage, but must be planned ahead.
 - Event protection pays a **fixed amount for a discrete event**. It arrives after the deadline,
   so it funds recovery and cannot buy capacity in time.
-- A long index position **hedges what capacity and repairs cost**.
+- A long index position gains when the index rises. It can offset part or all of what a rising index adds to
+  capacity and repairs, depending on its size and timing. It is not a matched hedge.
 
 ### 2. Event market launch window and refunds
 pm-AMM refuses to launch a bet vault with less than 5 minutes of market left (`InvalidDuration`).

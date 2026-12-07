@@ -10,7 +10,7 @@ late surge) is sealed on-chain before you act, and its days are revealed one at 
 |---|---|---|
 | **Grid** | Prevents blackouts, but only from the day after you build | session treasury buys capacity priced in the world index |
 | **Insurance** | Pays out if a heat wave arrives by day 5; the payout funds repairs | a pm-AMM (PREDICT) bet vault that only the world can resolve, from its own revealed days |
-| **Price hedge** | Gains when energy and materials prices rise, offsetting what building and repairs cost | a Percolator perpetual whose mark only the world can move, to its latest verified index |
+| **Price hedge** | Gains when energy and materials prices rise, so it can offset some or all of what higher prices add to building and repairs. How much depends on its size and timing: it is not a matched hedge | a Percolator perpetual whose mark only the world can move, to its latest verified index |
 
 Every day whose demand exceeds the grid in service is a blackout. Closing the season charges
 the repair bill to your treasury on-chain. If the treasury cannot pay, the city stays dark.
@@ -20,10 +20,13 @@ V0.4 is a **local prototype**: it runs on a local Solana validator with test tok
 keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
 No devnet or mainnet transaction has been made.
 
+- Demo video (captioned, about 2 minutes, real product footage): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4)
 - How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Why pm-AMM (PREDICT bounty): [`docs/PREDICT_BOUNTY.md`](docs/PREDICT_BOUNTY.md)
 - Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
 - Demo storyboard: [`docs/DEMO_STORYBOARD.md`](docs/DEMO_STORYBOARD.md)
 - Devnet readiness (plan only): [`docs/DEVNET_PLAN.md`](docs/DEVNET_PLAN.md)
+- Human playtest protocol: [`docs/PLAYTEST_PROTOCOL.md`](docs/PLAYTEST_PROTOCOL.md)
 - Verification of this build: [`evidence/v0.4/VERIFICATION.md`](evidence/v0.4/VERIFICATION.md)
 
 ![Season report after a heat wave](evidence/v0.4/screens-final/5-report-desktop.png)
@@ -112,4 +115,4 @@ Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
 
 ## Licensing
 - Third-party binaries and their licenses are listed in `THIRD_PARTY_NOTICES.md`, with full texts in `licenses/`.
-- The license for the Worldkeepers source in this repository has not been chosen yet.
+- The license for the Worldkeepers source has not been chosen yet. Apache-2.0 is proposed, pending co-owner approval: see `docs/LICENSE_PROPOSAL.md`.
