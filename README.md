@@ -1,37 +1,119 @@
 # Worldkeepers
 
+### Playable risk intelligence
+
 **Keep a city's lights on through a season you cannot see ahead.**
 
-Halden needs power for eight days. One of three possible seasons (mild, an early heat wave or a
-late surge) is sealed on-chain before you act, and its days are revealed one at a time. You have
-100 credits and three tools, each with its own job:
+Build. Insure. Hedge. Survive.
 
-| Tool | What it does | On-chain |
+Worldkeepers is a strategy game that turns prediction markets and perpetuals into tools for managing risk rather than an exercise in trading. You are responsible for Halden, a city facing eight uncertain days. With 100 test credits and three different tools, your decisions determine whether the city can recover when the lights go out.
+
+Built for the **Solana Perps & Prediction Markets Hackathon** · PREDICT pm-AMM × Percolator.
+
+[Watch the product demo](media/worldkeepers-demo.mp4) · [Submission pack](docs/SUBMISSION.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](evidence/v0.4/FSS-03_RECEIPT.md) · [PREDICT bounty](docs/PREDICT_BOUNTY.md)
+
+![Worldkeepers — Halden during a blackout in the redesigned FSS-03 interface](evidence/v0.4/fss-03/screens/after/05-blackout-1280-fold.jpg)
+
+> **Release status:** V0.4 / FSS-03 release candidate. Playable on a local Solana test validator. An invite-only hosted mode has been rehearsed over loopback HTTPS, but **no public or remote playtest URL is live**. FSS-04 prepared a deployment to the owner's OptiPlex (WSL2), which has not been carried out. No devnet or mainnet deployment, real funds, or human playtests. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
+
+## The game
+
+One of three possible seasons (mild, early heat wave or late surge) is committed on-chain before you act. Days are revealed in order, with proofs checked against that commitment. The player does not see the selected season in advance; the world author does know it. The commitment is binding, not a guarantee of secrecy from the author.
+
+| Tool | Your decision | What happens on-chain |
 |---|---|---|
-| **Grid** | Prevents blackouts, but only from the day after you build | session treasury buys capacity priced in the world index |
-| **Insurance** | Pays out if a heat wave arrives by day 5; the payout funds repairs | a pm-AMM (PREDICT) bet vault that only the world can resolve, from its own revealed days |
-| **Price hedge** | Gains when energy and materials prices rise, so it can offset some or all of what higher prices add to building and repairs. How much depends on its size and timing: it is not a matched hedge | a Percolator perpetual whose mark only the world can move, to its latest verified index |
+| **Build — Grid capacity** | Spend credits to prevent future blackouts | The session treasury buys capacity at the current world index; new units protect only later days |
+| **Insure — Event risk** | Stake on whether demand reaches 1.0 GW by day 5 | A PREDICT pm-AMM Bet Vault v2 resolves from verified world state; winners split the pot |
+| **Hedge — Price risk** | Choose exposure to rising or falling energy and materials prices | A Percolator perpetual receives world-driven price updates; settled proceeds return to the treasury |
 
-Every day whose demand exceeds the grid in service is a blackout. Closing the season charges
-the repair bill to your treasury on-chain. If the treasury cannot pay, the city stays dark.
-The season report shows what each decision did.
+Insurance cannot prevent a blackout. A hedge follows prices, not the heat-wave outcome, and may gain or lose depending on size, direction and timing. It is not a matched hedge.
 
-V0.4 is a **local prototype**: it runs on a local Solana validator with test tokens and disposable
-keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
-No devnet or mainnet transaction has been made, and no hosted playtest is live.
+If demand exceeds grid capacity, the city suffers a blackout. At the end of the season, repair costs are charged by the on-chain `settle_city` instruction. Unpaid repairs leave the city dark. The final report explains the consequences of each decision.
 
-- Demo video, narrated (118.6 s, real product footage, synthesized voice): [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4). Silent captioned cut: [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4). Played by an automated recorder script on localnet, not a human. The FSS-02 cuts are archived in [`media/archive/fss-02/`](media/archive/fss-02/)
-- How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Why pm-AMM (PREDICT bounty): [`docs/PREDICT_BOUNTY.md`](docs/PREDICT_BOUNTY.md)
-- Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
-- Demo storyboard: [`docs/DEMO_STORYBOARD.md`](docs/DEMO_STORYBOARD.md)
-- Devnet readiness (plan only): [`docs/DEVNET_PLAN.md`](docs/DEVNET_PLAN.md)
-- Human playtest protocol: [`docs/PLAYTEST_PROTOCOL.md`](docs/PLAYTEST_PROTOCOL.md)
-- Verification of this build: [`evidence/v0.4/VERIFICATION.md`](evidence/v0.4/VERIFICATION.md)
-- Product experience audit and redesign (FSS-03): [`docs/UX_AUDIT.md`](docs/UX_AUDIT.md)
-- Hosted playtest package (not deployed; includes the OptiPlex/WSL2 plan): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+### A complete season, not just a trading interface
 
-![Halden on a blackout day, final interface](evidence/v0.4/fss-04/screens/05-blackout-1280-fold.jpg)
+| Plan | Settlement and outcome |
+|---|---|
+| ![Planning on mobile with persistent treasury and action dock](evidence/v0.4/fss-03/screens/after/03-pre-season-390-fold.jpg) | ![Season report on mobile](evidence/v0.4/fss-03/screens/after/09-reported-390-fold.jpg) |
+
+The redesigned experience includes a mission introduction, reactive city skyline, sealed day tiles, evolving forecast, persistent treasury and city status, action cost previews, mobile action dock, guided settlement, and a dedicated final report. It also handles loading, failed seasons and lost connections without inventing balances.
+
+[See all before/after screens](evidence/v0.4/fss-03/screens/) · [Read the UX audit](docs/UX_AUDIT.md)
+
+## Why both primitives matter
+
+A discrete event and a continuously moving price are different risks. Worldkeepers composes both on one canonical world state and one session treasury.
+
+```mermaid
+flowchart TD
+    W["Committed world: ordered, verified reveals"]
+    W --> E["PREDICT pm-AMM: event resolution"]
+    W --> P["Percolator: price exposure"]
+    E --> T["Session treasury: measured transfers"]
+    P --> T
+    T --> G["Grid construction"]
+    T --> R["On-chain repair settlement"]
+    R --> O["City outcome and season report"]
+```
+
+The world uses program-derived authorities to resolve the event and push verified price observations. Cross-program invocations compose the existing Solana programs; individual settlement and accounting operations are atomic, not the season as a whole.
+
+In one controlled integration test, five scripted sessions had the same grid, blackout and repair bill. Their financial strategies differed.
+
+| Strategy | Repairs paid (rounded) |
+|---|---:|
+| Insurance + hedge | 100% |
+| Hedge only | 99.2% |
+| Insurance only | 94.4% |
+| Grid only | 79.5% |
+| Both positions lost | 30.0% |
+
+Only the combined strategy covered the entire bill **in this particular test**. This is not a universal strategy recommendation or a claim of user traction. [Inspect the integrated test evidence](evidence/v0.4/fss-03/proofs/).
+
+## Demonstration
+
+[**Watch Worldkeepers in action**](media/worldkeepers-demo.mp4)
+
+The latest demo uses the redesigned interface. It lasts approximately 121 seconds in the original recording, with captions and no audio. It shows a real localnet season driven by an automated browser recorder, with the heat-wave scenario selected in advance. Waiting periods are cut and disclosed. The original FSS-02 videos are [archived](media/archive/fss-02/).
+
+A **narrated version** (118.6 s, English, synthesized voice disclosed on the end card, not yet reviewed by ear) is made from the same frames: [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4).
+
+| Heat-wave demo | Test credits |
+|---|---:|
+| Initial treasury | 100.00 |
+| Grid construction | −40.50 |
+| Net insurance gain | +25.00 |
+| Net hedge gain | +15.83 |
+| Repairs paid on-chain | −71.88 |
+| Final treasury | **28.46** |
+
+One blackout; all repairs paid. Figures rounded from measured on-chain flows. [Demo storyboard](docs/DEMO_STORYBOARD.md) · [Shot log](media/demo-beats.json)
+
+## Verified engineering
+
+FSS-03 fresh localnet proof runs and hosted-mode rehearsal (December 7, 2026):
+
+| Verification | Result |
+|---|---:|
+| Script A — prediction market | 39/39 |
+| Script S — session treasury | 31/31 |
+| Script I — integrated primitives | 42/42 |
+| **Total protocol checks** | **112/112** |
+| Hosted-mode security and isolation checks | 41/41 |
+| Replay transaction signatures confirmed live | 32/32 |
+| HTTPS season vault reconciliation | 2/2 |
+
+Automated browser runs covered heat wave, mild, late surge, mobile refund, hosted replay and report-table persistence. The protocol binaries, IDs and economic rules remain unchanged. A prior FSS-02 integrated run failed under concurrent load; the isolated rerun passed. FSS-03 ran the integrated suite alone. The first hosted season's earlier signatures were pruned before retrospective verification; the replay was checked live.
+
+**Evidence:** [FSS-03 receipt](evidence/v0.4/FSS-03_RECEIPT.md) · [FSS-02 receipt](evidence/v0.4/FSS-02_RECEIPT.md) · [V0.4 verification](evidence/v0.4/VERIFICATION.md) · [Raw FSS-03 records](evidence/v0.4/fss-03/)
+
+These are automated test results, not a security audit, human playtests, trading volume or production adoption.
+
+## Play remotely (planned)
+
+The hosted-mode package includes invite sign-in, isolated seasons, CSRF protection, request validation, rate limits, expiry, and a persistent game server/keeper backed by a local test validator. It was tested over HTTPS on the development machine only.
+
+A real host must still be selected and authorized. The Caddy, systemd and firewall configuration has not been validated on a public host. Do not expose validator RPC, WebSocket or faucet ports. The proposed temporary host is the owner's Windows 11 OptiPlex under WSL2, reached through Cloudflare Tunnel with Access, or Tailscale Serve. See the [deployment guide](docs/DEPLOYMENT.md) and [human playtest protocol](docs/PLAYTEST_PROTOCOL.md).
 
 ## Play a season (local)
 Build once (see "Reproduce" below), then:
@@ -43,7 +125,7 @@ Open the page and press **Start a season**. Setup takes about a minute. The card
 always says what to do next, and its button does it (on a phone, the button sits in the bottom
 dock, next to the Build / Insure / Hedge tabs):
 
-1. **Plan** (about 3 minutes): insure against the heat wave or bet against it, open a price
+1. **Plan** (about 4 minutes): insure against the heat wave or bet against it, open a price
    hedge, and build grid units.
 2. **Season**: one day is revealed every 30 seconds. The forecast rules out seasons that no
    longer fit. Units you build now protect from the next day.
@@ -74,6 +156,8 @@ security controls.
 | `proofs/analysis/void-reconcile.py` | void-scenario balance reconciliation from script A evidence |
 | `app/` | local game: `season.js` (world, markets, scripted counterparties and keeper on localnet), `server.js` (localhost API), `public/` (browser UI) |
 | `evidence/` | raw run JSON (every tx signature, error, balance), console logs, binary hashes |
+| `deploy/` | hosted-mode configuration templates, invite generator and validator service |
+| `media/` | current demo, thumbnail and archived recordings |
 
 ## Pinned versions
 - Agave / solana-test-validator **3.0.14**, platform-tools **v1.52** (rustc 1.89), Anchor **1.0.1**.
@@ -96,12 +180,11 @@ scripts/localnet.sh start                       # verifies fixture hashes, loads
 (cd proofs && node session/script-s.js)         # ~7 min
 (cd proofs && node integrated/script-i.js)      # ~9 min
 ```
-To run scripts in parallel, give each one its own validator:
-`WK_LOCALNET_NAME=x WK_RPC_PORT=28899 scripts/localnet.sh start` with `WK_RPC=http://127.0.0.1:28899`.
+Run the integrated Script I alone on a freshly reset validator to reduce timing-related failures under load. For separate validator instances, use `WK_LOCALNET_NAME=x WK_RPC_PORT=28899 scripts/localnet.sh start` with `WK_RPC=http://127.0.0.1:28899`.
 Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
 
 ## Known limits
-- Localnet only. The devnet cluster itself is untested.
+- Localnet only. The devnet cluster itself is untested; no public deployment or external URL exists. See [devnet readiness](docs/DEVNET_PLAN.md).
 - The perp counterparty is a scripted market maker. The PREDICT counterparties are scripted
   accounts. This is not traction.
 - Percolator needs a keeper (double-crank liquidation, crank before any action) and per-side
@@ -114,11 +197,17 @@ Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
   `evidence/predict-script-a/void-reconciliation.json`.
 - pm-AMM refuses to launch a bet vault with less than 5 minutes of market left. A world must
   launch promptly after the commit window. Otherwise its stakes go through `refund_event_leg`.
-- The game is single-player: one human session against scripted counterparties on one
-  machine. It is not multiplayer and has no wallet integration.
+- Single-player seasons against scripted counterparties; hosted mode isolates testers but is not multiplayer. No wallet integration or in-game live prediction-market trading. Human playtests completed: 0.
+- The world author knows the selected season. A binding commitment does not guarantee secrecy from the author.
+- The hosted validator and app restart with a fresh chain; in-progress seasons cannot resume. Host-level network isolation still needs verification.
+- Worldkeepers and the experimental Percolator engine are unaudited and must not be used with real funds.
 - V0.3 evidence (`evidence/*` before V0.4) was produced by binary `v0.3c-83e3cd5d`. That version
   priced the season against the final peak only, which let a player build capacity after the
   peak was revealed. V0.4 changes this rule. See `evidence/v0.4/`.
+
+## Where Worldkeepers could go next
+
+Our initial adoption hypothesis is that crypto-curious strategy players and educators can learn the difference between prevention, event protection and price exposure through play. This is not yet validated with people. Future work includes shared worlds, real player counterparties, in-game market trading, wallet integration and new risk scenarios in energy, agriculture or logistics, subject to further validation and authorization.
 
 ## Licensing
 - Third-party binaries and their licenses are listed in `THIRD_PARTY_NOTICES.md`, with full texts in `licenses/`.
