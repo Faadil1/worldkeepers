@@ -1,0 +1,53 @@
+:root {
+  --bg: #0e1116; --panel: #161b22; --line: #2a313c; --text: #e6e8eb; --muted: #8b949e;
+  --accent: #f2b84b; --good: #4cc38a; --bad: #e5534b; --blue: #5b9dff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.45; }
+header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+.logo { color: var(--accent); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); }
+.phase { margin-left: auto; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; color: var(--accent); }
+main { display: grid; grid-template-columns: minmax(420px, 1.1fr) minmax(380px, 1fr); gap: 16px; padding: 16px 24px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card + .card { margin-top: 12px; }
+.card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+h2 { font-size: 15px; margin: 0; }
+p { margin: 6px 0 10px; color: var(--muted); }
+.pill { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #222a35; color: var(--text); white-space: nowrap; }
+.pill.muted { color: var(--muted); }
+.pill.good { background: rgba(76,195,138,.15); color: var(--good); }
+.pill.bad { background: rgba(229,83,75,.15); color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0; }
+.stats label { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.stats b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.hint { font-size: 12px; }
+svg { width: 100%; height: auto; display: block; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+input, select { background: #0e1116; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+input[type=number] { width: 76px; }
+.unit { color: var(--muted); font-size: 12px; margin-left: -4px; }
+button { background: #222a35; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #1b1300; border-color: var(--accent); font-weight: 600; }
+button.ghost { background: transparent; }
+button.small { padding: 2px 8px; font-size: 12px; }
+.status { font-size: 12px; color: var(--muted); min-height: 16px; }
+.ledger { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; font-variant-numeric: tabular-nums; }
+.ledger .k { color: var(--muted); }
+.ledger .owed { color: var(--bad); font-size: 12px; }
+.ledger .tot { font-weight: 700; border-top: 1px solid var(--line); padding-top: 4px; margin-top: 2px; }
+.chronicle { grid-column: 1 / -1; }
+#log { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; font-size: 13px; }
+#log li { padding: 4px 0; border-bottom: 1px dashed var(--line); display: flex; gap: 10px; }
+#log time { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+#log .k { flex: none; width: 70px; font-size: 11px; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+#log .k.you { color: var(--accent); } #log .k.error { color: var(--bad); } #log .k.tick { color: var(--blue); }
+#log a { color: var(--muted); font-family: ui-monospace, monospace; font-size: 11px; text-decoration: none; }
+footer { padding: 10px 24px 24px; color: var(--muted); font-size: 12px; }
+.toast { position: fixed; bottom: 20px; right: 20px; max-width: 420px; background: #2a1414; border: 1px solid var(--bad); color: var(--text); padding: 10px 14px; border-radius: 8px; }
+.toast.ok { background: #12261c; border-color: var(--good); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }

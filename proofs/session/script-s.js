@@ -1,7 +1,8 @@
 // Worldkeepers localnet proof script S — integrated session treasury (event leg + infrastructure).
 // One canonical world drives the event market; two player sessions protect the city differently.
-// Actual settled pm-AMM proceeds (measured token deltas) change what each player can build,
-// which decides whether their city keeps the lights on at the revealed peak.
+// V0.4 rule: a grid unit serves only ticks revealed after it was built; every blackout tick
+// becomes a repair bill that settle_city charges against the treasury. Actual settled pm-AMM
+// proceeds (measured token deltas) decide whether a session can pay for its city's recovery.
 // Scripted disposable accounts only; these are NOT users.
 const path = require("path");
 const fs = require("fs");
@@ -22,13 +23,13 @@ async function main() {
   const rec = new L.Recorder("session-script-s");
   const { connection: c, genesis } = await L.guardedConnection();
   rec.check("T01.genesis_guard", true, { genesis });
-  const K = Object.fromEntries(["payer", "author", "ana", "ben", "keeper", "stranger", "donor"].map(n => [n, L.newKey()]));
+  const K = Object.fromEntries(["payer", "author", "ana", "ben", "cy", "keeper", "stranger", "donor"].map(n => [n, L.newKey()]));
   for (const k of Object.values(K)) await L.airdrop(c, k.publicKey, 20);
   rec.step({ label: "identities (scripted, not users)", keys: Object.fromEntries(Object.entries(K).map(([n, k]) => [n, k.publicKey.toBase58()])) });
 
   const mint = await spl.createMint(c, K.payer, K.payer.publicKey, null, 6);
   const ata = {};
-  for (const n of ["ana", "ben", "donor"]) {
+  for (const n of ["ana", "ben", "cy", "donor"]) {
     ata[n] = (await spl.getOrCreateAssociatedTokenAccount(c, K.payer, mint, K[n].publicKey)).address;
     await spl.mintTo(c, K.payer, mint, ata[n], K.payer, 1000n * DEC);
   }
@@ -89,6 +90,9 @@ async function main() {
   const buildIx = (n, units) => wk.methods.buildInfrastructure(new BN(units)).accounts({ player: K[n].publicKey, world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault, infraAuthority: infraAuth, infraSink }).instruction();
   rec.check("WORLD.pre_settlement_credit_insufficient", 800_000 + 4 * 50_000 < 1_150_000, { anaCreditAfterCommit: 40, maxUnits: 4, capacity: 1_000_000, plannedPeak: 1_150_000 });
   await L.expectReject(c, rec, "T07.cannot_build_beyond_credit_before_settlement", "ana builds 5 units (50) with 40 credit", [await buildIx("ana", 5)], [K.ana], "InsufficientCredit");
+  // Ana plans ahead: 2 units before the season (in service from tick 1).
+  await L.send(c, rec, "ana: build_infrastructure 2 units before the season", [await buildIx("ana", 2)], [K.ana]);
+  const settleCityIx = n => wk.methods.settleCity().accounts({ player: K[n].publicKey, world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault, infraAuthority: infraAuth, infraSink }).instruction();
 
   // external top-up into Ben's vault is never credited
   await L.send(c, rec, "donor transfers 500 directly into ben's session vault (external top-up)", [spl.createTransferInstruction(ata.donor, S.ben.vault, K.donor.publicKey, 500n * DEC)], [K.donor]);
@@ -105,12 +109,19 @@ async function main() {
     await L.send(c, rec, "launch event market (pm-AMM)", [await sdk.buildLaunchBetVault(ctx, { payer: K.author.publicKey, betVault, marketId: BigInt(Math.floor(Math.random() * 2 ** 40)) })], [K.author]);
     launched = true;
   };
-  for (let i = 0; i <= 5; i++) {
+  for (let i = 0; i < NTICKS; i++) {
     const due = start + i * TICK;
     while ((await L.chainTime(c)) < due) { await maybeLaunch(); await L.sleep(2000); }
     await L.send(c, rec, `reveal tick${i}`, [await reveal(i)], [K.keeper]);
     await maybeLaunch();
+    if (i === 2) {
+      // Ben reacts with hindsight: 1 unit after the 1.15 peak was revealed. It must not serve that tick.
+      await L.send(c, rec, "ben: build_infrastructure 1 unit after the peak tick is revealed", [await buildIx("ben", 1)], [K.ben]);
+      await L.expectReject(c, rec, "T07.settle_city_needs_full_season", "ana settles her city mid-season", [await settleCityIx("ana")], [K.ana], "SeasonIncomplete");
+    }
   }
+  await L.expectReject(c, rec, "T07.build_after_season_refused", "ana builds after the last tick", [await buildIx("ana", 1)], [K.ana], "SeasonOver");
+  await L.expectReject(c, rec, "T07.settle_city_needs_settled_event_leg", "ana settles her city before her event leg", [await settleCityIx("ana")], [K.ana], "EventLegOpen");
   if (!launched) { await L.waitUntil(c, commitEnd, "commit end"); await maybeLaunch(); }
   const bv = await pm.fetchBetVault(betVault);
   const market = bv.market;
@@ -135,38 +146,78 @@ async function main() {
     rec.check(`T08.${n}_retry_cannot_double_credit`, r.matched && sRetry.available.toString() === sAfter.available.toString() && (await L.tokenBal(c, S[n].vault)) === after, { retrySig: r.sig, err: r.errText && r.errText.slice(0, 120) });
   }
 
-  // ---- consequences: build infrastructure from settled credit
-  // infrastructure is priced in the world's latest verified index
-  const wNow = await wk.account.world.fetch(world);
-  const unitCost = INFRA_UNIT_COST * BigInt(wNow.lastIndexE6.toString()) / 1_000_000n;
-  rec.step({ label: "unit cost at build time", index_e6: wNow.lastIndexE6.toString(), unitCost: unitCost.toString() });
-  const sa = await wk.account.session.fetch(S.ana.session);
-  const anaUnits = Number(BigInt(sa.available.toString()) / unitCost);
-  await L.send(c, rec, `ana: build_infrastructure ${anaUnits} units from settled proceeds`, [await buildIx("ana", anaUnits)], [K.ana]);
-  const sb = await wk.account.session.fetch(S.ben.session);
-  const benUnits = Number(BigInt(sb.available.toString()) / unitCost);
-  if (benUnits > 0) await L.send(c, rec, `ben: build_infrastructure ${benUnits} units`, [await buildIx("ben", benUnits)], [K.ben]);
+  // ---- consequences: blackout repairs are charged against each treasury (executed on-chain)
+  const evOf = async (sig, name) => {
+    const tx = await c.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
+    const ev = [...parser.parseLogs(tx.meta.logMessages)].find(e => e.name.toLowerCase() === name.toLowerCase());
+    // normalised: camelCase keys, every value a string ("true"/"false" for booleans)
+    return Object.fromEntries(Object.entries(ev.data).map(([k, v]) => [k.replace(/_([a-z])/g, (_, x) => x.toUpperCase()), String(v && v.toBase58 ? v.toBase58() : v)]));
+  };
+  const citySettle = {};
+  for (const n of ["ana", "ben"]) {
+    const b0 = await L.tokenBal(c, S[n].vault), s0 = await wk.account.session.fetch(S[n].session);
+    const r = await L.send(c, rec, `${n}: settle_city (pay blackout repairs)`, [await settleCityIx(n)], [K[n]]);
+    const e = await evOf(r.sig, "CitySettled");
+    const s1 = await wk.account.session.fetch(S[n].session);
+    citySettle[n] = { ...e, vaultDelta: (b0 - await L.tokenBal(c, S[n].vault)).toString(), creditDelta: (BigInt(s0.available.toString()) - BigInt(s1.available.toString())).toString() };
+    rec.check(`T06.${n}_repair_debit_equals_vault_delta`, citySettle[n].vaultDelta === citySettle[n].creditDelta && citySettle[n].vaultDelta === e.repairPaid, citySettle[n]);
+  }
+  await L.expectReject(c, rec, "T08.settle_city_once", "ana settles her city twice", [await settleCityIx("ana")], [K.ana], "CityAlreadySettled");
 
   const report = async n => {
     const r = await L.send(c, rec, `${n}: city_outcome`, [await wk.methods.cityOutcome().accounts({ world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault }).instruction()], [K.keeper]);
-    const tx = await c.getTransaction(r.sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
-    const ev = [...parser.parseLogs(tx.meta.logMessages)].find(e => e.name === "cityReport" || e.name === "CityReport");
-    return Object.fromEntries(Object.entries(ev.data).map(([k, v]) => [k, v && v.toString ? v.toString() : v]));
+    return evOf(r.sig, "CityReport");
   };
   const city = { ana: await report("ana"), ben: await report("ben") };
-  const lit = r => String(r.lightsOn ?? r.lights_on) === "true";
-  rec.check("WORLD.proceeds_change_city_outcome", lit(city.ana) && !lit(city.ben), city);
+  // Ana: 2 units in service from tick 1 -> 0.90 GW at the 1.15 peak: 0.25 GW short at index 1.04 -> 65 repair.
+  rec.check("WORLD.planned_capacity_reduces_damage", city.ana.blackoutTicks === "1" && city.ana.unservedDemand === "250000" && city.ana.repairCost === (65n * DEC).toString(), { ana: city.ana });
+  // Ben: the unit built after the peak was revealed did not serve it: 0.35 GW short at index 1.04 -> 91 repair.
+  rec.check("WORLD.hindsight_build_does_not_serve_past_ticks", city.ben.blackoutTicks === "1" && city.ben.unservedDemand === "350000" && city.ben.infraUnits === "1", { ben: city.ben });
+  rec.check("WORLD.protection_funds_recovery", citySettle.ana.survived === "true" && citySettle.ben.survived === "false" && BigInt(citySettle.ben.repairPaid) < BigInt(citySettle.ben.repairCost), citySettle);
   rec.check("T06.session_liability_covered", ["ana", "ben"].every(n => (city[n].liabilityCovered ?? city[n].liability_covered) + "" === "true"), city);
   rec.check("T07.external_topup_reported_unaccounted", (city.ben.unaccountedExternal ?? city.ben.unaccounted_external) === (500n * DEC).toString(), { ben: city.ben });
+  rec.check("T07.external_topup_not_used_for_repairs", citySettle.ben.survived === "false", { benRepair: citySettle.ben, vaultHeldExtra: (500n * DEC).toString() });
+
+  // ---- a bound event market that can never launch: the stake is refunded 1:1, measured, once
+  {
+    const t1 = await L.chainTime(c), id2 = new BN(Math.floor(Math.random() * 1e9));
+    const [world2] = web3.PublicKey.findProgramAddressSync([Buffer.from("world"), K.author.publicKey.toBuffer(), id2.toArrayLike(Buffer, "le", 8)], WK);
+    const [resolver2] = web3.PublicKey.findProgramAddressSync([Buffer.from("resolver"), world2.toBuffer()], WK);
+    const P2 = L.commitPath(world2, demands.map((d, i) => ({ demand: d, indexE6: 1_000_000 })));
+    const rules2 = { ...rules, merkleRoot: [...P2.root], startTs: new BN(t1 + 70), eventDeadlineTs: new BN(t1 + 70 + DEADLINE_OFF) };
+    await L.send(c, rec, "world2: create_world", [await wk.methods.createWorld(id2, rules2).accounts({ author: K.author.publicKey, world: world2, collateralMint: mint }).instruction()], [K.author]);
+    const vid2 = new BN(Math.floor(Math.random() * 2 ** 40));
+    // market duration exactly at pm-AMM's 5-minute floor: any launch after commit end is refused
+    await L.send(c, rec, "world2: init bet vault (commit 60 s, market 300 s)", [await sdk.buildInitializeBetVault(ctx, { authority: K.author.publicKey, vaultId: vid2, name: "never launches", commitDurationSecs: 60, marketDurationSecs: 300, minTotal: 1n * DEC, lpBps: 5000, resolver: resolver2, voidGraceSecs: 300, collateralMint: mint })], [K.author]);
+    const bv2 = sdk.deriveBetVaultPda(PM_AMM, BigInt(vid2.toString()));
+    await L.send(c, rec, "world2: bind_event", [await wk.methods.bindEvent().accounts({ author: K.author.publicKey, world: world2, betVault: bv2 }).instruction()], [K.author]);
+    const [cs] = web3.PublicKey.findProgramAddressSync([Buffer.from("session"), world2.toBuffer(), K.cy.publicKey.toBuffer()], WK);
+    const [csg] = web3.PublicKey.findProgramAddressSync([Buffer.from("session_signer"), cs.toBuffer()], WK);
+    const cv = spl.getAssociatedTokenAddressSync(mint, csg, true);
+    await L.send(c, rec, "cy: open_session on world2", [await wk.methods.openSession(new BN(100_000_000)).accounts({ player: K.cy.publicKey, world: world2, session: cs, sessionSigner: csg, mint, sessionVault: cv, playerToken: ata.cy }).instruction()], [K.cy]);
+    const cpos = sdk.deriveBetPositionPda(PM_AMM, bv2, csg), ccol = sdk.deriveBetVaultCollateral(bv2, mint);
+    await L.send(c, rec, "cy: commit_event YES 10", [await wk.methods.commitEvent(true, new BN(10_000_000)).accounts({ player: K.cy.publicKey, world: world2, session: cs, sessionSigner: csg, sessionVault: cv, betVault: bv2, betVaultCollateral: ccol, betPosition: cpos, pmAmmProgram: PM_AMM }).instruction()], [K.cy]);
+    await L.send(c, rec, "donor: commit NO 10 directly (second side)", [await sdk.buildBetCommit(ctx, { signer: K.donor.publicKey, betVault: bv2, side: "no", amount: 10n * DEC })], [K.donor]);
+    await L.waitUntil(c, Number((await pm.fetchBetVault(bv2)).commitEndTs) + 1, "world2 commit end");
+    await L.expectReject(c, rec, "T08.unlaunchable_market_refused_by_pm_amm", "launch with < 5 min of market left", [await sdk.buildLaunchBetVault(ctx, { payer: K.author.publicKey, betVault: bv2, marketId: BigInt(Math.floor(Math.random() * 2 ** 40)) })], [K.author], "InvalidDuration");
+    const refundIx = m => wk.methods[m]().accounts({ caller: K.keeper.publicKey, world: world2, session: cs, sessionSigner: csg, sessionVault: cv, betVault: bv2, betVaultCollateral: ccol, betPosition: cpos, pmAmmProgram: PM_AMM }).instruction();
+    await L.expectReject(c, rec, "T08.unresolved_world_cannot_settle", "settle_event_leg on a world that never resolves", [await refundIx("settleEventLeg")], [K.keeper], "NotResolvable");
+    const b0 = await L.tokenBal(c, cv), c0 = await wk.account.session.fetch(cs);
+    await L.send(c, rec, "cy: refund_event_leg (permissionless keeper)", [await refundIx("refundEventLeg")], [K.keeper]);
+    const c1 = await wk.account.session.fetch(cs), d = (await L.tokenBal(c, cv)) - b0;
+    rec.check("T08.unlaunched_stake_refunded_one_to_one", d === 10n * DEC && BigInt(c1.available.toString()) - BigInt(c0.available.toString()) === d && c1.eventState === 2, { measured: d, available: c1.available.toString() });
+    await L.expectReject(c, rec, "T08.refund_cannot_double_credit", "refund_event_leg retry", [await refundIx("refundEventLeg")], [K.keeper], "AlreadySettled");
+  }
 
   // ---- global reconciliation
   const snap = await L.mintSnapshot(c, mint);
   rec.check("T06.token_conservation", snap.total === snap.supply, { supply: snap.supply, sum: snap.total });
   const sink = await L.tokenBal(c, infraSink);
-  const spent = BigInt((await wk.account.session.fetch(S.ana.session)).infraSpent.toString()) + BigInt((await wk.account.session.fetch(S.ben.session)).infraSpent.toString());
-  rec.check("T06.infra_sink_matches_spend", sink === spent, { sink, spent });
+  let spent = 0n;
+  for (const n of ["ana", "ben"]) { const x = await wk.account.session.fetch(S[n].session); spent += BigInt(x.infraSpent.toString()) + BigInt(x.repairPaid.toString()); }
+  rec.check("T06.infra_sink_matches_spend_and_repairs", sink === spent, { sink, spent });
 
-  rec.save({ genesis, world: world.toBase58(), betVault: betVault.toBase58(), market: market.toBase58(), sessions: Object.fromEntries(Object.entries(S).map(([n, s]) => [n, { session: s.session.toBase58(), vault: s.vault.toBase58() }])), settled, city });
+  rec.save({ genesis, world: world.toBase58(), betVault: betVault.toBase58(), market: market.toBase58(), sessions: Object.fromEntries(Object.entries(S).map(([n, s]) => [n, { session: s.session.toBase58(), vault: s.vault.toBase58() }])), settled, citySettle, city });
   const failed = rec.checks.filter(x => !x.pass);
   console.log(`\n${rec.checks.length - failed.length}/${rec.checks.length} checks passed`);
   process.exit(failed.length ? 1 : 0);

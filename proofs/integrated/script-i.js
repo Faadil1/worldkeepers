@@ -6,8 +6,11 @@
 //   - continuous exposure: a Percolator perpetual whose mark target only the world's oracle PDA
 //     can push, and only with the latest verified tick index (the human oracle role is burned).
 // Each player's session treasury funds both legs from one budget, credits only MEASURED settled
-// token deltas, and pays for city infrastructure priced in the same world index. The city's
-// survival at the revealed demand peak is the consequence.
+// token deltas, and pays for city infrastructure priced in the same world index.
+// V0.4 consequence rule: a grid unit serves only ticks revealed after it is built (no hindsight);
+// every blackout tick becomes a repair bill priced in that tick's verified index, and settle_city
+// charges it against the treasury. Every player pre-builds the SAME 2 units, so the damage is
+// identical and only the financial legs decide how much of it each city can repair.
 //
 // Every account here is a disposable scripted identity on localnet. They are NOT users.
 const path = require("path");
@@ -202,6 +205,9 @@ async function main() {
   await L.expectReject(c, rec, "T05.withdraw_with_open_position_refused", "ana withdraws 1 while long", await withCrank(S.ana.portfolio, [await fundsIx("perpWithdraw", "ana", 1n * DEC)]), [K.ana, K.keeper], "Error");
   const directWithdraw = pIx([W(K.ana.publicKey, true), W(market), W(S.ana.portfolio), W(ata.ana), W(pvault), R(pvauth), R(spl.TOKEN_PROGRAM_ID)], [u8(4), u64(0), u64(0), u128(1n * DEC)]);
   await L.expectReject(c, rec, "T07.player_cannot_bypass_session_to_percolator", "ana calls Percolator Withdraw on the session portfolio to her own wallet", [directWithdraw], [K.ana], "Error");
+  // ---- plan ahead: every player pre-builds the same 2 grid units before the season (index 1.00)
+  const buildIx = (n, units) => wk.methods.buildInfrastructure(new BN(units.toString())).accounts({ player: K[n].publicKey, world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault, infraAuthority: infraAuth, infraSink }).instruction();
+  for (const n of PLAYERS) await L.send(c, rec, `${n}: build_infrastructure 2 units before the season`, [await buildIx(n, 2)], [K[n]]);
   rec.step({ label: "after opening legs", perp: perpState(mmP, ...PLAYERS.filter(n => S[n].portfolio).map(n => S[n].portfolio)) });
 
   // ---- the season: reveal ticks, push the verified index, keep the perp cranked, launch the event market
@@ -356,29 +362,37 @@ async function main() {
     rec.step({ label: `${n}: perp leg closed`, portfolio: perpState(S[n].portfolio).portfolios[S[n].portfolio.toBase58()] });
   }
 
-  // ---- consequences: build city infrastructure priced in the SAME world index
-  const city = {};
+  // ---- consequences: the season is over; repairs are charged against each treasury (on-chain)
+  await L.expectReject(c, rec, "T07.build_after_season_refused", "eve builds with hindsight after the last tick", [await buildIx("eve", 1)], [K.eve], "SeasonOver");
+  const evOf = async (sig, name) => {
+    const tx = await c.getTransaction(sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
+    const ev = [...parser.parseLogs(tx.meta.logMessages)].find(e => e.name.toLowerCase() === name.toLowerCase());
+    // normalised: camelCase keys, every value a string ("true"/"false" for booleans)
+    return Object.fromEntries(Object.entries(ev.data).map(([k, v]) => [k.replace(/_([a-z])/g, (_, x) => x.toUpperCase()), String(v && v.toBase58 ? v.toBase58() : v)]));
+  };
+  const city = {}, settledCity = {};
   for (const n of PLAYERS) {
-    const s = await wk.account.session.fetch(S[n].session);
-    const w = await wk.account.world.fetch(world);
-    const unitCost = UNIT_COST * BigInt(w.lastIndexE6.toString()) / 1_000_000n;
-    const units = BigInt(s.available.toString()) / unitCost;
-    if (units > 0n) await L.send(c, rec, `${n}: build_infrastructure ${units} units @ ${unitCost}`, [await wk.methods.buildInfrastructure(new BN(units.toString())).accounts({ player: K[n].publicKey, world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault, infraAuthority: infraAuth, infraSink }).instruction()], [K[n]]);
+    const b0 = await L.tokenBal(c, S[n].vault);
+    const st = await L.send(c, rec, `${n}: settle_city (pay blackout repairs)`, [await wk.methods.settleCity().accounts({ player: K[n].publicKey, world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault, infraAuthority: infraAuth, infraSink }).instruction()], [K[n]]);
+    settledCity[n] = { ...(await evOf(st.sig, "CitySettled")), measuredDebit: (b0 - await L.tokenBal(c, S[n].vault)).toString(), sig: st.sig };
     const r = await L.send(c, rec, `${n}: city_outcome`, [await wk.methods.cityOutcome().accounts({ world, session: S[n].session, sessionSigner: S[n].signer, sessionVault: S[n].vault }).instruction()], [K.keeper]);
-    const tx = await c.getTransaction(r.sig, { commitment: "confirmed", maxSupportedTransactionVersion: 0 });
-    const ev = [...parser.parseLogs(tx.meta.logMessages)].find(e => /cityReport/i.test(e.name));
-    city[n] = Object.fromEntries(Object.entries(ev.data).map(([k, v]) => [k, typeof v === "boolean" ? v : v && v.toString ? v.toString() : v]));
+    city[n] = await evOf(r.sig, "CityReport");
     const sf = await wk.account.session.fetch(S[n].session);
-    const ledger = BigInt(sf.budget.toString()) - BigInt(sf.eventStake.toString()) + BigInt(sf.eventProceeds.toString()) - BigInt(sf.perpCollateral.toString()) + BigInt(sf.perpProceeds.toString()) - BigInt(sf.infraSpent.toString());
+    const ledger = BigInt(sf.budget.toString()) - BigInt(sf.eventStake.toString()) + BigInt(sf.eventProceeds.toString()) - BigInt(sf.perpCollateral.toString()) + BigInt(sf.perpProceeds.toString()) - BigInt(sf.infraSpent.toString()) - BigInt(sf.repairPaid.toString());
     rec.check(`T06.${n}_session_ledger_reconciles`, ledger === BigInt(sf.available.toString()) && BigInt(sf.available.toString()) === BigInt(city[n].vaultBalance ?? city[n].vault_balance)
-      && BigInt(sf.eventProceeds.toString()) === flows[n].event_delta && BigInt(sf.perpProceeds.toString()) === flows[n].perp_delta,
-      { budget: sf.budget, eventStake: sf.eventStake, eventProceeds: sf.eventProceeds, measuredEventDelta: flows[n].event_delta, perpCollateral: sf.perpCollateral, perpProceeds: sf.perpProceeds, measuredPerpDelta: flows[n].perp_delta, infraSpent: sf.infraSpent, available: sf.available, ledger });
+      && BigInt(sf.eventProceeds.toString()) === flows[n].event_delta && BigInt(sf.perpProceeds.toString()) === flows[n].perp_delta && settledCity[n].measuredDebit === sf.repairPaid.toString(),
+      { budget: sf.budget, eventStake: sf.eventStake, eventProceeds: sf.eventProceeds, measuredEventDelta: flows[n].event_delta, perpCollateral: sf.perpCollateral, perpProceeds: sf.perpProceeds, measuredPerpDelta: flows[n].perp_delta, infraSpent: sf.infraSpent, repairPaid: sf.repairPaid, measuredRepairDebit: settledCity[n].measuredDebit, available: sf.available, ledger });
   }
-  const cap = n => BigInt(city[n].capacity), lit = n => String(city[n].lightsOn ?? city[n].lights_on) === "true";
-  rec.check("WORLD.event_leg_alone_changes_city", cap("dev") > cap("eve"), { dev: city.dev, eve: city.eve });
-  rec.check("WORLD.perp_leg_alone_changes_city", cap("cara") > cap("eve"), { cara: city.cara, eve: city.eve });
-  rec.check("WORLD.joint_legs_keep_lights_on", lit("ana") && cap("ana") > cap("dev") && cap("ana") > cap("cara"), { ana: city.ana });
-  rec.check("WORLD.losing_both_legs_degrades_city", cap("ben") < cap("eve") && !lit("ben"), { ben: city.ben });
+  // standing = credit left after repairs minus repairs left unpaid (negative = city left partly dark)
+  const unpaid = n => BigInt(city[n].repairCost) - BigInt(city[n].repairPaid), survived = n => settledCity[n].survived === "true";
+  const standing = n => BigInt(city[n].available) - unpaid(n);
+  const table = Object.fromEntries(PLAYERS.map(n => [n, { blackoutTicks: city[n].blackoutTicks, unserved: city[n].unservedDemand, repairCost: city[n].repairCost, repairPaid: city[n].repairPaid, unpaid: unpaid(n), available: city[n].available, standing: standing(n), survived: survived(n) }]));
+  rec.check("WORLD.equal_infrastructure_equal_damage", PLAYERS.every(n => city[n].repairCost === city.eve.repairCost && city[n].blackoutTicks === "1"), table);
+  rec.check("WORLD.event_leg_alone_improves_recovery", standing("dev") > standing("eve"), { dev: table.dev, eve: table.eve });
+  rec.check("WORLD.perp_leg_alone_improves_recovery", standing("cara") > standing("eve"), { cara: table.cara, eve: table.eve });
+  rec.check("WORLD.joint_legs_fully_repair_city", survived("ana") && unpaid("ana") === 0n && standing("ana") > standing("dev") && standing("ana") > standing("cara"), { ana: table.ana, dev: table.dev, cara: table.cara });
+  rec.check("WORLD.control_cannot_fully_repair", !survived("eve") && unpaid("eve") > 0n, { eve: table.eve });
+  rec.check("WORLD.losing_both_legs_leaves_city_darkest", !survived("ben") && standing("ben") < standing("eve"), { ben: table.ben, eve: table.eve });
   rec.check("WORLD.season_complete_for_report", PLAYERS.every(n => String(city[n].seasonComplete ?? city[n].season_complete) === "true"), {});
 
   // ---- global reconciliation
@@ -391,14 +405,14 @@ async function main() {
   rec.check("T06.perp_vault_equals_engine_and_covers_liabilities", pv === BigInt(m.vault) && engineResidual >= 0n,
     { perpVaultTokens: pv, engineVault: m.vault, capital: m.c_tot, insurance: m.insurance, positivePnl: m.pnl_pos_tot, residual_backing_plus_dust: engineResidual, backingDeposited: 200n * DEC });
   const sink = await L.tokenBal(c, infraSink);
-  let spent = 0n; for (const n of PLAYERS) spent += BigInt((await wk.account.session.fetch(S[n].session)).infraSpent.toString());
-  rec.check("T06.infra_sink_matches_spend", sink === spent, { sink, spent });
+  let spent = 0n; for (const n of PLAYERS) { const x = await wk.account.session.fetch(S[n].session); spent += BigInt(x.infraSpent.toString()) + BigInt(x.repairPaid.toString()); }
+  rec.check("T06.infra_sink_matches_spend_and_repairs", sink === spent, { sink, spent });
   const mmFinal = fin.portfolios[mmP.toBase58()];
   rec.step({ label: "final perp state", perp: fin, mmFinal, daoFees: await L.tokenBal(c, daoAta) });
 
   rec.save({ genesis, mint: mint.toBase58(), world: world.toBase58(), betVault: betVault.toBase58(), eventMarket: bv.market.toBase58(), perpMarket: market.toBase58(), perpVault: pvault.toBase58(),
     oraclePda: oraclePda.toBase58(), resolver: resolver.toBase58(), root: P.root.toString("hex"), sessions: Object.fromEntries(PLAYERS.map(n => [n, { session: S[n].session.toBase58(), vault: S[n].vault.toBase58(), portfolio: S[n].portfolio ? S[n].portfolio.toBase58() : null }])),
-    plan: Object.fromEntries(Object.entries(PLAN).map(([k, v]) => [k, v.note])), flows, city, pushSeries, liquidation });
+    plan: Object.fromEntries(Object.entries(PLAN).map(([k, v]) => [k, v.note])), flows, city, settledCity, standing: Object.fromEntries(PLAYERS.map(n => [n, standing(n).toString()])), pushSeries, liquidation });
   const failed = rec.checks.filter(x => !x.pass);
   console.log(`\n${rec.checks.length - failed.length}/${rec.checks.length} checks passed`);
   process.exit(failed.length ? 1 : 0);

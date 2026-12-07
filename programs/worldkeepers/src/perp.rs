@@ -50,7 +50,7 @@ fn cpi(accounts: Vec<AccountMeta>, data: Vec<u8>, infos: &[AccountInfo], seeds: 
 pub struct BindPerp<'info> {
     pub author: Signer<'info>,
     #[account(mut, has_one = author @ WkError::NotAuthor)]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     /// CHECK: Percolator market; Percolator validates owner/layout.
     #[account(mut, owner = PERCOLATOR_ID @ WkError::WrongProgram)]
     pub perp_market: UncheckedAccount<'info>,
@@ -106,7 +106,7 @@ pub fn bind_perp(ctx: Context<BindPerp>, asset_index: u16, market_id: u64, autho
 #[derive(Accounts)]
 pub struct PushWorldMark<'info> {
     pub caller: Signer<'info>,
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     /// CHECK: must be the world's bound perp market.
     #[account(mut, address = world.perp_market @ WkError::WrongPerpMarket)]
     pub perp_market: UncheckedAccount<'info>,
@@ -149,9 +149,9 @@ pub fn push_world_mark(ctx: Context<PushWorldMark>, observation_sequence: u64, a
 #[derive(Accounts)]
 pub struct PerpSession<'info> {
     pub player: Signer<'info>,
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     #[account(mut, has_one = player @ WkError::NotAuthor, has_one = world @ WkError::SessionError)]
-    pub session: Account<'info, Session>,
+    pub session: Box<Account<'info, Session>>,
     /// CHECK: seeds checked; owner of the session's Percolator portfolio and token vault.
     #[account(mut, seeds = [b"session_signer", session.key().as_ref()], bump = session.signer_bump)]
     pub session_signer: UncheckedAccount<'info>,
@@ -374,7 +374,7 @@ pub struct PerpTradeSessions<'info> {
     pub player_b: Signer<'info>,
     #[account(constraint = session_b.world == inner.world.key() @ WkError::SessionError, constraint = session_b.player == player_b.key() @ WkError::NotAuthor,
         constraint = session_b.key() != inner.session.key() @ WkError::SessionError)]
-    pub session_b: Account<'info, Session>,
+    pub session_b: Box<Account<'info, Session>>,
     /// CHECK: seeds checked.
     #[account(mut, seeds = [b"session_signer", session_b.key().as_ref()], bump = session_b.signer_bump)]
     pub session_signer_b: UncheckedAccount<'info>,
