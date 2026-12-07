@@ -86,9 +86,10 @@ Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
   accounts. This is not traction.
 - Percolator needs a keeper (double-crank liquidation, crank before any action) and per-side
   backing before winners can convert profit.
-- After a liquidation with two or more opposite-side holders, 1-atom prior-epoch legs can block
-  `FinalizeResetSide` and winners' `ConvertReleasedPnl`. See `evidence/integrated-script-i/RUN6_LIQUIDATION_DUST.md`.
-  The integrated slice margins its losing short so that it is not liquidated.
+- In one localnet run, after a session was liquidated, winners could not convert their profit
+  into withdrawable credit. This is unresolved and is being followed up privately. The integrated
+  slice margins its losing short so that it is not liquidated. The game shows any such profit
+  as "not credited" rather than counting it. That reports the problem; it does not fix it.
 - A pm-AMM void leaves single-side outside traders unable to claim. See
   `evidence/predict-script-a/void-reconciliation.json`.
 - pm-AMM refuses to launch a bet vault with less than 5 minutes of market left. A world must

@@ -144,6 +144,9 @@ class Season {
     const tv = await L.chainTime(c);
     this.commitSecs = Math.max(60, this.start - tv - 10); // pm-AMM: commit window >= 1 min
     this.marketSecs = Math.max(360, this.deadline - (tv + this.commitSecs) + 15); // pm-AMM refuses a launch with < 5 min left: keep 60 s of launch slack
+    // TEST ONLY: a market duration at pm-AMM's 5-minute floor can never launch after the commit window,
+    // which drives the real on-chain refund path (refund_event_leg) for verification.
+    if (process.env.WK_TEST_UNLAUNCHABLE === "1") { this.marketSecs = 300; this.note("info", "TEST MODE: this season's event market is configured so that it cannot launch (refund path)."); }
     const vaultId = new BN(crypto.randomInt(2 ** 40));
     await this.tx("init bet vault", [await sdk.buildInitializeBetVault(this.ctx, { authority: K.author.publicKey, vaultId, name: "Peak demand >= 1.0 GW",
       commitDurationSecs: this.commitSecs, marketDurationSecs: this.marketSecs, minTotal: 1n * DEC, lpBps: 5000, resolver: this.resolver, voidGraceSecs: 300, collateralMint: mint })], [K.author]);
@@ -229,6 +232,7 @@ class Season {
     const b = await L.tokenBal(this.c, this.vault);
     const t = await this.soft("refund_event_leg", [await this.wk.methods.refundEventLeg().accounts({ caller: this.K.keeper.publicKey, world: this.world, session: this.session, sessionSigner: this.signer, sessionVault: this.vault, betVault: this.betVault, betVaultCollateral: this.bvColl, betPosition: this.position, pmAmmProgram: PM_AMM }).instruction()], [this.K.keeper]);
     this.flows.event_delta = (await L.tokenBal(this.c, this.vault)) - b;
+    this.eventRefunded = !!t.ok;
     this.note("event", t.ok ? `The event market could not launch (${this.launchErr}). Your stake was refunded 1:1: ${Number(this.flows.event_delta) / 1e6} credited (measured).`
       : `The event market could not launch (${this.launchErr}) and the refund was refused (${(t.errText || "").slice(0, 80)}). Your stake is stranded in pm-AMM.`, t.sig);
   }
@@ -390,6 +394,13 @@ class Season {
     const repairSoFar = service.reduce((a, x) => a + (x.repair || 0), 0);
     return {
       phase: this.phase, scenarioHidden: this.phase !== "reported" ? "hidden until the report" : this.scenarioName,
+      // the three possible seasons are public (they are in this source); which one is sealed is not
+      forecast: Object.entries(SCENARIOS).map(([k, v]) => ({ key: k, label: ({ heatwave: "Early heat wave", mild: "Mild season", lateSurge: "Late surge" })[k], demand: v.demand.map(d => d / 1e6),
+        possible: this.revealed.every((t, i) => v.demand[i] === t.demand && v.index[i] === t.index) })),
+      scenarioLabel: this.phase !== "reported" ? null : ({ heatwave: "an early heat wave", mild: "a mild season", lateSurge: "a late surge" })[this.scenarioName],
+      event: { outcome: w.eventStatus === 2 ? "YES" : w.eventStatus === 3 ? "NO" : null, refunded: !!this.eventRefunded, noMarket: !!this.eventVoidable && !this.eventRefunded, deadlineDay: this.deadlineTicks },
+      // computed comparison for the report (not an on-chain value): the same ticks with only the base grid
+      repairsWithoutUnits: this.revealed.reduce((a, t) => a + Number(BigInt(Math.max(0, t.demand - Number(BASE_CAPACITY))) * REPAIR * BigInt(t.index) / 1_000_000n) / 1e6, 0),
       now, start: this.start, tickSecs: this.tickSecs, nTicks: this.nTicks, deadline: this.deadline, commitEnd: this.commitEnd, marketEnd: this.marketEnd,
       rules: { threshold: Number(THRESHOLD) / 1e6, baseCapacity: Number(BASE_CAPACITY) / 1e6, unitCapacity: Number(UNIT_CAP) / 1e6, unitCostAtIndex1: Number(UNIT_COST) / 1e6, budget: Number(BUDGET), repairPerGwTick: Number(REPAIR) },
       ticks: this.revealed.map(t => ({ tick: t.tick, demand: t.demand / 1e6, index: t.index / 1e6, sig: t.sig })),

@@ -261,8 +261,8 @@ async function main() {
   // keep cranking until the event market can be resolved
   let bv = await pm.fetchBetVault(betVault);
   while ((await L.chainTime(c)) <= Number(bv.marketEndTs)) { await keeperTick("post-season"); await L.sleep(2000); bv = await pm.fetchBetVault(betVault); }
-  // V0.3 run6 showed that a partial liquidation auto-deleverages every opposite-side holder and leaves
-  // 1-atom prior-epoch legs that block FinalizeResetSide and winners' ConvertReleasedPnl (see report).
+  // An earlier run that liquidated a session left winners' profit unconvertible, so the losing short is
+  // margined to avoid liquidation here (see Known limits in the README).
   // This slice therefore margins the losing short to survive; the keeper still double-cranks it each tick.
   rec.check("T05.losing_short_margined_no_liquidation_dust", liquidation.length === 0 && benLastQ === String(-50n * POS), { liquidation, benLastQ });
   const fund = perpState(...ports());
