@@ -61,6 +61,16 @@ paid assets were used.
 | Loading / failure | Setup checklist built from the server's real log. "The season stopped" in plain language with a working restart. While the connection is lost: the last known state stays, an "offline, retrying" bar shows, and every action is disabled. Hosted mode: "your previous season was interrupted by a restart" | 10 |
 | Accessibility | Skip link, 40–52 px touch targets, visible focus rings, `aria-live` "now" card, labelled steppers, day tiles and pips with text labels, `prefers-reduced-motion` honoured | 12 |
 
+## FSS-04 polish (small fixes, no new mechanics)
+Screenshots: `evidence/v0.4/fss-04/screens/`.
+| Issue | Fix |
+|---|---|
+| **Blackout told twice.** The scene banner and the "now" card both said "Blackout on day 3" and the repair bill | The banner keeps the event. The card now says what to do next: "Day 4 in 0:25: protect it now. A unit built now protects from day 4. Repairs owed so far: 71.88, charged when the season closes" |
+| **Credits and debts looked like one number.** The HUD showed "Treasury 19.50" with a small red "−71.88 repairs owed" under it | Two separate HUD figures: **Credits** and **Repairs owed** (red), on every screen size. Previews say "Credits after". The ledger still shows "If the season closed now" |
+| **Low-contrast secondary text on phones** | Below 720 px, secondary text is brighter. `--muted` #8592ad → #a3aec6 raises contrast on panels from 5.5:1 to 7.8:1 (WCAG AAA for body text); `--sub` goes from 9.8:1 to 11.6:1 |
+| **Moon behind the landing title on phones** | Hidden on the phone landing only |
+| **No name on phones.** Only the logo mark showed | The wordmark is shown from 360 px up, at a smaller size. Below 360 px only the mark shows, so the numbers keep their room. Scene text is smaller at 320 px |
+
 ## Integrity rules kept
 - Every number on screen is read from `GET /api/state`. That state comes from chain accounts and
   the measured flows, as before. The only computed values are **previews**, which are arithmetic on

@@ -1,0 +1,5 @@
+WK_PUBLIC_HOST CSRF pin, 2026-12-07 (hosted mode, HTTPS on 127.0.0.1:5443, WK_PUBLIC_HOST=play.example.test,
+signed in with an invite; POST /api/action {"type":"mint"} with x-wk: 1 and the Origin below):
+  Origin https://play.example.test  -> 400  (CSRF passes; the action is then refused by validation)
+  Origin https://127.0.0.1:5443     -> 403  (the server's own address is not the public host)
+  Origin https://evil.example       -> 403

@@ -55,7 +55,7 @@ function buildScene() {
   SC.glowRect = el("rect", { x: 0, y: 0, width: 1200, height: 380, fill: "url(#glow)" }, svg);
   SC.stars = el("g", {}, svg);
   for (let i = 0; i < 70; i++) el("circle", { cx: r() * 1200, cy: r() * 170, r: r() < 0.15 ? 1.3 : 0.7, fill: "#c9d4ee", opacity: 0.25 + r() * 0.5 }, SC.stars);
-  SC.moon = el("circle", { cx: 330, cy: 92, r: 20, fill: "#e9e4cf", opacity: 0.85 }, svg);
+  SC.moon = el("circle", { class: "moon", cx: 330, cy: 92, r: 20, fill: "#e9e4cf", opacity: 0.85 }, svg);
   // far hills
   el("path", { d: "M0 300 C120 262 220 286 330 268 C460 246 560 280 690 262 C820 244 930 276 1040 258 C1110 248 1160 262 1200 256 L1200 380 L0 380 Z", fill: "#0c1630" }, svg);
   // power plant (left): cooling tower + hall, then a row of grid units
@@ -142,7 +142,8 @@ function hud(p) {
   const now = S.now;
   $("clock").textContent = !S.ticks ? "" : k < n ? (now < S.start ? `day 1 in ${mmss(S.start - now)}` : `next day in ${mmss(S.start + k * S.tickSecs - now)}`) : S.report ? "settled" : "all days revealed";
   $("hudCredits").textContent = S.treasury ? fmt(S.treasury.available) : "—";
-  const owed = S.city && !S.report ? S.city.repairSoFar : 0; $("hudOwed").hidden = !(owed > 0); if (owed > 0) $("hudOwed").textContent = `−${fmt(owed)} repairs owed`;
+  const owed = S.city && !S.report ? S.city.repairSoFar : 0; $("hudOwedStat").hidden = !(owed > 0); if (owed > 0) $("hudOwed").textContent = fmt(owed);
+  $("hudCredits").title = owed > 0 ? `${fmt(S.treasury.available)} credits now; ${fmt(owed)} of repairs are charged when the season closes` : "";
   const c = $("hudCity");
   if (S.report) { const bt = Number(S.report.blackoutTicks), ok = bt === 0 || S.report.survived; c.textContent = bt === 0 ? "Lit" : ok ? "Repaired" : "Dark"; c.className = "city-chip " + (ok ? "good" : "bad"); }
   else if (S.city && k) { const bt = S.city.blackoutsSoFar, lastDark = sv[k - 1] && sv[k - 1].shortfall > 0; c.textContent = lastDark ? "Blackout" : bt ? `${plural(bt, "blackout")}` : "Lit"; c.className = "city-chip " + (lastDark ? "bad" : bt ? "warn" : "good"); }
@@ -209,8 +210,11 @@ function nowBanner(p) {
     text = now < S.commitEnd && S.treasury.eventState === 0 ? `Insurance closes in ${mmss(S.commitEnd - now)}. Grid units built now protect every day.` : "Grid units built now protect every day from day 1.";
   } else if (p === "season") {
     const last = S.city.service[k - 1], dark = last && last.shortfall > 0;
-    title = dark ? `Blackout on day ${k}` : `Day ${k} of ${S.nTicks}: lights on`; cls = dark ? "alert" : "";
-    text = (dark ? `${fmt(last.repair)} credits of repairs added to the bill. ` : "") + (k < S.nTicks ? `Day ${k + 1} in ${mmss(S.start + k * S.tickSecs - now)}. A unit built now protects from day ${k + 1}.` : "");
+    // on a blackout day the scene banner already names the day and the bill: this card says what to do next
+    const nextIn = k < S.nTicks ? mmss(S.start + k * S.tickSecs - now) : null;
+    title = dark ? (nextIn ? `Day ${k + 1} in ${nextIn}: protect it now` : "The last day went dark") : `Day ${k} of ${S.nTicks}: lights on`; cls = dark ? "alert" : "";
+    text = dark ? (nextIn ? `A unit built now protects from day ${k + 1}. ` : "") + `Repairs owed so far: ${fmt(S.city.repairSoFar)} credits, charged when the season closes.`
+      : nextIn ? `Day ${k + 1} in ${nextIn}. A unit built now protects from day ${k + 1}.` : "";
   } else if (p === "awaiting-resolution") {
     title = "All 8 days are in"; text = S.marketEnd ? `The world settles the insurance in ${mmss(S.marketEnd - now)}. Meanwhile, close your price hedge and bring its credits home.` : "Waiting for the insurance market.";
   } else if (p === "settlement") {
@@ -233,7 +237,7 @@ function decisions(p) {
   // Build
   const n = intOf("bUnits"), cost = n * uc, afford = uc > 0 ? Math.floor(avail / uc) : 0;
   let bWhy = S.city.seasonOver ? "The season is over: a new unit could not protect any day." : n < 1 ? "Choose at least one unit." : n > afford ? `You can afford ${plural(afford, "unit")} at today's price.` : "";
-  $("buildPreview").innerHTML = row("Cost now", `${fmt(cost)} credits`) + row("Treasury after", fmt(avail - cost), avail - cost < 0 ? "bad" : "")
+  $("buildPreview").innerHTML = row("Cost now", `${fmt(cost)} credits`) + row("Credits after", fmt(avail - cost), avail - cost < 0 ? "bad" : "")
     + row(`Grid from day ${Math.min(k + 1, S.nTicks)}`, `${fmt(S.city.capacity)} → ${fmt(S.city.capacity + n * S.rules.unitCapacity)} GW`, "good") + (bWhy ? why(bWhy) : "");
   $("bGo").disabled = busy || !!bWhy || p === "reported"; $("bUnits").disabled = busy || S.city.seasonOver;
   $("bGo").textContent = n > 0 ? `Build ${plural(n, "unit")} · ${fmt(cost)}` : "Build";
@@ -243,7 +247,7 @@ function decisions(p) {
   const open = now < S.commitEnd && t.eventState === 0, stake = intOf("evAmt"), yes = $("evSide").value === "yes";
   let iWhy = t.eventState ? "" : !open ? (ev.noMarket ? "No cover was bought this season." : "Insurance closed before day 1.") : stake < 1 ? "Stake at least 1 credit." : stake > avail ? `You have ${fmt(avail)} credits.` : "";
   $("evPreview").innerHTML = t.eventState ? row("Your position", `${t.eventSide === "YES" ? "insured" : "bet against"} · ${fmt(t.eventStake)}`) + row("Pays out", t.eventState === 2 ? `${fmt(t.eventProceeds)} credited` : `after day ${ev.deadlineDay}, settled by the world`)
-    : row("Stake now", `${fmt(stake)} credits`) + row("Treasury after", fmt(avail - stake), avail - stake < 0 ? "bad" : "")
+    : row("Stake now", `${fmt(stake)} credits`) + row("Credits after", fmt(avail - stake), avail - stake < 0 ? "bad" : "")
       + row(yes ? "If a heat wave comes by day " + ev.deadlineDay : "If it stays mild to day " + ev.deadlineDay, `the pot: 2 × ${fmt(stake, 0)} (underwriter matches)`, "good") + row("Otherwise", "stake lost", "bad") + (iWhy ? why(iWhy) : "");
   ["evSide", "evAmt", "evGo"].forEach(id => ($(id).disabled = busy || !open || (id === "evGo" && !!iWhy)));
   $("commitClock").textContent = t.eventState ? (t.eventState === 2 ? "settled" : "committed") : open ? `open for ${mmss(S.commitEnd - now)}` : "closed";
@@ -253,7 +257,7 @@ function decisions(p) {
   const pp = S.perp, inSeason = ["pre-season", "season", "awaiting-resolution"].includes(p), size = intOf("pUnits"), dep = intOf("pColl"), long = $("pDir").value === "long";
   let hWhy = pp.position_units !== 0 ? "" : !inSeason ? "New hedges can only be opened before the season ends." : size < 1 ? "Choose a size of at least 1." : dep > avail ? `You have ${fmt(avail)} credits.` : "";
   $("pPreview").innerHTML = pp.position_units !== 0 ? row("Open position", `${pp.position_units > 0 ? "rising prices" : "falling prices"} · size ${fmt(Math.abs(pp.position_units), 0)}`) + row("Deposit", fmt(pp.capital)) + row("Result so far", signed(pp.pnl), pp.pnl >= 0 ? "good" : "bad")
-    : row("Deposit now", `${fmt(dep)} credits`) + row("Treasury after", fmt(avail - dep), avail - dep < 0 ? "bad" : "")
+    : row("Deposit now", `${fmt(dep)} credits`) + row("Credits after", fmt(avail - dep), avail - dep < 0 ? "bad" : "")
       + row(`Price +0.10`, `${signed((long ? 1 : -1) * size * 0.1)} credits`, long ? "good" : "bad") + row(`Price −0.10`, `${signed((long ? -1 : 1) * size * 0.1)} credits`, long ? "bad" : "good")
       + (hWhy ? why(hWhy) : "");
   ["pDir", "pUnits", "pColl"].forEach(id => ($(id).disabled = busy || !inSeason || pp.position_units !== 0));

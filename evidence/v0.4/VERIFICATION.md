@@ -99,3 +99,15 @@ See [`FSS-02_RECEIPT.md`](FSS-02_RECEIPT.md).
 - The demo was re-recorded; the FSS-02 cut is archived in `media/archive/fss-02/`.
 
 See [`FSS-03_RECEIPT.md`](FSS-03_RECEIPT.md).
+
+## Live deployment attempt, polish and narration (FSS-04, 2026-12-07)
+- **Not deployed.** The proposed host, the owner's OptiPlex, was not reachable from the build
+  session.
+- Two deployment-package defects were found by running it, and fixed:
+  - the validator flag that stopped it starting;
+  - the missing `WK_ROOT`.
+  The hosted validator now serves the byte-identical verified build. Hosted checks passed
+  41/41 again.
+- Five small visual fixes. A narrated 118.6 s cut was made from the FSS-03 footage.
+
+See [`FSS-04_RECEIPT.md`](FSS-04_RECEIPT.md).

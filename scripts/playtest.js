@@ -7,7 +7,8 @@ const { chromium, devices } = require("playwright");
 const OUT = process.argv[2] || "playtest-out";
 const ST = Object.assign({ side: "yes", stake: 25, hedge: "long", size: 40, deposit: 15, build: 3, react: true }, JSON.parse(process.argv[3] || "{}"));
 const URL = process.env.WK_PLAY_URL || "http://127.0.0.1:5180/";
-// Hosted mode: WK_PLAY_COOKIE="wk_sid=<value>" signs the driver in (see docs/DEPLOYMENT.md).
+// Hosted mode: WK_PLAY_COOKIE="wk_sid=<value>" signs the driver in; several cookies may be given as "a=1; b=2"
+// (e.g. a Cloudflare Access session cookie as well). See docs/DEPLOYMENT.md.
 const COOKIE = process.env.WK_PLAY_COOKIE || "";
 if (process.env.WK_INSECURE_TLS === "1") process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // self-signed rehearsal certificate only
 const st = async () => { // retries transient server errors instead of crashing the driver
@@ -21,7 +22,7 @@ const errs = [];
   const b = await chromium.launch();
   const dctx = await b.newContext({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
   const pctx = await b.newContext({ ...devices["iPhone 13"], ignoreHTTPSErrors: true });
-  if (COOKIE) { const [name, value] = COOKIE.split("="); for (const c of [dctx, pctx]) await c.addCookies([{ name, value, url: URL }]); }
+  if (COOKIE) for (const kv of COOKIE.split(/;\s*/).filter(Boolean)) { const i = kv.indexOf("="); for (const c of [dctx, pctx]) await c.addCookies([{ name: kv.slice(0, i), value: kv.slice(i + 1), url: URL }]); }
   const desk = await dctx.newPage(), phone = await pctx.newPage();
   // WK_DRIVE=phone plays the season on the phone viewport (dock tabs, dock action button); desktop then only watches.
   const PHONE = process.env.WK_DRIVE === "phone", drv = PHONE ? phone : desk, view = PHONE ? desk : phone, ACT = PHONE ? "#dockAct" : "#nowAct";

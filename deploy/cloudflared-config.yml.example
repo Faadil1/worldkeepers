@@ -1,0 +1,18 @@
+# Cloudflare Tunnel for the Worldkeepers playtest. Copy to ~/.cloudflared/config.yml (or /etc/cloudflared/config.yml)
+# and fill in the tunnel ID and host name. The tunnel dials OUT to Cloudflare: no inbound port, router forwarding
+# or Windows firewall rule is needed. Only the game is routed. The validator (8899/8900/9900), SSH and everything
+# else on the host have NO route, so they cannot be reached through the tunnel.
+#
+# Put a Cloudflare Access application in front of the same host name BEFORE starting the tunnel:
+#   Zero Trust > Access > Applications > Self-hosted, domain = play.example.com, path empty (whole host),
+#   policy "Allow" with Include = Emails: <owner email>, <Benita's email> (one-time PIN login). Session 24 h.
+# Testers then pass two locks: Cloudflare Access (their email) and the game's own invite code.
+tunnel: <TUNNEL-ID>
+credentials-file: /home/<user>/.cloudflared/<TUNNEL-ID>.json   # secret: never commit or share this file
+
+ingress:
+  - hostname: play.example.com
+    service: http://127.0.0.1:5180
+    originRequest:
+      httpHostHeader: play.example.com   # matches WK_PUBLIC_HOST in /etc/worldkeepers/playtest.env
+  - service: http_status:404             # anything else: 404, never forwarded

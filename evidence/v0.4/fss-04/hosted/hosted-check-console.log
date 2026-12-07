@@ -1,0 +1,42 @@
+PASS  CONFIG.scenario_switch_refused  {"exit":2}
+PASS  CONFIG.test_mode_refused  {"exit":2}
+PASS  CONFIG.nonloopback_rpc_refused  {"exit":2}
+PASS  CONFIG.expiry_required  {"exit":2}
+PASS  CONFIG.public_bind_without_tls_refused  {"exit":2}
+PASS  BOOT.https_up  
+PASS  HEALTH.public_minimal  {"ok":true,"validator":"ok","mode":"hosted","expiresAt":"2026-12-08T04:23:27.129Z"}
+PASS  AUTH.root_redirects_to_login  {"status":303}
+PASS  AUTH.GET_api_state_rejected_without_session  {"status":401}
+PASS  AUTH.POST_api_new_rejected_without_session  {"status":401}
+PASS  AUTH.POST_api_action_rejected_without_session  {"status":401}
+PASS  AUTH.forged_session_rejected  {"status":401}
+PASS  AUTH.bad_code_rejected  {"status":401}
+PASS  AUTH.invite_login_ok  {"a":303,"b":303}
+PASS  AUTH.cookie_flags  {"setCookie":"wk_sid=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200; Secure"}
+PASS  HEADERS.security  {"csp":"default-src 'self'; img-src 'self' data:; style-src 'self'; "}
+PASS  CSRF.missing_header_refused  {"status":403}
+PASS  CSRF.foreign_origin_refused  {"status":403}
+PASS  SEASON.alpha_starts  {"status":200}
+PASS  SEASON.alpha_cannot_start_second  {"status":409}
+PASS  ISOLATION.bravo_cannot_see_alpha_season  {"phase":"none"}
+PASS  ISOLATION.bravo_cannot_act_on_alpha_season  {"status":409,"body":{"error":"There is no season to act on."}}
+PASS  CAPACITY.second_tester_waits  {"error":"Another tester is playing a season right now. Try again in about 10 minutes."}
+PASS  SEASON.alpha_reaches_planning  {"phase":"pre-season"}
+PASS  SECRECY.sealed_season_not_in_state  {"scenarioHidden":"hidden until the report"}
+PASS  VALIDATION.unknown_type  {"status":400}
+PASS  VALIDATION.stake_too_big  {"status":400}
+PASS  VALIDATION.stake_string  {"status":400}
+PASS  VALIDATION.stake_fraction  {"status":400}
+PASS  VALIDATION.bad_side  {"status":400}
+PASS  VALIDATION.units_negative  {"status":400}
+PASS  VALIDATION.perp_size_too_big  {"status":400}
+PASS  VALIDATION.oversized_body  {"status":413}
+PASS  VALIDATION.malformed_json  {"status":400}
+PASS  VALIDATION.no_side_effects  {"available":100}
+PASS  ERRORS.chain_error_sanitized  {"status":422,"error":"That does not match your hedge's current state."}
+PASS  AUTH.relogin_revokes_old_session  {"old":401,"fresh":200}
+PASS  RESTART.season_reported_interrupted  {"phase":"none","interrupted":{"world":"C7htaQ3MJcaN79ciBbuhbUXoG7mtwMtPfzY22Hyvq7f","startedAt":"2026-12-07T22:23:28.338Z"}}
+PASS  AUTH.logout_ends_session  {"status":401}
+PASS  RATELIMIT.login_attempts  {"status":429}
+PASS  EXPIRY.gone_and_exits  {"status":"closed","exit":0}
+41/41 hosted checks passed

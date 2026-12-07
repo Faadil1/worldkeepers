@@ -51,6 +51,8 @@ if (HOSTED) {
   fs.mkdirSync(STATE_DIR, { recursive: true, mode: 0o700 });
 }
 const SECURE_COOKIE = HOSTED && (TLS || process.env.WK_BEHIND_HTTPS === "1");
+// Behind a tunnel or proxy: the public host name a browser's Origin must match (CSRF check). Default: the request's Host header.
+const PUBLIC_HOST = process.env.WK_PUBLIC_HOST || "";
 
 // ------------------------------------------------------------------ seasons (one per owner)
 const seasons = new Map(); // owner -> Season
@@ -152,7 +154,7 @@ async function handler(req, res) {
       if (!owner) return send(401, { error: "Please sign in." });
       if (req.method === "POST") {
         if (req.headers["x-wk"] !== "1") return send(403, { error: "Refused." });
-        const origin = req.headers.origin; if (HOSTED && origin) { let h = null; try { h = new URL(origin).host; } catch (e) {} if (h !== req.headers.host) return send(403, { error: "Refused." }); }
+        const origin = req.headers.origin; if (HOSTED && origin) { let h = null; try { h = new URL(origin).host; } catch (e) {} if (h !== (PUBLIC_HOST || req.headers.host)) return send(403, { error: "Refused." }); }
         if (HOSTED && limited("act:" + owner, 40, 60e3)) return send(429, { error: "Too many requests. Wait a minute." });
       } else if (HOSTED && limited("read:" + owner, 240, 60e3)) return send(429, { error: "Too many requests. Wait a minute." });
       const season = seasons.get(owner);

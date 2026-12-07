@@ -111,14 +111,22 @@ The document compares this with order books, LMSR, constant-product AMMs and par
 It separates what we verified (script A, 39/39) from what the pm-AMM docs state.
 
 ## Demo video and thumbnail
-- **Video:** [`media/worldkeepers-demo.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4)
-  (1920×1080, 121.2 s, no audio, captions). It shows the redesigned FSS-03 interface and is cut
-  from one real heat-wave season, played in the running product on a local validator.
+- **Video, narrated (proposed primary):**
+  [`media/worldkeepers-demo-narrated.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo-narrated.mp4)
+  (1920×1080, 118.6 s, English narration, captions).
+  - It is made from the same frames as the silent cut. 5 s of waiting is trimmed, and the end
+    card is extended.
+  - The voice is **synthesized locally** (SVOX Pico) and is disclosed on the end card.
+  - **Not yet reviewed by ear.** The owner should listen before choosing it.
+- **Video, silent with captions:** [`media/worldkeepers-demo.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4)
+  (1920×1080, 121.2 s, no audio). It shows the FSS-03 interface and is cut from one real
+  heat-wave season, played in the running product on a local validator.
   - **The season was played by an automated recorder script (`scripts/record-demo.js`,
     Playwright), not by a human.**
   - The heat-wave season was selected in advance with `WK_SCENARIO=heatwave`.
   - The cut list is in [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md), and the shot log in
     `media/demo-beats.json`.
+  - Both cuts predate four small FSS-04 polish fixes (see [`UX_AUDIT.md`](UX_AUDIT.md)).
 - **Archived FSS-02 cut:** `media/archive/fss-02/` holds the earlier interface's video
   (114.4 s), its narrated variant (119.7 s), thumbnail and shot log, unchanged.
 - **Thumbnail:** `media/thumbnail.png`. A real frame from the recording: Halden on day 3, the
@@ -132,7 +140,7 @@ It separates what we verified (script A, 39/39) from what the pm-AMM docs state.
   - the five-strategy table comes from a scripted test.
 
 ## Three strongest screenshots
-All are from the FSS-03 interface, in `evidence/v0.4/fss-03/screens/after/`.
+All are from the final interface (FSS-04), in `evidence/v0.4/fss-04/screens/`.
 1. `05-blackout-1280-fold.jpg`: a blackout day. The red sky and banner, the repair bill in the
    HUD, the day strip and the build preview.
 2. `09-reported-1280-fold.jpg`: the season report. The city at the end, the headline result, and
@@ -156,7 +164,8 @@ All links point at the `v0.4` branch of the public repository.
 |---|---|
 | Repository | https://github.com/Faadil1/worldkeepers/tree/v0.4 |
 | Pull request (V0.4, open, not merged) | https://github.com/Faadil1/worldkeepers/pull/1 |
-| Demo video | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4 |
+| Demo video, narrated | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo-narrated.mp4 |
+| Demo video, silent | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4 |
 | Archived FSS-02 demo (and narrated variant) | https://github.com/Faadil1/worldkeepers/tree/v0.4/media/archive/fss-02 |
 | Thumbnail | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/thumbnail.png |
 | Architecture | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/ARCHITECTURE.md |
@@ -164,6 +173,7 @@ All links point at the `v0.4` branch of the public repository.
 | Product verification | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/VERIFICATION.md |
 | Final assurance receipt (FSS-02) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-02_RECEIPT.md |
 | Experience and hosted-rehearsal receipt (FSS-03) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-03_RECEIPT.md |
+| Polish, narration and deployment receipt (FSS-04) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-04_RECEIPT.md |
 | UX audit | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/UX_AUDIT.md |
 | Hosted playtest package (not deployed) | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEPLOYMENT.md |
 | Demo storyboard and voice-over script | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEMO_STORYBOARD.md |
@@ -255,7 +265,8 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Merge PR #1 to `main` | **pending owner approval** |
 | Voice-over script | done: synchronized table in [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md) |
 | Team and contributor names | **owner action** (placeholders above) |
-| Choose primary video (current silent cut, or the archived FSS-02 narrated cut) | **owner action** |
-| Hosted playtest (HTTPS, invited testers) | **not deployed**: needs an authorized host ([`DEPLOYMENT.md`](DEPLOYMENT.md)) |
+| Narrated video from the FSS-03 footage | done: `media/worldkeepers-demo-narrated.mp4` (118.6 s). **Owner to listen** |
+| Choose primary video (narrated or silent) | **owner action** |
+| Hosted playtest (HTTPS, invited testers) | **not deployed**: the OptiPlex plan is ready; the machine was not reachable from the build session ([`DEPLOYMENT.md`](DEPLOYMENT.md)) |
 | Share with outside testers (e.g. Benita) | **owner review first** |
 | Submit on the hackathon platform (form, links, team) | **owner action** |

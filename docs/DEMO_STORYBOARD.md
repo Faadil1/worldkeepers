@@ -40,6 +40,57 @@ Final numbers (from `media/demo-beats.json`, identical to every heat-wave run wi
 
 The narrative-accuracy notes below still apply.
 
+### Narrated variant of the current cut (FSS-04, primary submission candidate)
+- `media/worldkeepers-demo-narrated.mp4`: **118.6 s**, 1920×1080, H.264 + AAC 48 kHz,
+  loudness −16.1 LUFS (peak −1.4 dBFS).
+- **Source:** built by `scripts/narrated-cut.py` with `scripts/narration-fss03.json` from the
+  **same recorded frames** as `media/worldkeepers-demo.mp4`. No footage was re-recorded,
+  regenerated or altered.
+- **Edits:**
+  - **Trims.** Waiting frames are removed in two places, and only where the screen does not
+    change: 2.0 s of the "Day 3…" pause (0:53.2–0:55.2) and 3.0 s of the hedge-close
+    transaction wait (1:21.6–1:24.6). Both times are in the silent cut.
+  - **End card.** The 7 s card is replaced by a 9.5 s card
+    (`media/narrated-end-card.png`). It keeps every disclosure and adds two lines: 5 s more of
+    waiting was cut for the narration, and **the voice is synthesized**.
+  - Nothing was sped up, and no frame is held longer.
+- **Voice:**
+  - Synthesized locally with **SVOX Pico** (`pico2wave`, en-US). Its code is Apache-2.0; its
+    language data is declared Apache-2.0 and redistributable (Debian copyright file). No paid or
+    online service was used.
+  - Better free voices (Piper, Kokoro) could not be downloaded from this build environment.
+  - **Not reviewed by ear.** Timing and level were checked by tooling only. The owner should
+    listen before choosing it.
+- **Footage date.** The footage is from the FSS-03 recording, so it does not show the four
+  FSS-04 polish changes:
+  - the header reads "Treasury" with a small red "repairs owed" line, instead of separate
+    "Credits" and "Repairs owed" figures;
+  - the blackout card repeats the banner instead of saying what to do next.
+
+| Time (narrated cut) | Length | Line |
+|---|---|---|
+| 0:00.4 | 1.5 s | Worldkeepers. |
+| 0:05.7 | 2.4 s | Halden needs power for eight days. |
+| 0:08.6 | 4.8 s | One of three seasons is sealed on chain, and each day is checked against it. |
+| 0:14.2 | 5.4 s | Insurance, a P M A M M prediction market, pays after a heat wave. |
+| 0:21.0 | 5.1 s | The price hedge, a Percolator perpetual, follows energy prices. |
+| 0:28.6 | 4.3 s | Grid units prevent blackouts, from the next day on. |
+| 0:33.4 | 2.3 s | One treasury holds every credit. |
+| 0:42.5 | 2.5 s | Day two rules out the mild season. |
+| 0:45.9 | 3.5 s | One more unit. It protects from day three. |
+| 0:52.3 | 1.2 s | Day three. |
+| 0:56.9 | 4.8 s | The heat wave. Halden goes dark. Repairs go on the bill. |
+| 1:02.4 | 2.9 s | Every reveal is checked against the sealed root. |
+| 1:10.0 | 5.1 s | The world settles the insurance. Twenty five staked, fifty paid. |
+| 1:15.6 | 4.1 s | Energy prices rose forty percent. The hedge gained. |
+| 1:23.9 | 3.0 s | Fifteen in, almost thirty one back. |
+| 1:28.1 | 3.0 s | Closing the season pays the repairs on chain. |
+| 1:31.4 | 4.3 s | Halden went dark for one day. Every repair was paid. |
+| 1:38.3 | 2.6 s | The report shows what each decision did. |
+| 1:43.3 | 5.2 s | In the integrated test, only the city with insurance and hedge repaired everything. |
+| 1:49.7 | 7.6 s | Recorded on a local validator, with test tokens and scripted counterparties. The voice is synthesized. |
+
+
 ## Archived: FSS-02 cut
 The FSS-02 files are kept unchanged in `media/archive/fss-02/`. They show the earlier
 interface.

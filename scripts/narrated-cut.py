@@ -5,12 +5,15 @@ Edits (all disclosed on the new end card and in docs/DEMO_STORYBOARD.md):
   - HOLD: a frame is held longer so a fast caption can be read (time slowed, never sped up)
   - TRIM: identical frames during a transaction wait are removed
   - the end card is replaced by a longer one with the updated disclosures
-Narration: Festival text2wave, CMU ARCTIC SLT HTS voice (free, local; see docs/DEMO_STORYBOARD.md).
-Usage: narrated-cut.py <recording dir with timeline.txt> <end-card.png> <out.mp4>
+Narration: free and local. Default Festival text2wave with the CMU ARCTIC SLT HTS voice (FSS-02 cut);
+a config may choose "pico" (SVOX Pico, pico2wave, en-US) instead. See docs/DEMO_STORYBOARD.md.
+Usage: narrated-cut.py <recording dir with timeline.txt> <end-card.png> <out.mp4> [config.json]
+  config.json (optional) replaces HOLDS, TRIMS, END_SECS, LINES and VOICE; without it the FSS-02 values below are used.
 """
-import os, subprocess, sys, tempfile, wave
+import json, os, subprocess, sys, tempfile, wave
 
 REC, ENDCARD, OUT = sys.argv[1:4]
+CFG = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
 HOLDS = [(19.0, 2.5), (64.0, 2.5), (70.5, 1.5), (89.5, 3.5)]          # (original time, extra seconds)
 TRIMS = [(38.6, 41.0), (52.6, 54.6), (78.2, 81.4), (91.3, 93.3)]       # original [start, end) of waiting frames
 END_SECS = 12.0
@@ -36,6 +39,10 @@ LINES = [
     (102.0, "In the integrated test, only the city with both insurance and hedge repaired everything."),
     (114.6, "Recorded on a local validator, with test tokens and scripted counterparties."),
 ]
+VOICE = "festival"
+if CFG:
+    HOLDS = [tuple(h) for h in CFG["holds"]]; TRIMS = [tuple(t) for t in CFG["trims"]]
+    END_SECS = float(CFG["end_secs"]); LINES = [tuple(l) for l in CFG["lines"]]; VOICE = CFG.get("voice", "festival")
 
 # ---- read the original timeline (concat demuxer: file / duration pairs, last file repeated)
 lines = open(os.path.join(REC, "timeline.txt")).read().split("\n")
@@ -77,7 +84,8 @@ clips, report = [], []
 for i, (ot, text) in enumerate(LINES):
     wav = os.path.join(tmp, f"n{i:02d}.wav"); txt = wav + ".txt"
     open(txt, "w").write(text)
-    subprocess.run(["text2wave", "-o", wav, "-eval", "(voice_cmu_us_slt_arctic_hts)", txt], check=True)
+    if VOICE == "pico": subprocess.run(["pico2wave", "-l", "en-US", "-w", wav, text], check=True)
+    else: subprocess.run(["text2wave", "-o", wav, "-eval", "(voice_cmu_us_slt_arctic_hts)", txt], check=True)
     with wave.open(wav) as w: dur = w.getnframes() / w.getframerate()
     at = new_time(ot) if ot < end_card_start else (total - END_SECS) + 0.6
     clips.append((wav, at, dur)); report.append((round(at, 2), round(dur, 2), text))

@@ -20,7 +20,7 @@ V0.4 is a **local prototype**: it runs on a local Solana validator with test tok
 keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
 No devnet or mainnet transaction has been made, and no hosted playtest is live.
 
-- Demo video (captioned, about 2 minutes, real product footage of the FSS-03 interface): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4). Played by an automated recorder script on localnet, not a human. The FSS-02 cut and its narrated variant are archived in [`media/archive/fss-02/`](media/archive/fss-02/)
+- Demo video, narrated (118.6 s, real product footage, synthesized voice): [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4). Silent captioned cut: [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4). Played by an automated recorder script on localnet, not a human. The FSS-02 cuts are archived in [`media/archive/fss-02/`](media/archive/fss-02/)
 - How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Why pm-AMM (PREDICT bounty): [`docs/PREDICT_BOUNTY.md`](docs/PREDICT_BOUNTY.md)
 - Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
@@ -29,9 +29,9 @@ No devnet or mainnet transaction has been made, and no hosted playtest is live.
 - Human playtest protocol: [`docs/PLAYTEST_PROTOCOL.md`](docs/PLAYTEST_PROTOCOL.md)
 - Verification of this build: [`evidence/v0.4/VERIFICATION.md`](evidence/v0.4/VERIFICATION.md)
 - Product experience audit and redesign (FSS-03): [`docs/UX_AUDIT.md`](docs/UX_AUDIT.md)
-- Hosted playtest package (not deployed): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
+- Hosted playtest package (not deployed; includes the OptiPlex/WSL2 plan): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
-![Halden on a blackout day, FSS-03 interface](evidence/v0.4/fss-03/screens/after/05-blackout-1280-fold.jpg)
+![Halden on a blackout day, final interface](evidence/v0.4/fss-04/screens/05-blackout-1280-fold.jpg)
 
 ## Play a season (local)
 Build once (see "Reproduce" below), then:

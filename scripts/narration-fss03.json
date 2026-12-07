@@ -1,0 +1,28 @@
+{
+  "voice": "pico",
+  "holds": [],
+  "trims": [[53.2, 55.2], [81.6, 84.6]],
+  "end_secs": 9.5,
+  "lines": [
+    [0.4, "Worldkeepers."],
+    [5.7, "Halden needs power for eight days."],
+    [8.6, "One of three seasons is sealed on chain, and each day is checked against it."],
+    [14.2, "Insurance, a P M A M M prediction market, pays after a heat wave."],
+    [21.0, "The price hedge, a Percolator perpetual, follows energy prices."],
+    [28.6, "Grid units prevent blackouts, from the next day on."],
+    [33.4, "One treasury holds every credit."],
+    [42.5, "Day two rules out the mild season."],
+    [45.9, "One more unit. It protects from day three."],
+    [52.3, "Day three."],
+    [58.9, "The heat wave. Halden goes dark. Repairs go on the bill."],
+    [64.4, "Every reveal is checked against the sealed root."],
+    [72.0, "The world settles the insurance. Twenty five staked, fifty paid."],
+    [77.6, "Energy prices rose forty percent. The hedge gained."],
+    [88.9, "Fifteen in, almost thirty one back."],
+    [93.1, "Closing the season pays the repairs on chain."],
+    [96.4, "Halden went dark for one day. Every repair was paid."],
+    [103.3, "The report shows what each decision did."],
+    [108.3, "In the integrated test, only the city with insurance and hedge repaired everything."],
+    [114.2, "Recorded on a local validator, with test tokens and scripted counterparties. The voice is synthesized."]
+  ]
+}

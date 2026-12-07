@@ -6,7 +6,8 @@ After=network.target
 Type=simple
 User=worldkeepers
 WorkingDirectory=/opt/worldkeepers
-Environment=WK_LOCALNET_NAME=hosted WK_RPC_PORT=8899
+Environment=WK_LOCALNET_NAME=hosted WK_RPC_PORT=8899 WK_ROOT=/opt/worldkeepers
+# WK_ROOT: scripts/env.sh finds the pinned toolchain in $WK_ROOT/toolchain; the ledger goes to $WK_ROOT/.ledger-hosted
 # solana-test-validator always listens on 0.0.0.0 for RPC (8899), websocket (8900) and faucet (9900):
 # it has no option to change that. These two lines make the kernel drop any traffic for this unit
 # that is not from or to localhost, in addition to the host firewall (deploy/nftables.conf).
