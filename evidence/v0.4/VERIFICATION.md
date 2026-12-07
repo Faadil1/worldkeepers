@@ -74,8 +74,8 @@ The earlier V0.4 screenshots were removed. They predate the display fixes.
 - **Two real heat-wave seasons were recorded** with `scripts/record-demo.js`, from a fresh
   server each time (`WK_SCENARIO=heatwave`, disclosed).
   - Take 1 ran 134.8 s, over the 2-minute target. It was discarded.
-  - Take 2 is `media/worldkeepers-demo.mp4`: 114.3 s, 0 page errors.
-  - Records: `playtest/demo-take1-…` and `playtest/demo-take2-…`. Take 2's shot log is in `media/demo-beats.json`.
+  - Take 2 is `media/archive/fss-02/worldkeepers-demo.mp4`: 114.3 s, 0 page errors.
+  - Records: `playtest/demo-take1-…` and `playtest/demo-take2-…`. Take 2's shot log is in `media/archive/fss-02/demo-beats.json`.
 - **Take 2 outcome on-chain**:
   - day 3 dark;
   - insurance 25 → 50.00;
@@ -90,3 +90,12 @@ The earlier V0.4 screenshots were removed. They predate the display fixes.
 Scripts A, S and I were rerun fresh (39/39, 31/31, 42/42; one earlier script I attempt under
 parallel load failed and is recorded). The report-table fix has a browser regression test.
 See [`FSS-02_RECEIPT.md`](FSS-02_RECEIPT.md).
+
+## Experience elevation and hosted rehearsal (FSS-03, 2026-12-07)
+- The interface was redesigned. Programs, fixtures, protocol IDs and economic rules are unchanged.
+- Six seasons were played through the new interface (heat wave, mild, late surge, refund path
+  on a phone, and two over HTTPS in hosted mode), with 0 page errors, each reconciled.
+- Hosted mode passed 41/41 security and isolation checks. It is **not deployed**.
+- The demo was re-recorded; the FSS-02 cut is archived in `media/archive/fss-02/`.
+
+See [`FSS-03_RECEIPT.md`](FSS-03_RECEIPT.md).

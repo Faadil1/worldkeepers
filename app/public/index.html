@@ -2,103 +2,158 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>Worldkeepers — keep the lights on</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <div class="brand"><span class="logo">◐</span> Worldkeepers</div>
-  <ol class="steps" id="steps" aria-label="Season progress">
-    <li data-step="plan">Plan</li><li data-step="season">Season</li><li data-step="settle">Settle</li><li data-step="report">Report</li>
-  </ol>
-  <div id="clock" class="clock">—</div>
+<body data-phase="none">
+<a class="skip" href="#decisions">Skip to your decisions</a>
+
+<header class="hud" id="hud">
+  <div class="hud-brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg><span>Worldkeepers</span></div>
+  <div class="hud-season">
+    <div class="hud-phase" id="hudPhase">—</div>
+    <ol class="pips" id="pips" aria-label="The eight days of the season"></ol>
+    <div class="hud-clock" id="clock" aria-live="off"></div>
+  </div>
+  <div class="hud-stats">
+    <div class="hud-stat"><span class="lbl">Treasury</span><b id="hudCredits">—</b><small id="hudOwed" class="owed-mini" hidden></small></div>
+    <div class="hud-stat"><span class="lbl">Halden</span><b id="hudCity" class="city-chip">—</b></div>
+  </div>
 </header>
 
-<section id="now" class="now" aria-live="polite">
-  <div class="now-text"><b id="nowTitle">—</b> <span id="nowText"></span></div>
-  <button id="nowAct" class="primary" hidden></button>
+<div id="offline" class="offline" role="status" hidden>Connection to the game server lost. Retrying…</div>
+
+<!-- Scene: the city -->
+<section class="scene" id="scene" aria-label="Halden">
+  <svg id="skyline" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="sceneDesc"><title id="sceneDesc">Halden at night</title></svg>
+  <div class="scene-top">
+    <div class="scene-day" id="sceneDay">Halden</div>
+    <div class="scene-load" id="sceneLoad"></div>
+  </div>
+  <div class="scene-banner" id="sceneBanner" hidden></div>
 </section>
 
-<section id="briefing" class="briefing card">
-  <div class="card-h"><h2>Your mission: keep Halden's lights on for one season</h2><button id="hideBrief" class="ghost small">Got it</button></div>
-  <div class="brief-grid">
-    <div><b>The season</b><p>Eight days. Each day the city needs a certain amount of power. You cannot see the days in advance: they were sealed before the season began and are revealed one at a time.</p></div>
-    <div><b>The risk</b><p>If a day needs more power than your grid can deliver, the city blacks out. Repairs are paid from your treasury at that day's energy and materials prices.</p></div>
-    <div><b>Your 100 credits</b><p>Spend them on three tools that do different jobs. <span class="tool grid">Grid</span> prevents blackouts. <span class="tool ins">Insurance</span> pays if a heat wave hits. <span class="tool hedge">Price hedge</span> protects your budget if prices rise.</p></div>
+<!-- Landing: shown before any season exists -->
+<section id="landing" class="landing" hidden>
+  <div class="landing-inner">
+    <p class="kicker">A strategy game about deciding before you can know</p>
+    <h1 class="title">Keep Halden's lights on</h1>
+    <p class="landing-lead">For eight days, the city needs power. One of three possible seasons has already been sealed, and the days arrive one at a time. Every blackout is repaired from your treasury.</p>
+    <ol class="beats">
+      <li><span class="tool grid">Build</span><b>Grid units</b><span>prevent blackouts, but only from the next day.</span></li>
+      <li><span class="tool ins">Insure</span><b>Heat-wave cover</b><span>pays after the damage. It cannot keep the lights on.</span></li>
+      <li><span class="tool hedge">Hedge</span><b>Price hedge</b><span>follows the price that sets what building and repairs cost.</span></li>
+    </ol>
+    <p id="interrupted" class="notice" hidden></p>
+    <button id="landingGo" class="primary big">Start a season</button>
+    <p class="fineprint">About 10 minutes. Every action is a real transaction on a <b>local Solana test validator</b> with test tokens, not devnet or mainnet. The market maker, the insurance underwriter and the keeper are scripted.</p>
   </div>
 </section>
 
-<main>
-  <section class="city card">
-    <div class="card-h"><h2>Halden</h2><span id="verdict" class="pill">—</span></div>
-    <svg id="skyline" viewBox="0 0 520 200" role="img" aria-label="Halden skyline"></svg>
-    <div class="stats">
-      <div><label>Grid capacity</label><b id="cap">—</b></div>
-      <div><label>Highest demand so far</label><b id="peak">—</b></div>
-      <div><label>Repairs owed so far</label><b id="owed">—</b></div>
-      <div><label>Energy &amp; materials price</label><b id="index">—</b></div>
-    </div>
-    <svg id="season" viewBox="0 0 520 180" role="img" aria-label="Power demand for each day against your grid capacity"></svg>
-    <div class="forecast"><div class="card-h"><h3>Forecast</h3><span class="pill muted" id="fcNote">one of these three seasons is sealed</span></div>
+<!-- What to do now -->
+<section id="now" class="now" aria-live="polite">
+  <div class="now-text"><h2 id="nowTitle">—</h2><p id="nowText"></p></div>
+  <button id="nowAct" class="primary" hidden></button>
+</section>
+
+<div id="setup" class="setup card" hidden>
+  <h2>Building the world on the local validator</h2>
+  <p>Sealing the eight days, opening the insurance market and the price hedge, and funding your treasury. This takes about a minute.</p>
+  <ol id="setupLog" class="setup-log"></ol>
+</div>
+
+<main id="play" class="play">
+  <section class="season-panel card" aria-labelledby="seasonH">
+    <div class="card-h"><h2 id="seasonH">The season</h2><span class="note" id="seasonNote">—</span></div>
+    <ol id="season" class="days" aria-label="Demand and grid for each day"></ol>
+    <div class="legend"><span><i class="lg-grid"></i>your grid that day</span><span><i class="lg-dash"></i>heat wave: <b id="thr">1.0</b> GW or more</span><span><i class="lg-ins"></i>insurance covers days 1–<b id="dlDay">5</b></span></div>
+    <div class="forecast">
+      <div class="card-h"><h3>Forecast</h3><span class="note" id="fcNote">one of these three seasons is sealed</span></div>
       <div id="fcGrid" class="fc-grid"></div>
-      <p class="hint">Each revealed day rules out the seasons that do not match. Waiting tells you more, but grid units only protect days after they are built, and insurance closes before day 1.</p></div>
-    <p class="hint">Bars: each day's power demand, revealed one day at a time. Yellow line: the grid you had working that day. A red bar is a blackout, and its repair cost is shown above it.</p>
+      <p class="hint">Each revealed day rules out the seasons that no longer match. Waiting tells you more, but grid units only protect later days, and insurance closes before day 1.</p>
+    </div>
   </section>
 
-  <section class="actions">
-    <div class="card tool-card" id="buildCard">
-      <div class="card-h"><h2><span class="tool grid">Grid</span> Build capacity</h2><span id="unitCost" class="pill">—</span></div>
-      <p class="lead">Prevents blackouts. Each unit adds <b id="ucap">0.05</b> GW, but <b>only from the next day on</b>. Build before the heat, not after it.</p>
-      <div class="row"><input id="bUnits" type="number" min="1" max="20" value="2" aria-label="Units to build"><button id="bGo">Build</button></div>
-      <div id="buildStatus" class="status"></div>
-      <details><summary>How it works</summary><p>Each unit costs 10 credits × today's energy &amp; materials price. The program records which day each unit was built, and a unit only counts for days revealed after that. After the last day, building is refused.</p></details>
+  <section id="decisions" class="decisions" aria-labelledby="decH">
+    <div class="card-h dec-h"><h2 id="decH">Your decisions</h2></div>
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button role="tab" id="tab-build" data-tab="build" aria-controls="buildCard" class="tab grid">Build<small id="tabBuild"></small></button>
+      <button role="tab" id="tab-insure" data-tab="insure" aria-controls="eventCard" class="tab ins">Insure<small id="tabInsure"></small></button>
+      <button role="tab" id="tab-hedge" data-tab="hedge" aria-controls="perpCard" class="tab hedge">Hedge<small id="tabHedge"></small></button>
     </div>
 
-    <div class="card tool-card" id="eventCard">
-      <div class="card-h"><h2><span class="tool ins">Insurance</span> Heat-wave cover</h2><span id="commitClock" class="pill">—</span></div>
-      <p class="lead">Pays if any day up to <b>day <span id="dlDay">5</span></b> needs <b id="thr">1.0</b> GW or more. You choose before the season starts. The payout arrives after day <span id="dlDay2">5</span>, so it <b>pays for repairs</b>. It cannot build capacity in time.</p>
-      <div class="row">
-        <select id="evSide" aria-label="Your side"><option value="yes">Insure me: a heat wave will come</option><option value="no">Bet against it: it stays mild</option></select>
-        <input id="evAmt" type="number" min="1" max="100" value="25" aria-label="Stake"><button id="evGo">Commit</button>
+    <article class="tool-card card" id="buildCard" data-tab="build" role="tabpanel" aria-labelledby="tab-build">
+      <div class="card-h"><h3><span class="tool grid">Build</span> Grid capacity</h3><span id="unitCost" class="note">—</span></div>
+      <p class="lead">Prevents blackouts. Each unit adds <b id="ucap">0.05</b> GW, <b>only from the day after it is built</b>.</p>
+      <div class="field"><label for="bUnits">Units</label><div class="stepper"><button type="button" class="step" data-for="bUnits" data-d="-1" aria-label="One unit fewer">−</button><input id="bUnits" type="number" min="1" max="20" value="2" inputmode="numeric"><button type="button" class="step" data-for="bUnits" data-d="1" aria-label="One unit more">+</button></div></div>
+      <dl class="preview" id="buildPreview"></dl>
+      <button id="bGo" class="act grid">Build</button>
+      <p id="buildStatus" class="status" role="status"></p>
+      <details><summary>How it works</summary><p>Each unit costs 10 credits × today's energy and materials price. The program records the day each unit was built, and a unit only counts for days revealed after that. After the last day, building is refused.</p></details>
+    </article>
+
+    <article class="tool-card card" id="eventCard" data-tab="insure" role="tabpanel" aria-labelledby="tab-insure">
+      <div class="card-h"><h3><span class="tool ins">Insure</span> Heat-wave cover</h3><span id="commitClock" class="note">—</span></div>
+      <p class="lead">Pays if any day up to <b>day <span id="dlDay2">5</span></b> needs <b id="thr2">1.0</b> GW or more. It pays <b>after</b> the damage, to fund repairs.</p>
+      <div class="field"><span class="flabel" id="evSideL">Your view</span>
+        <select id="evSide" aria-labelledby="evSideL"><option value="yes">Insure me: a heat wave will come</option><option value="no">Bet against it: it stays mild</option></select></div>
+      <div class="field"><label for="evAmt">Stake</label><div class="stepper"><button type="button" class="step" data-for="evAmt" data-d="-5" aria-label="Five credits less">−</button><input id="evAmt" type="number" min="1" max="100" value="25" inputmode="numeric"><button type="button" class="step" data-for="evAmt" data-d="5" aria-label="Five credits more">+</button></div></div>
+      <dl class="preview" id="evPreview"></dl>
+      <button id="evGo" class="act ins">Commit</button>
+      <p id="evStatus" class="status" role="status"></p>
+      <details><summary>How it works</summary><p>This is a pm-AMM prediction market (a bet vault). A scripted underwriter stakes the same amount on the other side, so the pot is twice your stake and the winning side takes it. Only the world can settle it, from its own revealed days. If the market can never open, your stake is refunded 1:1.</p></details>
+    </article>
+
+    <article class="tool-card card" id="perpCard" data-tab="hedge" role="tabpanel" aria-labelledby="tab-hedge">
+      <div class="card-h"><h3><span class="tool hedge">Hedge</span> Energy and materials price</h3><span id="perpPrice" class="note">—</span></div>
+      <p class="lead">Rising prices make building and repairs cost more. <b>Hedging rising prices</b> gains when they rise and loses when they fall, heat wave or not.</p>
+      <div class="field"><span class="flabel" id="pDirL">Direction</span>
+        <select id="pDir" aria-labelledby="pDirL"><option value="long">Hedge rising prices (long)</option><option value="short">Bet prices fall (short)</option></select></div>
+      <div class="field two">
+        <div><label for="pUnits">Size</label><div class="stepper"><button type="button" class="step" data-for="pUnits" data-d="-5" aria-label="Smaller">−</button><input id="pUnits" type="number" min="1" max="200" value="40" inputmode="numeric"><button type="button" class="step" data-for="pUnits" data-d="5" aria-label="Larger">+</button></div></div>
+        <div><label for="pColl">Deposit</label><div class="stepper"><button type="button" class="step" data-for="pColl" data-d="-5" aria-label="Less">−</button><input id="pColl" type="number" min="0" max="100" value="15" inputmode="numeric"><button type="button" class="step" data-for="pColl" data-d="5" aria-label="More">+</button></div></div>
       </div>
-      <div id="evStatus" class="status"></div>
-      <details><summary>How it works</summary><p>This is a prediction market (pm-AMM bet vault). A scripted underwriter stakes the same amount on the other side, so if you are right you get back about twice your stake. Only the world can settle it, from its own revealed days. If the market can never open, your stake is refunded 1:1.</p></details>
-    </div>
+      <dl class="preview" id="pPreview"></dl>
+      <button id="pGo" class="act hedge">Open hedge</button>
+      <div class="row2"><button id="pClose" class="ghost">Close hedge</button><button id="pCollect" class="ghost">Bring credits home</button></div>
+      <p id="perpStatus" class="status" role="status"></p>
+      <details><summary>How it works</summary><p>This is a Percolator perpetual future on the world's price index. Each 0.10 move in price changes your result by size × 0.10. Only the world can move its price, from verified days. The deposit is your margin: if losses eat it, a keeper liquidates the position. A scripted market maker takes the other side.</p></details>
+    </article>
 
-    <div class="card tool-card" id="perpCard">
-      <div class="card-h"><h2><span class="tool hedge">Price hedge</span> Energy &amp; materials</h2><span id="perpPrice" class="pill">—</span></div>
-      <p class="lead">Protects your budget against prices. <b>Hedging rising prices</b> gains when building and repairs get more expensive, and loses when they get cheaper. It runs all season, heat wave or not.</p>
-      <div class="row">
-        <select id="pDir" aria-label="Direction"><option value="long">Hedge rising prices (long)</option><option value="short">Bet prices fall (short)</option></select>
-        <input id="pUnits" type="number" min="1" max="200" value="40" title="size" aria-label="Size"><span class="unit">size</span>
-        <input id="pColl" type="number" min="0" max="100" value="15" title="deposit" aria-label="Deposit"><span class="unit">deposit</span>
-        <button id="pGo">Open</button>
-      </div>
-      <div class="row"><button id="pClose" class="ghost">Close hedge</button><button id="pCollect" class="ghost">Bring credits home</button></div>
-      <div id="perpStatus" class="status"></div>
-      <details><summary>How it works</summary><p>This is a perpetual future on the world's price index. Each 0.10 move in price changes your result by size × 0.10. Only the world can move its price, from verified days. The deposit is your margin. If losses eat it, a keeper liquidates the position. A scripted market maker takes the other side.</p></details>
-    </div>
-
-    <div class="card">
-      <div class="card-h"><h2>Treasury</h2><span class="pill muted">credited only from settled, measured flows</span></div>
+    <article class="card treasury" aria-labelledby="treasH">
+      <div class="card-h"><h3 id="treasH">Treasury</h3><span class="note">credited only from settled, measured transfers</span></div>
       <div class="ledger" id="ledger"></div>
-    </div>
-  </section>
-
-  <section id="report" class="card report" hidden></section>
-
-  <section class="card chronicle">
-    <details id="chronDetails"><summary><h2>Chronicle</h2> <span class="pill muted">every entry links to its local transaction</span></summary>
-    <ol id="log"></ol></details>
+    </article>
   </section>
 </main>
 
-<footer>
-  Localnet prototype with test tokens only. The market maker, the underwriter and the keeper are scripted accounts, not players.
-  The local server holds your disposable key. <button id="newSeason" class="ghost small">New season</button>
+<section id="report" class="report" hidden aria-labelledby="reportH"></section>
+
+<section class="card evidence" aria-labelledby="evH">
+  <details id="chronDetails"><summary><h2 id="evH">Chronicle and on-chain evidence</h2><span class="note">every transaction on the local validator</span></summary>
+    <div id="accounts" class="accounts"></div>
+    <ol id="log"></ol>
+  </details>
+</section>
+
+<footer class="foot">
+  <p>Prototype on a local Solana test validator with test tokens. Nothing here touches devnet or mainnet. The market maker, the underwriter and the keeper are scripted accounts, not players. The server holds your disposable session key.</p>
+  <span><button id="newSeason" class="ghost small">New season</button> <button id="logout" class="ghost small" hidden>Sign out</button></span>
 </footer>
-<div id="toast" class="toast" hidden></div>
-<script src="/app.js"></script>
+
+<nav class="dock" id="dock" aria-label="Quick actions">
+  <button id="dockAct" class="primary" hidden></button>
+  <div class="dock-tabs">
+    <button data-tab="build" class="dtab grid">Build<small id="dBuild"></small></button>
+    <button data-tab="insure" class="dtab ins">Insure<small id="dInsure"></small></button>
+    <button data-tab="hedge" class="dtab hedge">Hedge<small id="dHedge"></small></button>
+  </div>
+</nav>
+
+<div id="toast" class="toast" role="alert" hidden></div>
+<script src="app.js"></script>
 </body>
 </html>

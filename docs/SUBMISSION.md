@@ -66,18 +66,24 @@ hypothesis is the two-person playtest, then a shared-world pilot on devnet.
 
 ## Why Solana is structurally necessary
 These are properties the design relies on, not branding:
-- **Both primitives already live on Solana as programs we can compose.** pm-AMM Bet Vault v2
-  and Percolator are deployed programs. Worldkeepers drives both by CPI from one transaction
-  without modifying either. Building the same game elsewhere would mean re-implementing or
-  porting one of them.
+- **Both primitives exist as Solana programs we can compose, unmodified.** pm-AMM (Bet Vault
+  v2) is deployed on devnet; we run its byte-identical binary on a local validator. Percolator
+  is open source; we build it at a pinned commit and load it locally under its placeholder
+  program ID (it is not a deployed program we call). Worldkeepers calls each one by CPI from
+  its own instructions. Building the same game elsewhere would mean re-implementing or porting
+  one of them.
 - **Program-derived signers.** The world resolves the event market and moves the perp mark
   through its own PDAs. No key held by a person can do either. This is what makes "only the
   world decides" checkable.
 - **Many small transactions per season.** A season needs one reveal per day, cranks, trades
   and settlements for every player: many transactions per player. That is practical only
   with low fees and fast confirmation.
-- **Atomic composition.** A perp deposit and its credit check, or a settlement and its
-  measured token delta, happen in one transaction. Either both apply or neither does.
+- **Atomic accounting per instruction.** Inside one Worldkeepers instruction, the CPI into
+  pm-AMM or Percolator and the session treasury's accounting either both take effect or both
+  revert. Examples: `perp_deposit` checks the session's credit, moves the tokens into
+  Percolator and debits the credit; `settle_event_leg` claims from pm-AMM and credits the
+  token delta it measures in the session vault. A season as a whole is many separate
+  transactions and is not atomic.
 
 What this does **not** claim: that no other chain could host a version of the game. It claims
 that this design, built from two existing programs and PDA-only authority, depends on Solana.
@@ -105,35 +111,34 @@ The document compares this with order books, LMSR, constant-product AMMs and par
 It separates what we verified (script A, 39/39) from what the pm-AMM docs state.
 
 ## Demo video and thumbnail
-- **Video (primary):** [`media/worldkeepers-demo.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4)
-  (1920×1080, 114 s, no audio, captions). It is cut from one real heat-wave season played in the
-  running product on a local validator. **The season was played by an automated recorder
-  script (`scripts/record-demo.js`, Playwright), not by a human.** The heat-wave season was
-  selected in advance with `WK_SCENARIO=heatwave`. The cut list is in
-  [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md) and the shot log in `media/demo-beats.json`.
-- **Video (narrated variant):** [`media/worldkeepers-demo-narrated.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo-narrated.mp4)
-  (119.7 s). The same recorded frames, with a few holds and trims and a locally synthesized
-  voice. Every edit is listed in the storyboard. Not yet reviewed by ear.
-- **Thumbnail:** `media/thumbnail.png`. A real frame from the demo recording: the city and the
-  season chart at day 3, with the red blackout bar (−71.9). The recorder's highlight ring is
-  visible around the chart, and the title text is overlaid on the left.
+- **Video:** [`media/worldkeepers-demo.mp4`](https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4)
+  (1920×1080, 121.2 s, no audio, captions). It shows the redesigned FSS-03 interface and is cut
+  from one real heat-wave season, played in the running product on a local validator.
+  - **The season was played by an automated recorder script (`scripts/record-demo.js`,
+    Playwright), not by a human.**
+  - The heat-wave season was selected in advance with `WK_SCENARIO=heatwave`.
+  - The cut list is in [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md), and the shot log in
+    `media/demo-beats.json`.
+- **Archived FSS-02 cut:** `media/archive/fss-02/` holds the earlier interface's video
+  (114.4 s), its narrated variant (119.7 s), thumbnail and shot log, unchanged.
+- **Thumbnail:** `media/thumbnail.png`. A real frame from the recording: Halden on day 3, the
+  blackout, with the recorder's caption. No other overlay.
 - **Disclosures, in the video's end card and here:**
   - local validator, test tokens;
   - the heat-wave season was **chosen in advance** for the demo (normally random);
   - market maker, underwriter and keeper are scripted;
   - waiting time is cut, and cards show how much;
   - captions, the pointer and the highlight ring were added;
-  - the briefing in the footage says "Nobody can see the days in advance"; the product now
-    says "You cannot see the days in advance", since the author knows the season;
   - the five-strategy table comes from a scripted test.
 
 ## Three strongest screenshots
-1. `evidence/v0.4/screens-final/5-report-desktop.png`: the season report. Every decision's
-   outcome, the sealed season revealed, and the repairs paid on-chain.
-2. `evidence/v0.4/screens-final/3-season-desktop.png`: mid-season. A blackout on day 3, the
-   forecast narrowed to one season, and repairs owed in the treasury.
-3. `evidence/v0.4/screens-final/1-plan-desktop.png`: the first screen. The mission, the three
-   tools and the sealed forecast.
+All are from the FSS-03 interface, in `evidence/v0.4/fss-03/screens/after/`.
+1. `05-blackout-1280-fold.jpg`: a blackout day. The red sky and banner, the repair bill in the
+   HUD, the day strip and the build preview.
+2. `09-reported-1280-fold.jpg`: the season report. The city at the end, the headline result, and
+   what each decision did.
+3. `03-pre-season-390-fold.jpg`: planning on a phone. Treasury, the eight sealed days and the
+   action dock on one screen.
 
 ## Architecture summary
 See [`ARCHITECTURE.md`](ARCHITECTURE.md).
@@ -152,18 +157,24 @@ All links point at the `v0.4` branch of the public repository.
 | Repository | https://github.com/Faadil1/worldkeepers/tree/v0.4 |
 | Pull request (V0.4, open, not merged) | https://github.com/Faadil1/worldkeepers/pull/1 |
 | Demo video | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4 |
-| Demo video, narrated | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo-narrated.mp4 |
+| Archived FSS-02 demo (and narrated variant) | https://github.com/Faadil1/worldkeepers/tree/v0.4/media/archive/fss-02 |
 | Thumbnail | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/thumbnail.png |
 | Architecture | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/ARCHITECTURE.md |
 | PREDICT bounty | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/PREDICT_BOUNTY.md |
 | Product verification | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/VERIFICATION.md |
 | Final assurance receipt (FSS-02) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-02_RECEIPT.md |
+| Experience and hosted-rehearsal receipt (FSS-03) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-03_RECEIPT.md |
+| UX audit | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/UX_AUDIT.md |
+| Hosted playtest package (not deployed) | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEPLOYMENT.md |
 | Demo storyboard and voice-over script | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEMO_STORYBOARD.md |
 
 ## Evidence
-The counts below are from the verified V0.4 runs. On 2026-12-07 (FSS-02) scripts A, S and I
-were rerun on the latest commit; exact results are in
-[`evidence/v0.4/FSS-02_RECEIPT.md`](../evidence/v0.4/FSS-02_RECEIPT.md).
+The counts below are from the verified V0.4 runs. Scripts A, S and I were rerun fresh twice on
+2026-12-07, each time with 112/112 on the final attempts:
+- FSS-02: in the working tree that became `c4b9960`, with one failed attempt of I recorded. See
+  [`evidence/v0.4/FSS-02_RECEIPT.md`](../evidence/v0.4/FSS-02_RECEIPT.md).
+- FSS-03: with program and proof code identical to `c4b9960`. See
+  [`evidence/v0.4/FSS-03_RECEIPT.md`](../evidence/v0.4/FSS-03_RECEIPT.md).
 
 | Claim | Evidence |
 |---|---|
@@ -177,7 +188,10 @@ There are no users, traction, volume or fees to report. Every account is a scrip
 identity on a local validator.
 
 ## Limitations
-- **Localnet only.** Nothing is deployed to devnet; see [`DEVNET_PLAN.md`](DEVNET_PLAN.md).
+- **Localnet only.** Worldkeepers is not deployed to devnet or mainnet, and no hosted playtest is
+  live. Every transaction so far ran on a local test validator. The hosted-playtest package in
+  [`DEPLOYMENT.md`](DEPLOYMENT.md) also runs a local validator, on the host; see
+  [`DEVNET_PLAN.md`](DEVNET_PLAN.md) for devnet.
 - **Single-player against scripts.** One human per local server. The market maker, underwriter
   and keeper are scripted. No wallet integration.
 - **No live trading in the game.** The game's insurance is the committed stake. Live trading
@@ -231,8 +245,8 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Public repository, V0.4 branch with verification | done (PR #1, awaiting owner approval to merge) |
 | Title, tagline, short and long descriptions | done (this file) |
 | Main-track positioning; PREDICT bounty explanation | done |
-| Demo video (90–120 s) from the real product, with disclosures | done: `media/worldkeepers-demo.mp4` (114 s) |
-| Narrated variant | done: `media/worldkeepers-demo-narrated.mp4` (119.7 s). **Owner to listen** before choosing it |
+| Demo video (90–120 s) from the real product, with disclosures | done: `media/worldkeepers-demo.mp4` (121.2 s, FSS-03 interface) |
+| FSS-02 demo and narrated variant | archived unchanged in `media/archive/fss-02/` |
 | Thumbnail from real footage | done: `media/thumbnail.png` |
 | Three screenshots | done (listed above) |
 | Architecture, evidence, limitations, vision | done |
@@ -241,5 +255,7 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Merge PR #1 to `main` | **pending owner approval** |
 | Voice-over script | done: synchronized table in [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md) |
 | Team and contributor names | **owner action** (placeholders above) |
-| Choose primary video (silent or narrated) | **owner action** |
+| Choose primary video (current silent cut, or the archived FSS-02 narrated cut) | **owner action** |
+| Hosted playtest (HTTPS, invited testers) | **not deployed**: needs an authorized host ([`DEPLOYMENT.md`](DEPLOYMENT.md)) |
+| Share with outside testers (e.g. Benita) | **owner review first** |
 | Submit on the hackathon platform (form, links, team) | **owner action** |

@@ -1,9 +1,16 @@
 # FSS-02 receipt: final submission assurance (2026-12-07)
 
 **Baseline:** `5f4cd5f6623ae521ecd6a288aeed24195d595686` (branch `v0.4`, PR #1, not merged).
-The tests below ran against that baseline's code. The FSS-02 commit changes only documentation,
-one line of briefing copy in `app/public/index.html`, a new video file and a new editing script.
-It does not change any program, fixture, protocol ID, economic rule or proof script.
+
+**Exact provenance (corrected in FSS-03).** The tests below were executed on 2026-12-07 between
+15:53 and 16:25 UTC in the working tree of `5f4cd5f` plus the uncommitted FSS-02 edits:
+documentation, one line of briefing copy in `app/public/index.html`, and new scripts that the
+tests do not load. They were committed afterwards as `c4b9960763f3815f149709daaf251d1775b2bc6c`.
+Between the tested tree and `c4b9960`, only documentation, evidence files and
+`scripts/regress-report-open.js` were added. `programs/`, `fixtures/`, `proofs/` and
+`app/*.js` are identical in the tested tree, `5f4cd5f` and `c4b9960`. No test was run on the
+committed `c4b9960` checkout itself. No program, fixture, protocol ID, economic rule or proof
+script changed.
 
 ## Proof scripts, rerun fresh
 Local validators (Agave 3.0.14) started with `scripts/localnet.sh`; fixture hashes verified at
@@ -54,7 +61,7 @@ the program. The per-city order matched the earlier runs: only ana (both legs) r
 - Media metadata contains only encoder tags.
 - Console logs contain local paths (`/home/user/...`), as earlier evidence logs do.
 
-## Demo review (`media/worldkeepers-demo.mp4`, 114.4 s)
+## Demo review (`media/archive/fss-02/worldkeepers-demo.mp4`, 114.4 s)
 | Check | Finding |
 |---|---|
 | Opening hook | Title card, then a "time skipped" card, then the mission briefing at about 0:05. The product is on screen from 0:05 on |
@@ -68,7 +75,7 @@ the program. The per-city order matched the earlier runs: only ana (both legs) r
 | Transient text | A "(not credited) 15.83" ledger line appears for a moment at about 1:22, while the hedge is being brought home, before the credit lands |
 | Encoding | H.264 High, yuv420p, 1920×1080, 30 fps, `faststart`, **no audio track**. Decodes with no errors |
 
-**Narrated variant** (`media/worldkeepers-demo-narrated.mp4`, 119.7 s; the original file is
+**Narrated variant** (`media/archive/fss-02/worldkeepers-demo-narrated.mp4`, 119.7 s; the original file is
 byte-unchanged). It holds the four fastest captions longer, trims the four dead waits, uses a
 12 s end card and adds a locally synthesized voice (Festival, CMU ARCTIC "slt"). Integrated
 loudness is −16.1 LUFS. H.264 + AAC mono 48 kHz. **Not reviewed by ear.** No footage was

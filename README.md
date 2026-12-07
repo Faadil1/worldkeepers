@@ -18,9 +18,9 @@ The season report shows what each decision did.
 
 V0.4 is a **local prototype**: it runs on a local Solana validator with test tokens and disposable
 keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
-No devnet or mainnet transaction has been made.
+No devnet or mainnet transaction has been made, and no hosted playtest is live.
 
-- Demo video (captioned, about 2 minutes, real product footage): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4); narrated variant [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4). Played by an automated recorder script on localnet, not a human
+- Demo video (captioned, about 2 minutes, real product footage of the FSS-03 interface): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4). Played by an automated recorder script on localnet, not a human. The FSS-02 cut and its narrated variant are archived in [`media/archive/fss-02/`](media/archive/fss-02/)
 - How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Why pm-AMM (PREDICT bounty): [`docs/PREDICT_BOUNTY.md`](docs/PREDICT_BOUNTY.md)
 - Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
@@ -28,8 +28,10 @@ No devnet or mainnet transaction has been made.
 - Devnet readiness (plan only): [`docs/DEVNET_PLAN.md`](docs/DEVNET_PLAN.md)
 - Human playtest protocol: [`docs/PLAYTEST_PROTOCOL.md`](docs/PLAYTEST_PROTOCOL.md)
 - Verification of this build: [`evidence/v0.4/VERIFICATION.md`](evidence/v0.4/VERIFICATION.md)
+- Product experience audit and redesign (FSS-03): [`docs/UX_AUDIT.md`](docs/UX_AUDIT.md)
+- Hosted playtest package (not deployed): [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
-![Season report after a heat wave](evidence/v0.4/screens-final/5-report-desktop.png)
+![Halden on a blackout day, FSS-03 interface](evidence/v0.4/fss-03/screens/after/05-blackout-1280-fold.jpg)
 
 ## Play a season (local)
 Build once (see "Reproduce" below), then:
@@ -37,8 +39,9 @@ Build once (see "Reproduce" below), then:
 scripts/localnet.sh start          # verifies fixture hashes, loads the four programs
 node app/server.js                 # http://127.0.0.1:5180 (binds to localhost only)
 ```
-Open the page and press **Start a season**. Setup takes about a minute. The banner at the top
-always says what to do next:
+Open the page and press **Start a season**. Setup takes about a minute. The card under the city
+always says what to do next, and its button does it (on a phone, the button sits in the bottom
+dock, next to the Build / Insure / Hedge tabs):
 
 1. **Plan** (about 3 minutes): insure against the heat wave or bet against it, open a price
    hedge, and build grid units.
@@ -51,7 +54,11 @@ always says what to do next:
 
 The season is random. For testing, `WK_SCENARIO=heatwave|mild|lateSurge` fixes it, and
 `WK_TICK_SECS` changes the day length. `node scripts/playtest.js <outDir>` plays a whole season
-through the browser and captures desktop and phone screenshots.
+through the browser and captures desktop and phone screenshots (`WK_DRIVE=phone` plays it on the
+phone layout). `node scripts/capture-phases.js <outDir>` captures every phase at five widths
+while a season is played. `WK_HOSTED=1` turns on the invite-only hosted mode described in
+[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md); `node scripts/hosted-check.js <dir>` checks its
+security controls.
 
 ## Layout
 | Path | What |

@@ -1,0 +1,11 @@
+start season
+insurance no 25 -> Insurance committed.
+hedge short 40/15 -> Hedge opened.
+build 2 -> Built.
+after day 2 [ 0.55, 0.65 ] grid 0.9 -> build 0
+close hedge -> Hedge closed.
+bring credits home -> Credits brought home.
+build refused after season: true
+pay repairs and close -> Season settled on-chain.
+{"scenario":"lateSurge","event":{"outcome":"YES","refunded":false,"noMarket":false,"deadlineDay":5},"treasury":{"available":0,"eventStake":25,"eventSide":"NO","eventState":2,"eventProceeds":0,"perpCollateral":15,"perpProceeds":10.089678,"infraSpent":20},"units":2,"repairsWithoutUnits":250.625,"report":{"blackoutTicks":"3","repairCost":"133625000","repairPaid":"50089678","survived":false,"available":"0"}}
+errors: []

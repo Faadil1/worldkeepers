@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Worldkeepers playtest — sign in</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="login" class="login-page">
+<main class="login card">
+  <p class="kicker">Private playtest</p>
+  <h1 class="title small">Worldkeepers</h1>
+  <p>Enter the invite code you were given. Each code plays its own season; nobody else can see or touch your treasury.</p>
+  <form method="post" action="login">
+    <label for="code" class="flabel">Invite code</label>
+    <input id="code" name="code" type="password" autocomplete="off" required minlength="8" maxlength="80" autofocus>
+    <p class="why" role="alert"><!--MSG--></p>
+    <button class="primary big" type="submit">Enter</button>
+  </form>
+  <p class="fineprint">This playtest runs on a <b>local Solana test validator</b> hosted with the game, with test tokens only. It is not devnet or mainnet, and no real funds exist here.</p>
+</main>
+</body>
+</html>

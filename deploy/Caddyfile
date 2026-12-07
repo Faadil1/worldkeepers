@@ -1,0 +1,16 @@
+# Worldkeepers hosted playtest: HTTPS front door. Caddy obtains and renews the certificate itself.
+# Replace play.example.org with the host name you control. Only ports 80/443 should be open on the host.
+play.example.org {
+	encode gzip
+	# Upstream: the game server, bound to loopback only (WK_BIND=127.0.0.1).
+	reverse_proxy 127.0.0.1:5180 {
+		header_up X-Forwarded-For {remote_host}
+	}
+	# Never proxy the validator: there is no route to 8899/8900/9900 here.
+	header {
+		-Server
+	}
+	log {
+		output file /var/log/caddy/worldkeepers.log
+	}
+}

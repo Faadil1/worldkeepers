@@ -1,0 +1,178 @@
+{
+ "checkedAt": "2026-12-07T17:45:11.186Z",
+ "rpc": "http://127.0.0.1:8899",
+ "signatures": [
+  {
+   "sig": "5GxRjF5ZBcwDriYqyTUf8uqBAmMsk6seunNKRQV3XiQ7WKmFXxRziBPoyvUChwMYauGakXLVpLZ1BexuBMP6dmUJ",
+   "status": null
+  },
+  {
+   "sig": "3etzMUb2ewDQ7sCAYBmRfGcGM2kHjktrAN6tYCDsrJgu6yz6NYys46KjW3m6svk3MQtLZWvF5Lq69Uw92vTJbrpa",
+   "status": null
+  },
+  {
+   "sig": "4KdPQkmrrNUqHe8Ciyxs5YvGdGa6A6pKo539HfVBKbu2PPefZhxApSjZ3w2HP9Y3Y1ZufgAmUwAjKc3rTFEezUZV",
+   "status": null
+  },
+  {
+   "sig": "2jjZ7E9URMygYWFKx39jYFm8aQHbDkmjKGkZngw27rkJsa8pQMhozdgKJXtN5EqT5gLjt6BURpxEMpmuU2KyMk2d",
+   "status": null
+  },
+  {
+   "sig": "2on6oevWe7nupChyhKJuoL83eCdHsjpowJZjYFnPhbKptnUCvYdVfm2iWyaXo63HdNwM6BVbWZWvKAsR4zspX9B3",
+   "status": null
+  },
+  {
+   "sig": "4xHjG9g4sR6N3WSsj3fjXM4rMo5vjgsbDvSHp6dgmUXzjA9QwSpWxqZiVrw7DCupzraorB6KaiLihkwVW9UPt6xY",
+   "status": null
+  },
+  {
+   "sig": "3qpkUqPRcWVBsizwL3kYg9LcXSqCiW7ng2BoTmPBzsnMD9xPVuF37MXXWH2NQPNEHnNffFoaJJzbxavAwhTNLBK7",
+   "status": null
+  },
+  {
+   "sig": "iTREG3cq1sixV7zunswN9D4qR8uv2TkUm8S1MPbpMjTh2aSX5GRos13f78ZZuZUjf4TkPkcpnBxqxqpHxDV1nCz",
+   "status": null
+  },
+  {
+   "sig": "5JTys7LjrebdpJ54BEs9Uk6tEUV9N4p4GMyKTr6Cr9bg5LSyE5wzEt2krPk7Kz6QXjrLsu27WQA8SnTkma1q7gZZ",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5226,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "32C1QHW33UcacYPr6yr771ZJhAA4uR2EWnYKQ87sbzWATXzJ452dyofxXVzYr4BpVVfMa3ahcjSZLetU6ziSdZqN",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5224,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3cRoyWj8giuBrNMQh2BipBNDS63SQSA9qyP9GQTinQSZKxbUNh9F7GyxooaQZqH9LwNFYhcPJzEAWXxRbfCk7EdJ",
+   "status": null
+  },
+  {
+   "sig": "qNYFM8Q3jKWFZveAB4abZGEbUis86mwzwDcyVHNkZoTFethgWBrjvuWTH3aAQtr2CYFwJJELJVtn4TAHQJd8Ma4",
+   "status": null
+  },
+  {
+   "sig": "2kAMbta1W6e6qMKW87FPg5SS3wz1NKzuBAaDNZn569XE6UhRXWKMLfLgzDLoEFUtNRSQs63Q7gofjmukG9ARJgw6",
+   "status": null
+  },
+  {
+   "sig": "2AKc5wfgykRZZ6HLxKkfSGRurmhK8nmqFtb1KcSheMrfzcEixuqZyZhjHjToFmDCZ4PTZTm9AzrQoSERy19naDVG",
+   "status": null
+  },
+  {
+   "sig": "5f3S9AKMHCAXijgEPFijajyiks2zXihpM198gvSKp7JXmM2wpL8vaWz9zue4vdsaXjz82oFV7WxPkZUVoF7k6uzT",
+   "status": null
+  },
+  {
+   "sig": "Kb5RHYkcBcDR5XPivLuojFcKJVcvH6oJo14c9T4BLbcXeyb4C3rVEF1hVtkPjznFnxAi9CLeRNAvUdTMMTe2Lxs",
+   "status": null
+  },
+  {
+   "sig": "4NrexQP2v1MVekF4Q2Kvxr7AdMEXtTcGaDX8KP1KyBBkLTMBCDvjFfa8zymZet9BZMzMDhCpDqhNgGJGNWT76VJT",
+   "status": null
+  },
+  {
+   "sig": "szDgvsrt8QLDEZ8XykCxdfexTW2cpevK9GS8n7v4FXs8BWe1iSMuGEgLLwAvTTSQzuPH7pnkr6GdajKK5JnhJXa",
+   "status": null
+  },
+  {
+   "sig": "5Nok9F1hVvgcrCzzxQre6fcdiaBGzXUdA8jfD3YmDeH8pxHsUz6i8ASrRqqFPhf64yZPUtUwwnA9zAeiy1k39bXs",
+   "status": null
+  },
+  {
+   "sig": "ZkaQGMD3xKp1MEtMUiWCEsGsdtaiN1f41vWWavRiXsPxUSKafzDkDF6rQj18S8fFG29cSzjZ3GPQrRB18FfAENk",
+   "status": null
+  },
+  {
+   "sig": "2ZpGd5TcSpsd83bufjr57wzsd6F4CF6YC73cRkLXAxb56SAXCsSknMny5gU2NsiEuw8r5KbuT2qgewDRMVp9usv4",
+   "status": null
+  },
+  {
+   "sig": "52WtcVUZFbd98mFQTBCM5jtj5xa1FVBtTkF3d2KBMNAnAv2ysecR1a3N4SiVTUMv3ovBASwNqNozSknJaFtLtoaC",
+   "status": null
+  },
+  {
+   "sig": "3jjj6r1TUdD4y2bCuyjBHg5eesWKeAKnZ2LYfMN5Bk77NPN8EFvfaWMb9XBvUJ7MqVB31kvBrWa9rm8J9odSZkeJ",
+   "status": null
+  },
+  {
+   "sig": "7ucZ5wbGGkhjxTfkMFPv2KPfDBycxDfxJdK6T4Qj4ZEUsKj4gLS4JSETfovSmcBAUmJibLP9udJgdVstwK38mBX",
+   "status": null
+  },
+  {
+   "sig": "5CLnXvnKGNNmkHvgWCtYjxQFcwMJy6PiY6P1fYnbE3ZkB4prLDpU1UcMNzhNY89V1JdQm2vJGkKZWgud3DKzrzt",
+   "status": null
+  },
+  {
+   "sig": "45KLyizajvdCJpqSx8VkqUPBNbMUMpr4eudsDEQXc5zUqR2rcQBvkDtnwNGP8wdFjnxTNZ36oMkzGxT1JPx8dor3",
+   "status": null
+  },
+  {
+   "sig": "2Z9NrzHwCt7g7tgRjbF1CxPzZyxLNc1bngCQvuoGiwfwwhU3u7wsaUtzVibejSyoCHu9PjDR8firYNT632GtD4Y",
+   "status": null
+  },
+  {
+   "sig": "5NPPbKpgxK6xnuZCHEhKwyn3cHhTXGSvVxZ7QLd6tTtY42EY2rSfuSaFdMQMJBdp3cHiS4uCqKW9YcjqmpBK5Cb",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5183,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3V6pHAtJN1vM1moYUqR1B8ty8UwPaKKQ8SG7vXv2iD22xVAQFcfysS4fgCZHTBRyDWphzoKs8Bv1nPfZJVjW6tC4",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5185,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2DSqrwZzn2DH7ASsNRWxjSrD9vkwrfCteXXJpXQz7vsFdkY7n6Q66eS7aksXJvCJqod5cqRYqtYBq5VNh6pQeoMu",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5194,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2LQBsyHWVjF5HrSpFuwjTH6c3NJArQc3XbraUX7MCir1Edo9wdH4kgDTJGwQRqx2RnxHSUCpdmWg3cnhv3dBLwQb",
+   "status": {
+    "confirmationStatus": "finalized",
+    "confirmations": null,
+    "err": null,
+    "slot": 5211,
+    "status": {
+     "Ok": null
+    }
+   }
+  }
+ ]
+}

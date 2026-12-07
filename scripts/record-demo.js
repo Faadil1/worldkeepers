@@ -19,7 +19,7 @@ const pad = () => String(n++).padStart(5, "0");
 
 async function card(html, secs, name) {
   const p = await page.context().newPage();
-  await p.setContent(`<html><body style="margin:0;background:#0e1116;color:#e6e8eb;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:720px">
+  await p.setContent(`<html><body style="margin:0;background:#070b16;color:#eef2fa;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:720px">
     <div style="text-align:center;max-width:1000px">${html}</div></body></html>`);
   const f = `${FR}/${pad()}-card.png`; await p.screenshot({ path: f }); await p.close();
   timeline.push({ f, d: secs }); beats.push({ type: "card", name, secs });
@@ -56,7 +56,8 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
 
 (async () => {
   const b = await chromium.launch();
-  page = await (await b.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 })).newPage();
+  // bypassCSP: only so the recorder can inject its own caption/pointer overlay; the product page itself is unchanged
+  page = await (await b.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, bypassCSP: true })).newPage();
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   await page.goto(URL); await sleep(2000);
   if ((await st()).phase !== "none") throw new Error("start the recorder with a fresh server (phase none)");
@@ -66,19 +67,19 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
   await page.evaluate(() => { const c = document.createElement("div"); c.id = "demoCap"; c.style.opacity = 0; document.body.appendChild(c);
     const p = document.createElement("div"); p.id = "demoPtr"; p.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>'; document.body.appendChild(p); });
 
-  await card(`<div style="font-size:64px;font-weight:800"><span style="color:#f2b84b">◖</span> Worldkeepers</div>
+  await card(`<div style="font-size:64px;font-weight:800"><span style="color:#ffc25c;letter-spacing:4px;text-transform:uppercase">Worldkeepers</span></div>
     <div style="font-size:30px;color:#c9d1d9;margin-top:10px">Keep a city's lights on through a season you cannot see ahead.</div>
     <div style="font-size:20px;color:#8b949e;margin-top:26px">Playable risk intelligence · prediction markets + perpetuals on Solana</div>`, 3.5, "title");
 
   // ---- set up the world (cut)
-  await page.click("#nowAct"); const t0 = Date.now();
+  await page.click("#landingGo"); const t0 = Date.now();
   await page.waitForFunction(() => document.querySelector("#nowTitle").textContent.startsWith("Plan"), null, { timeout: 300000 });
   await sleep(1500);
   await skipCard((Date.now() - t0) / 1000, "setting up the world on a local Solana validator");
 
   // ---- 1. the uncertain world
   await startShot("briefing + sealed forecast");
-  await caption("Halden needs power for <b>eight days</b>. Nobody knows how much.", 3200);
+  await caption("Halden needs power for <b>eight days</b>. You cannot see the days in advance.", 3200);
   await show(".forecast"); await highlight(".forecast");
   await caption("One of three possible seasons was <b>sealed on-chain</b> before play. Each day will be revealed and checked against that seal.", 4600);
   await highlight(".forecast", false);
@@ -116,10 +117,11 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
   s = await st(); const g2 = Date.now(); while ((await st()).now < s.start + 2 * s.tickSecs - 2) await sleep(500);
   await skipCard((Date.now() - g2) / 1000, "waiting for day 3");
   await startShot("day 3 blackout");
-  await show("#season"); await caption("Day 3…", 0); await untilTick(3); await sleep(1800);
+  await show("#scene", "start"); await caption("Day 3…", 0); await untilTick(3); await sleep(2200);
   s = await st(); const d3 = s.ticks[2], sv = s.city.service[2];
-  await highlight("#season");
-  await caption(`The heat wave: <b>${d3.demand.toFixed(2)} GW</b> needed, <b>${sv.capacity.toFixed(2)} GW</b> delivered. Halden goes dark. Repairs: <b>${fmt(sv.repair)}</b> credits at today's price.`, 4600);
+  await caption(`The heat wave: <b>${d3.demand.toFixed(2)} GW</b> needed, <b>${sv.capacity.toFixed(2)} GW</b> delivered. Halden goes dark.`, 3200);
+  await show("#season"); await highlight("#season");
+  await caption(`Repairs: <b>${fmt(sv.repair)}</b> credits at today's energy price, added to the bill.`, 3000);
   await highlight("#season", false);
   await page.evaluate(() => { document.querySelector("#chronDetails").open = true; }); await show("#chronDetails", "end"); await highlight("#chronDetails");
   await caption("Every day is a transaction: the reveal is checked against the sealed root before it counts.", 3600);
@@ -132,7 +134,7 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
   await startShot("settlement");
   s = await st(); const t = s.treasury;
   await show("#evStatus"); await highlight("#evStatus");
-  await caption(`The world settles the insurance from its own revealed days. No outside oracle. <b>${fmt(t.eventStake)} staked, ${fmt(t.eventProceeds)} paid.</b>`, 4000);
+  await caption(`The world settles the insurance from its own revealed days, by program, not by a person. <b>${fmt(t.eventStake)} staked, ${fmt(t.eventProceeds)} paid.</b>`, 4000);
   await highlight("#evStatus", false); await show("#pClose");
   await caption(`Energy prices rose from 1.00 to ${s.ticks[s.ticks.length - 1].index.toFixed(2)}. Close the hedge and bring its credits home.`, 1400);
   await tap("#pClose"); await sleep(600); await tap("#pCollect"); await sleep(1200);
@@ -149,7 +151,7 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
   // ---- 6. the report
   await startShot("report");
   s = await st(); const r = s.report, T = s.treasury;
-  await show("#report", "start");
+  await page.evaluate(() => window.scrollTo(0, 0)); await sleep(800);
   await caption(`<b>${document_safe(await page.textContent("#report .headline"))}</b>`, 3000);
   await highlight("#report .tiles");
   await caption(`What each decision did. Grid: without the units, repairs would have cost <b>${fmt(s.repairsWithoutUnits)}</b>. Insurance <b>+${fmt(T.eventProceeds - T.eventStake)}</b>. Hedge <b>+${fmt(T.perpProceeds - T.perpCollateral)}</b>.`, 4800);
@@ -158,13 +160,13 @@ const untilTick = async k => { while ((await st()).ticks.length < k) await sleep
   await caption("In the integrated test, five scripted cities took the same blackout. Only the one with both insurance and hedge repaired everything.", 5400);
   await caption("", 0); await endShot();
 
-  await card(`<div style="font-size:44px;font-weight:800"><span style="color:#f2b84b">◖</span> Worldkeepers</div>
+  await card(`<div style="font-size:44px;font-weight:800"><span style="color:#ffc25c;letter-spacing:4px;text-transform:uppercase">Worldkeepers</span></div>
     <div style="font-size:24px;color:#c9d1d9;margin:10px 0 30px">Build, insure, hedge, and live with the consequences.</div>
     <div style="font-size:17px;color:#8b949e;line-height:1.6;text-align:left;display:inline-block">
     Recorded from the running product on a <b style="color:#c9d1d9">local Solana validator</b> with <b style="color:#c9d1d9">test tokens</b>.<br>
     The <b style="color:#c9d1d9">heat-wave season was chosen in advance</b> for this demo (normally random).<br>
     The market maker, underwriter and keeper are <b style="color:#c9d1d9">scripted accounts</b>, not users.<br>
-    <b style="color:#c9d1d9">Waiting time was cut</b> (cards show how much). Captions and pointer were added; nothing was sped up or re-enacted.<br>
+    <b style="color:#c9d1d9">Waiting time was cut</b> (cards show how much). Captions, pointer and highlight ring were added; nothing was sped up or re-enacted.<br>
     The five-strategy table comes from a scripted integration test.</div>`, 7, "end + disclosures");
 
   // concat demuxer timeline

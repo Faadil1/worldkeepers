@@ -7,31 +7,49 @@ const { chromium, devices } = require("playwright");
 const OUT = process.argv[2] || "playtest-out";
 const ST = Object.assign({ side: "yes", stake: 25, hedge: "long", size: 40, deposit: 15, build: 3, react: true }, JSON.parse(process.argv[3] || "{}"));
 const URL = process.env.WK_PLAY_URL || "http://127.0.0.1:5180/";
-const st = async () => (await fetch(URL + "api/state")).json();
+// Hosted mode: WK_PLAY_COOKIE="wk_sid=<value>" signs the driver in (see docs/DEPLOYMENT.md).
+const COOKIE = process.env.WK_PLAY_COOKIE || "";
+if (process.env.WK_INSECURE_TLS === "1") process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // self-signed rehearsal certificate only
+const st = async () => { // retries transient server errors instead of crashing the driver
+  for (let i = 0; ; i++) { try { const r = await fetch(URL + "api/state", { headers: COOKIE ? { cookie: COOKIE } : {} }); const j = await r.json(); if (r.ok && j.phase) return j; } catch (e) {}
+    if (i > 40) throw new Error("state unavailable"); await new Promise(r => setTimeout(r, 1500)); } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 require("fs").mkdirSync(OUT, { recursive: true });
 const errs = [];
 
 (async () => {
   const b = await chromium.launch();
-  const desk = await b.newPage({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 1 });
-  const phone = await (await b.newContext({ ...devices["iPhone 13"] })).newPage();
+  const dctx = await b.newContext({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
+  const pctx = await b.newContext({ ...devices["iPhone 13"], ignoreHTTPSErrors: true });
+  if (COOKIE) { const [name, value] = COOKIE.split("="); for (const c of [dctx, pctx]) await c.addCookies([{ name, value, url: URL }]); }
+  const desk = await dctx.newPage(), phone = await pctx.newPage();
+  // WK_DRIVE=phone plays the season on the phone viewport (dock tabs, dock action button); desktop then only watches.
+  const PHONE = process.env.WK_DRIVE === "phone", drv = PHONE ? phone : desk, view = PHONE ? desk : phone, ACT = PHONE ? "#dockAct" : "#nowAct";
   for (const p of [desk, phone]) { p.on("pageerror", e => errs.push(String(e))); p.on("console", m => m.type() === "error" && errs.push(m.text())); }
   await desk.goto(URL); await phone.goto(URL); await desk.waitForTimeout(2500);
   // start a season from the page, as a player would, unless one is already being planned
   if (["none", "reported", "failed"].includes((await st()).phase)) {
     await desk.screenshot({ path: `${OUT}/0-start-desktop.png`, fullPage: true });
-    await desk.click("#nowAct"); console.log("start season");
+    for (const sel of ["#landingGo", "#replay", ACT]) if (await drv.isVisible(sel)) { await drv.click(sel); break; }
+    console.log("start season");
   }
-  await desk.waitForFunction(() => document.querySelector("#nowTitle").textContent.startsWith("Plan"), null, { timeout: 300000 });
-  await desk.waitForTimeout(2000);
-  const shot = async name => { await phone.reload(); await phone.waitForTimeout(2500);
+  await drv.waitForFunction(() => document.querySelector("#nowTitle").textContent.startsWith("Plan"), null, { timeout: 300000 });
+  await drv.waitForTimeout(2000);
+  const shot = async name => { await view.reload(); await view.waitForTimeout(2500);
     await desk.screenshot({ path: `${OUT}/${name}-desktop.png`, fullPage: true }); await phone.screenshot({ path: `${OUT}/${name}-phone.png`, fullPage: true }); };
+  // on the phone, a tool's controls live behind its dock tab: open the tab first, as a player would
+  const prep = async sel => { if (!PHONE) return;
+    const t = await drv.evaluate(s => { const c = document.querySelector(s).closest(".tool-card"); return c && !c.classList.contains("active") ? c.dataset.tab : null; }, sel);
+    if (t) { await drv.click(`.dtab[data-tab="${t}"]`); await drv.waitForTimeout(700); }
+    await drv.evaluate(s => document.querySelector(s).scrollIntoView({ block: "center" }), sel); await drv.waitForTimeout(300); };
+  const fill = async (sel, v) => { await prep(sel); await drv.fill(sel, v); };
+  const select = async (sel, v) => { await prep(sel); await drv.selectOption(sel, v); };
   const click = async (sel, msg) => {
-    await desk.evaluate(() => { document.querySelector("#toast").hidden = true; });
-    await desk.click(sel);
-    await desk.waitForFunction(() => !document.querySelector("#toast").hidden, null, { timeout: 180000 });
-    console.log(msg, "->", await desk.textContent("#toast")); await desk.waitForTimeout(1800);
+    await prep(sel);
+    await drv.evaluate(() => { document.querySelector("#toast").hidden = true; });
+    await drv.click(sel);
+    await drv.waitForFunction(() => !document.querySelector("#toast").hidden, null, { timeout: 180000 });
+    console.log(msg, "->", await drv.textContent("#toast")); await drv.waitForTimeout(1800);
   };
   // the visible text of every rendered element must never contain these
   const audit = async label => { for (const [n, p] of [["desktop", desk], ["phone", phone]]) {
@@ -41,9 +59,9 @@ const errs = [];
   } };
 
   await shot("1-plan"); await audit("plan");
-  if (ST.side) { await desk.selectOption("#evSide", ST.side); await desk.fill("#evAmt", String(ST.stake)); await click("#evGo", `insurance ${ST.side} ${ST.stake}`); }
-  if (ST.hedge) { await desk.selectOption("#pDir", ST.hedge); await desk.fill("#pUnits", String(ST.size)); await desk.fill("#pColl", String(ST.deposit)); await click("#pGo", `hedge ${ST.hedge} ${ST.size}/${ST.deposit}`); }
-  if (ST.build) { await desk.fill("#bUnits", String(ST.build)); await click("#bGo", `build ${ST.build}`); }
+  if (ST.side) { await select("#evSide", ST.side); await fill("#evAmt", String(ST.stake)); await click("#evGo", `insurance ${ST.side} ${ST.stake}`); }
+  if (ST.hedge) { await select("#pDir", ST.hedge); await fill("#pUnits", String(ST.size)); await fill("#pColl", String(ST.deposit)); await click("#pGo", `hedge ${ST.hedge} ${ST.size}/${ST.deposit}`); }
+  if (ST.build) { await fill("#bUnits", String(ST.build)); await click("#bGo", `build ${ST.build}`); }
   await shot("2-planned"); await audit("planned");
   if (ST.react) {
     while ((await st()).ticks.length < 2) await wait(3000);
@@ -51,20 +69,20 @@ const errs = [];
     const want = Math.max(0, Math.ceil((d[1] + (d[1] - d[0]) * 2 - s.city.capacity) / 0.05));
     const n = Math.min(want, Math.floor(s.treasury.available * 0.6 / s.city.unitCost));
     console.log("after day 2", d, "grid", s.city.capacity, "-> build", n);
-    if (n > 0) { await desk.fill("#bUnits", String(n)); await click("#bGo", `build ${n} after day 2`); }
+    if (n > 0) { await fill("#bUnits", String(n)); await click("#bGo", `build ${n} after day 2`); }
   }
   while ((await st()).ticks.length < 4) await wait(3000);
   await shot("3-season"); await audit("season");
   while ((await st()).phase !== "settlement") await wait(4000);
-  await desk.waitForTimeout(2500);
-  if (!(await desk.isDisabled("#pClose"))) await click("#pClose", "close hedge");
-  if (!(await desk.isDisabled("#pCollect"))) await click("#pCollect", "bring credits home");
-  console.log("build refused after season:", await desk.isDisabled("#bGo"));
+  await drv.waitForTimeout(2500);
+  if (!(await drv.isDisabled("#pClose"))) await click("#pClose", "close hedge");
+  if (!(await drv.isDisabled("#pCollect"))) await click("#pCollect", "bring credits home");
+  console.log("build refused after season:", await drv.isDisabled("#bGo"));
   await shot("4-settle"); await audit("settle");
-  await desk.waitForSelector("#nowAct:not([hidden])", { timeout: 60000 });
-  await click("#nowAct", "pay repairs and close");
-  await desk.waitForSelector("#report:not([hidden])"); await desk.waitForTimeout(2500);
-  await desk.evaluate(() => document.querySelector(".ref").open = true);
+  await drv.waitForFunction(a => { const b = document.querySelector(a); return !b.hidden && b.textContent.startsWith("Pay"); }, ACT, { timeout: 60000 });
+  await click(ACT, "pay repairs and close");
+  await drv.waitForSelector("#report:not([hidden])"); await drv.waitForTimeout(2500);
+  await drv.evaluate(() => document.querySelector(".ref").open = true);
   await shot("5-report"); await audit("report");
   const s = await st();
   console.log(JSON.stringify({ scenario: s.scenarioHidden, event: s.event, treasury: s.treasury, units: s.city.units, repairsWithoutUnits: s.repairsWithoutUnits,

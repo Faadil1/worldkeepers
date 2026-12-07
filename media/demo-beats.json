@@ -1,5 +1,5 @@
 {
- "totalSecs": 114.32000000000019,
+ "totalSecs": 121.11900000000028,
  "errors": [],
  "beats": [
   {
@@ -9,18 +9,18 @@
   },
   {
    "type": "card",
-   "name": "skip 14s: setting up the world on a local Solana validator",
+   "name": "skip 16s: setting up the world on a local Solana validator",
    "secs": 2
   },
   {
    "type": "shot",
    "name": "briefing + sealed forecast",
-   "start": "2026-12-07T15:36:29.583Z",
-   "realSecs": 30.026
+   "start": "2026-12-07T18:11:09.408Z",
+   "realSecs": 31.011
   },
   {
    "type": "caption",
-   "text": "Halden needs power for eight days. Nobody knows how much."
+   "text": "Halden needs power for eight days. You cannot see the days in advance."
   },
   {
    "type": "caption",
@@ -56,18 +56,18 @@
   },
   {
    "type": "card",
-   "name": "skip 231s: planning window closes; day 1 is revealed",
+   "name": "skip 230s: planning window closes; day 1 is revealed",
    "secs": 2
   },
   {
    "type": "gap",
-   "realSecs": 231.517
+   "realSecs": 230.015
   },
   {
    "type": "shot",
    "name": "day 2 revealed, react",
-   "start": "2026-12-07T15:40:51.231Z",
-   "realSecs": 11.627
+   "start": "2026-12-07T18:15:30.590Z",
+   "realSecs": 11.575
   },
   {
    "type": "caption",
@@ -92,13 +92,13 @@
   },
   {
    "type": "gap",
-   "realSecs": 18.362
+   "realSecs": 18.003
   },
   {
    "type": "shot",
    "name": "day 3 blackout",
-   "start": "2026-12-07T15:41:21.316Z",
-   "realSecs": 13.952
+   "start": "2026-12-07T18:16:00.325Z",
+   "realSecs": 17.753
   },
   {
    "type": "caption",
@@ -106,7 +106,11 @@
   },
   {
    "type": "caption",
-   "text": "The heat wave: 1.25 GW needed, 1.00 GW delivered. Halden goes dark. Repairs: 71.88 credits at today's price."
+   "text": "The heat wave: 1.25 GW needed, 1.00 GW delivered. Halden goes dark."
+  },
+  {
+   "type": "caption",
+   "text": "Repairs: 71.88 credits at today's energy price, added to the bill."
   },
   {
    "type": "caption",
@@ -118,22 +122,22 @@
   },
   {
    "type": "card",
-   "name": "skip 284s: days 4–8, then the insurance market's minimum duration",
+   "name": "skip 280s: days 4–8, then the insurance market's minimum duration",
    "secs": 2
   },
   {
    "type": "gap",
-   "realSecs": 284.387
+   "realSecs": 280.487
   },
   {
    "type": "shot",
    "name": "settlement",
-   "start": "2026-12-07T15:46:19.749Z",
-   "realSecs": 25.715
+   "start": "2026-12-07T18:20:58.737Z",
+   "realSecs": 27.462
   },
   {
    "type": "caption",
-   "text": "The world settles the insurance from its own revealed days. No outside oracle. 25.00 staked, 50.00 paid."
+   "text": "The world settles the insurance from its own revealed days, by program, not by a person. 25.00 staked, 50.00 paid."
   },
   {
    "type": "caption",
@@ -153,13 +157,13 @@
   },
   {
    "type": "gap",
-   "realSecs": 0.001
+   "realSecs": 0
   },
   {
    "type": "shot",
    "name": "report",
-   "start": "2026-12-07T15:46:45.584Z",
-   "realSecs": 14.5
+   "start": "2026-12-07T18:21:26.356Z",
+   "realSecs": 14.818
   },
   {
    "type": "caption",
@@ -186,13 +190,13 @@
  "final": {
   "scenario": "heatwave",
   "treasury": {
-   "available": 28.455833,
+   "available": 28.455674,
    "eventStake": 25,
    "eventSide": "YES",
    "eventState": 2,
    "eventProceeds": 49.999999,
    "perpCollateral": 15,
-   "perpProceeds": 30.830834,
+   "perpProceeds": 30.830675,
    "infraSpent": 40.5
   },
   "report": {
@@ -200,7 +204,7 @@
    "repairCost": "71875000",
    "repairPaid": "71875000",
    "survived": true,
-   "settleSig": "2SdGZ6i2YvEL83GSVB8uzPRXtgmEMkwRZW6KjYHGzt3mfqY4qFMKUaVDKwwWs7DL9KrU4HpM3PDJ5vtEHPZqb7e2"
+   "settleSig": "2Apvazz9GqH6NeYhWoykpfZu8BDqG6eJvASDizKpafwDY7EdLJyXFtg62SFmx9WD3AcSJa2XzLPhun92LpoPjTZj"
   }
  }
 }

@@ -1,16 +1,60 @@
 # Demo video: storyboard and cut list
 
+## Current cut (FSS-03 interface)
 **Files**
-- `media/worldkeepers-demo.mp4`: the original cut. 1920×1080, 30 fps, H.264, **114.4 s**, no
+- `media/worldkeepers-demo.mp4`: 1920×1080, 30 fps, H.264, **121.2 s**, no audio track,
+  on-screen captions. Recorded on 2026-12-07 from the redesigned interface (see
+  [`UX_AUDIT.md`](UX_AUDIT.md)).
+- `media/demo-beats.json`: the shot log, with real timestamps and the season's final state.
+- `media/thumbnail.png`: a real frame from this recording (day 3, the blackout).
+
+**Source and editing.** These are the same as for the FSS-02 cut:
+- One real heat-wave season was played in the running product on a local validator by
+  `scripts/record-demo.js`, an **automated recorder script (Playwright), not a human player**.
+- Inside each shot, every frame is a real screenshot taken at real speed.
+- Waits between shots are cut, and a "time skipped" card shows the real time removed.
+- Captions, the pointer and the highlight ring are recorder overlays.
+- The **heat-wave season was chosen in advance** (`WK_SCENARIO=heatwave`).
+- No narrated variant was made for this cut.
+
+| # | Shot | What the viewer sees (real product) | Caption, in plain language |
+|---|---|---|---|
+| 0 | Title card | Worldkeepers, tagline | Keep a city's lights on through a season you cannot see ahead |
+| — | Card | *Time skipped: world setup on the local validator (16 s)* | |
+| 1 | Planning | Landing → "Start a season"; the eight sealed day tiles and the forecast (highlighted); insurance 25 committed; hedge on rising prices (size 40, deposit 15) opened; 3 grid units built. Each tool shows its cost preview before the click | One of three seasons was sealed on-chain before play; each day is revealed and checked against that seal. Three tools, three jobs |
+| — | Card | *Time skipped: planning window, day 1 (3 min 50 s)* | |
+| 2 | A day is revealed | Day 2 (0.80 GW) appears; the forecast crosses out the mild season; one more unit built | The new unit protects from day 3, not from yesterday |
+| — | Card | *Time skipped: waiting for day 3 (18 s)* | |
+| 3 | The heat wave | The sky turns red; "Blackout · Day 3" banner: 1.25 GW needed, 1.00 GW delivered, repairs 71.88; the HUD shows repairs owed; the chronicle shows the verified reveal transaction | Every day is a transaction checked against the sealed root |
+| — | Card | *Time skipped: days 4–8 and the insurance market's minimum duration (4 min 40 s)* | |
+| 4 | Settlement | Insurance settled by the world (25 staked → 50.00 paid); hedge closed and brought home (15 in → 30.83 back, measured); "Pay repairs and close the season" | Resolved by the world's program, not by a person. Closing the season charges the repair bill on-chain |
+| 5 | Report | Dawn over a lit city: "Halden repaired"; "Halden went dark for 1 day, and you paid for every repair"; the decision tiles; the five-strategy table | What each decision did; in the integrated test, only the city with both insurance and hedge repaired everything |
+| 6 | End card | Disclosures | Local validator, test tokens, season chosen in advance, scripted counterparties, time cut, captions added |
+
+Final numbers (from `media/demo-beats.json`, identical to every heat-wave run with these choices):
+- 4 units for 40.50;
+- insurance 25 → 50.00;
+- hedge 15 → 30.83;
+- repairs 71.88 paid;
+- 28.46 left.
+
+The narrative-accuracy notes below still apply.
+
+## Archived: FSS-02 cut
+The FSS-02 files are kept unchanged in `media/archive/fss-02/`. They show the earlier
+interface.
+
+**Files**
+- `media/archive/fss-02/worldkeepers-demo.mp4`: the original cut. 1920×1080, 30 fps, H.264, **114.4 s**, no
   audio track, on-screen captions.
-- `media/worldkeepers-demo-narrated.mp4`: a narrated variant made from the **same recorded
+- `media/archive/fss-02/worldkeepers-demo-narrated.mp4`: a narrated variant made from the **same recorded
   frames** (see "Narrated variant" below). 119.7 s, H.264 + AAC mono 48 kHz. The original file
   is unchanged.
 
 **Source:** one real heat-wave season, played in the running product on a local validator by
 `scripts/record-demo.js`, an **automated recorder script (Playwright), not a human player**.
 The script makes the same clicks a player would, with fixed choices. The shot log with real
-timestamps is in `media/demo-beats.json`.
+timestamps is in `media/archive/fss-02/demo-beats.json`.
 
 **How it was edited**
 - Inside each shot, every frame is a real screenshot taken at real speed. Nothing was sped
@@ -34,14 +78,14 @@ The disclosures are on the end card and in `docs/SUBMISSION.md`.
 | 2 | Decisions | Insurance 25 committed; hedge on rising prices (size 40, deposit 15) opened; 3 grid units built; the treasury ledger updates | Three tools, three jobs: insurance (pm-AMM) pays *after* a heat wave; the price hedge (Percolator) follows the price that sets building and repair costs; grid units prevent blackouts from the next day on. Every credit moves through one on-chain treasury, from measured transfers |
 | — | Card | *Time skipped: planning window, day 1* | |
 | 3 | A day is revealed | Day 2 (0.80 GW) appears; the forecast rules out the mild season; one more unit built | The player reacts, but the new unit only protects from day 3 |
-| — | Card | *Time skipped: waiting for day 3* | |
+| — | Card | *Time skipped: waiting for day 3 (18 s)* | |
 | 4 | The heat wave | Day 3: 1.25 GW needed, 1.00 GW delivered. A red bar with the repair cost; the chronicle shows the verified reveal transaction | Blackout. Repairs are priced at that day's energy price. Every day is a transaction checked against the sealed root |
 | — | Card | *Time skipped: days 4–8 and the insurance market's minimum duration* | |
 | 5 | Settlement | Insurance settled by the world (25 staked → 50.00 paid); hedge closed and brought home (15 in → 30.83 back, measured); "Pay repairs and close the season" clicked | Resolved by the world's own program, not by a person or an outside oracle. The hedge gained because prices rose from 1.00 to 1.40. Closing the season charges the repair bill on-chain |
 | 6 | Report | "Halden went dark for 1 day, and you paid for every repair"; the four tool tiles; the five-strategy table | What each decision did; in the integrated test, only the city with both insurance and hedge repaired everything |
 | 7 | End card | Disclosures | Local validator, test tokens, season chosen in advance, scripted counterparties, time cut, captions added |
 
-## Narrative accuracy
+### Narrative accuracy
 - **The hedge is not a matched hedge.** Avoid "exactly offsets".
   - In this season, rising prices added about **9.88** to costs. The repairs were 71.88 at
     index 1.15 instead of 62.50 at 1.00, and the unit built after day 2 cost 0.50 more.
@@ -51,7 +95,7 @@ The disclosures are on the end card and in `docs/SUBMISSION.md`.
   Here the scripted underwriter matched the 25 stake, so the pot was 50.
 - **The five-strategy table comes from a scripted integration test** (script I), not from players.
 
-## Narrated variant
+### Narrated variant
 `scripts/narrated-cut.py` rebuilds the video from the take-2 frames. No footage was re-recorded,
 regenerated or altered. The edits are:
 - **Holds** (time slowed, never sped up): a frame is held longer where a caption was too fast to
@@ -67,7 +111,7 @@ regenerated or altered. The edits are:
 - **Not reviewed by ear.** The audio was checked for timing and level only. A human should
   listen to it before choosing it over the silent cut.
 
-## Voice-over script (synchronized to the narrated variant)
+### Voice-over script (synchronized to the narrated variant)
 Times are in the narrated file. The same lines can be read over the original cut; the
 original-cut times are given in brackets.
 
