@@ -10,10 +10,10 @@ We report no traction, volume, fees or users. Every account in our runs is a scr
 The event is "the city needs at least 1.0 GW on any day up to day 5". A sealed world creates
 that question for **one season**, reveals the answer publicly **one day at a time**, and then
 settles it from the world's own state. The market mechanism therefore has to meet five requirements:
-1. **Open with no outside market maker.** Every world creates a fresh, one-off question that no professional market maker will quote.
+1. **Open with no outside market maker.** Every world creates a fresh, one-off question that is unlikely to attract professional quoting.
 2. **Find a starting price from the participants themselves.**
-3. **Accept a program as the only resolver.** The resolver must be the world's PDA, not a person or an oracle.
-4. **Stay solvent as the answer becomes public.** On day 3 of a heat wave, anyone can see the outcome before the market closes.
+3. **Accept a program as the only resolver.** We want the world's PDA to be the resolver, so that no person or external oracle decides the outcome. Other mechanisms can be built this way too; pm-AMM supports it out of the box.
+4. **Keep liquidity providers from being drained as the answer becomes public.** On day 3 of a heat wave, anyone can see the outcome before the market closes. This is about LP losses, not insolvency: a fully collateralized market stays solvent either way.
 5. **Fail safely.** If the world stops revealing, or the market never launches, stakes must come back.
 
 ## How Worldkeepers uses pm-AMM (Bet Vault v2)
@@ -30,7 +30,8 @@ settles it from the world's own state. The market mechanism therefore has to mee
    outside traders use `claim_winnings`. The session treasury credits the **measured** token
    delta exactly once.
 5. **Failure paths.**
-   - If the world stops revealing, `void_bet_vault` refunds committers pro-rata.
+   - If the world stops revealing, `void_bet_vault` refunds **committers** pro-rata. Outside traders who
+     bought only one side on the launched market get nothing back (see Limits below).
    - If the market never launches, `refund_bet` returns stakes 1:1 (`refund_event_leg`).
 
 ### What our runs verified [verified]
@@ -42,7 +43,7 @@ Script A passed 39/39 checks on the V0.4 binary (`evidence/v0.4/predict-script-a
   deadline boundary holds. Double resolution is refused.
 - **Claims.** Winners are paid and losers are not, for both committers and outside traders
   who swapped on the launched market. A second claim pays zero.
-- **Liveness failure.** Committers are refunded through the void path. No side wins by
+- **Liveness failure.** Committers (not outside traders) are refunded through the void path. No side wins by
   default.
 - **Conservation.** Tokens are conserved, and every market and bet vault covers its remaining
   liabilities.
@@ -69,29 +70,34 @@ Two further results:
 
 ## Comparison with other mechanisms
 
-| Requirement | Central limit order book | LMSR | Constant-product AMM | Parimutuel pool | pm-AMM Bet Vault v2 |
+| Requirement (what Worldkeepers needs) | Central limit order book | LMSR | Constant-product AMM | Parimutuel pool | pm-AMM Bet Vault v2 |
 |---|---|---|---|---|---|
-| 1. Open with no market maker | No: an empty book until someone quotes. A one-off world question attracts no makers | Yes, but the creator must fund a subsidy (bounded loss set by *b*) | Needs LPs to deposit both sides | Yes | Yes: the pot becomes the liquidity [docs; launch verified] |
+| 1. Open with no market maker | No: an empty book until someone quotes. A one-off world question is unlikely to attract makers | Yes, but the creator must fund a subsidy (bounded loss set by *b*) | Needs LPs to deposit both sides | Yes | Yes: the pot becomes the liquidity [docs; launch verified] |
 | 2. Price from participants | Yes, once there are makers | No: the creator picks the start and *b* | The LP's deposit ratio sets it | Only at close: odds are unknown while committing | Yes: launch odds implied by the stakes [docs] |
-| 3. Program as sole resolver | Depends on the venue | Depends on the implementation | Depends on the implementation | Depends on the implementation | Yes: a `resolver` key, set here to the world PDA [verified] |
-| 4. Solvent as the answer becomes public | Makers must pull quotes in time | The creator's loss is capped at the subsidy | No: as the price heads to 0 or 1, LPs lose to informed traders, and nothing scales liquidity down near expiry | No trading after close, so nothing to exploit, but also no price | Liquidity shrinks as `L0·√(T−t)`, designed for uniform loss-versus-rebalancing near expiry [docs, paper; not measured by us] |
-| 5. Fail safely | Depends on the venue | Depends on the venue | Depends on the venue | Refund if voided | Void → pro-rata refund; never launched → 1:1 refund [verified] |
+| 3. Program as sole resolver | Possible, if the venue lets a program settle | Possible in a custom implementation | Possible in a custom implementation | Possible in a custom implementation | Yes: a `resolver` key, set here to the world PDA [verified] |
+| 4. LPs not drained as the answer becomes public | Makers must pull quotes in time | The creator's loss is capped at the subsidy | Weak: as the price heads to 0 or 1, LPs lose to informed traders and nothing scales liquidity down near expiry. The pool stays solvent; the loss falls on LPs | No trading after close, so nothing to exploit, but also no price | Liquidity shrinks as `L0·√(T−t)`, designed for uniform loss-versus-rebalancing near expiry [docs, paper; not measured by us] |
+| 5. Fail safely | Depends on the venue | Depends on the venue | Depends on the venue | Refund if voided | Void → **committers** refunded pro-rata, single-side outside traders get nothing; never launched → 1:1 refund [verified] |
 | Trade or exit mid-season | Yes | Yes | Yes | No | Yes, after launch [docs; swaps verified in script A] |
 
 **Why this matters for Worldkeepers.** A world is a one-off question whose answer arrives in
-public, day by day. That combination rules out:
+public, day by day. That combination makes the alternatives a poorer fit:
 - order books, which have no makers for a one-off question;
 - LMSR, where every world would need a funded subsidy;
-- constant-product pools, where LPs are drained as the days reveal the answer;
+- constant-product pools, where LPs lose to informed traders as the days reveal the answer;
 - pure parimutuel pools, which give no price and no exit during the season.
 
 Bet Vault v2 starts as a parimutuel commit, so a fresh question needs no market maker and no
 subsidy. It then turns that pot into an AMM whose liquidity is designed to shrink as expiry
 approaches. Its pluggable resolver lets the world settle the market from its own state, without
-a human oracle. Worldkeepers depends on all three properties. Without pm-AMM, the event leg would
-need an off-chain oracle, a subsidy budget per world, or a market maker for every season.
+a person or external oracle at resolution time. Worldkeepers depends on all three properties.
+Without pm-AMM, we would have to build or adapt a market whose resolver accepts the world PDA,
+and then fund a subsidy or find a market maker for every season.
 
 ## What this does not claim
+- **Solvency is not the issue.** We do not claim the alternatives are insolvent. The comparison is about
+  cold start, price discovery, resolver control and who bears losses.
+- **The outcome is not secret from the world's author.** The world's author committed the season and
+  knows it. The commitment makes it binding, not secret (see `docs/SUBMISSION.md`).
 - We did not measure pm-AMM's loss-versus-rebalancing or LP returns. The time-decaying
   liquidity property is the design stated by the pm-AMM documentation and paper.
 - All results are on a local validator with test tokens and scripted accounts. The pm-AMM

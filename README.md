@@ -20,7 +20,7 @@ V0.4 is a **local prototype**: it runs on a local Solana validator with test tok
 keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
 No devnet or mainnet transaction has been made.
 
-- Demo video (captioned, about 2 minutes, real product footage): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4)
+- Demo video (captioned, about 2 minutes, real product footage): [`media/worldkeepers-demo.mp4`](media/worldkeepers-demo.mp4); narrated variant [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4). Played by an automated recorder script on localnet, not a human
 - How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
 - Why pm-AMM (PREDICT bounty): [`docs/PREDICT_BOUNTY.md`](docs/PREDICT_BOUNTY.md)
 - Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)

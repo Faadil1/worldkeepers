@@ -85,3 +85,8 @@ The earlier V0.4 screenshots were removed. They predate the display fixes.
   These are the same numbers as the clean-checkout run.
 - **Bug found and fixed while recording.** The season report redrew every poll, which closed the
   five-strategy table a player had just opened. It now stays open.
+
+## Final assurance (FSS-02, 2026-12-07)
+Scripts A, S and I were rerun fresh (39/39, 31/31, 42/42; one earlier script I attempt under
+parallel load failed and is recorded). The report-table fix has a browser regression test.
+See [`FSS-02_RECEIPT.md`](FSS-02_RECEIPT.md).

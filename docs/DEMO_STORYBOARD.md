@@ -1,10 +1,16 @@
 # Demo video: storyboard and cut list
 
-**File:** `media/worldkeepers-demo.mp4`
-- 1920×1080, 30 fps, about **114 s**, silent with on-screen captions.
+**Files**
+- `media/worldkeepers-demo.mp4`: the original cut. 1920×1080, 30 fps, H.264, **114.4 s**, no
+  audio track, on-screen captions.
+- `media/worldkeepers-demo-narrated.mp4`: a narrated variant made from the **same recorded
+  frames** (see "Narrated variant" below). 119.7 s, H.264 + AAC mono 48 kHz. The original file
+  is unchanged.
 
-**Source:** one real season, played in the running product by `scripts/record-demo.js` on a
-local validator. The shot log with real timestamps is in `media/demo-beats.json`.
+**Source:** one real heat-wave season, played in the running product on a local validator by
+`scripts/record-demo.js`, an **automated recorder script (Playwright), not a human player**.
+The script makes the same clicks a player would, with fixed choices. The shot log with real
+timestamps is in `media/demo-beats.json`.
 
 **How it was edited**
 - Inside each shot, every frame is a real screenshot taken at real speed. Nothing was sped
@@ -14,6 +20,9 @@ local validator. The shot log with real timestamps is in `media/demo-beats.json`
 - Captions and the pointer are overlays added by the recorder. They are not part of the product.
 - The **heat-wave season was chosen in advance** (`WK_SCENARIO=heatwave`). In normal play the
   season is random.
+- The footage predates one copy change. The briefing in the video reads "Nobody can see the
+  days in advance". The product now reads "You cannot see the days in advance", because the
+  world's author does know the season (the commitment is binding, not secret).
 
 The disclosures are on the end card and in `docs/SUBMISSION.md`.
 
@@ -28,7 +37,7 @@ The disclosures are on the end card and in `docs/SUBMISSION.md`.
 | — | Card | *Time skipped: waiting for day 3* | |
 | 4 | The heat wave | Day 3: 1.25 GW needed, 1.00 GW delivered. A red bar with the repair cost; the chronicle shows the verified reveal transaction | Blackout. Repairs are priced at that day's energy price. Every day is a transaction checked against the sealed root |
 | — | Card | *Time skipped: days 4–8 and the insurance market's minimum duration* | |
-| 5 | Settlement | Insurance settled by the world (25 staked → 50.00 paid); hedge closed and brought home (15 in → 30.83 back, measured); "Pay repairs and close the season" clicked | No outside oracle. The hedge gained because prices rose from 1.00 to 1.40. Closing the season charges the repair bill on-chain |
+| 5 | Settlement | Insurance settled by the world (25 staked → 50.00 paid); hedge closed and brought home (15 in → 30.83 back, measured); "Pay repairs and close the season" clicked | Resolved by the world's own program, not by a person or an outside oracle. The hedge gained because prices rose from 1.00 to 1.40. Closing the season charges the repair bill on-chain |
 | 6 | Report | "Halden went dark for 1 day, and you paid for every repair"; the four tool tiles; the five-strategy table | What each decision did; in the integrated test, only the city with both insurance and hedge repaired everything |
 | 7 | End card | Disclosures | Local validator, test tokens, season chosen in advance, scripted counterparties, time cut, captions added |
 
@@ -42,13 +51,48 @@ The disclosures are on the end card and in `docs/SUBMISSION.md`.
   Here the scripted underwriter matched the 25 stake, so the pot was 50.
 - **The five-strategy table comes from a scripted integration test** (script I), not from players.
 
-## Optional voice-over (same order as the captions)
-Leave it out, or record it over the finished cut without changing the picture:
-> "Halden needs power for eight days, and nobody knows how much. One of three seasons is
-> sealed on-chain before you play. You have three tools. Insurance pays after a heat wave. A
-> price hedge follows the energy price. Grid units prevent blackouts, but only from tomorrow.
-> Day two rules out a mild season, and your new unit can't help yesterday. Day three: the heat
-> wave, a blackout, and a repair bill at today's prices. The world settles your insurance from
-> its own days, no oracle. Your hedge gained because prices rose. Closing the season pays the
-> repairs on-chain. If your treasury can't, the city stays dark. That's playable risk
-> intelligence."
+## Narrated variant
+`scripts/narrated-cut.py` rebuilds the video from the take-2 frames. No footage was re-recorded,
+regenerated or altered. The edits are:
+- **Holds** (time slowed, never sped up): a frame is held longer where a caption was too fast to
+  read: +2.5 s at 0:19 (three tools), +2.5 s at 1:04 (reveal transaction), +1.5 s at 1:10
+  (insurance settled), +3.5 s at 1:29.5 (closing the season).
+- **Trims**: identical frames during transaction waits are removed: 0:38.6–0:41.0,
+  0:52.6–0:54.6, 1:18.2–1:21.4 and 1:31.3–1:33.3 (all times in the original cut).
+- **End card**: replaced by a 12 s card with the same disclosures (the original card was 7 s,
+  too short for its text).
+- **Voice**: synthesized locally with Festival `text2wave` and the CMU ARCTIC "slt" HTS voice
+  (Debian package `festvox-us-slt-hts` 0.2010.10.25-4; EST-style permissive license per its copyright file, which allows use and redistribution). No
+  paid or online service was used. Loudness normalized to −16 LUFS.
+- **Not reviewed by ear.** The audio was checked for timing and level only. A human should
+  listen to it before choosing it over the silent cut.
+
+## Voice-over script (synchronized to the narrated variant)
+Times are in the narrated file. The same lines can be read over the original cut; the
+original-cut times are given in brackets.
+
+| Narrated time | Original | Line |
+|---|---|---|
+| 0:00.3 | 0:00.3 | Worldkeepers. |
+| 0:05.8 | 0:05.8 | Halden needs power for eight days. |
+| 0:09.4 | 0:09.4 | One of three seasons is sealed on chain. Each day is checked against it. |
+| 0:15.1 | 0:15.1 | Three tools. Insurance, a pm-AMM prediction market, pays if a heat wave hits by day five. |
+| 0:23.7 | 0:21.2 | The price hedge, a Percolator perpetual, follows the price of energy and materials. |
+| 0:31.5 | 0:29.0 | Grid units prevent blackouts, but only from the next day. |
+| 0:35.5 | 0:33.0 | One treasury holds every credit. |
+| 0:42.1 | 0:42.0 | Day two rules out a mild season. |
+| 0:46.1 | 0:46.0 | One more unit. It protects from day three. |
+| 0:54.1 | 0:56.0 | Day three. The heat wave. Halden goes dark. |
+| 1:00.1 | 1:02.0 | Every reveal is a transaction, checked against the sealed root. |
+| 1:08.6 | 1:08.0 | The world settles the insurance. Twenty-five staked, fifty paid. |
+| 1:14.3 | 1:12.2 | Energy prices rose by forty percent. The hedge closes with a gain. |
+| 1:23.7 | 1:24.8 | Fifteen in, about thirty-one back. |
+| 1:26.9 | 1:28.0 | Closing the season pays the repair bill on chain. A treasury that cannot pay leaves the city dark. |
+| 1:34.4 | 1:34.0 | Fully repaired. |
+| 1:36.6 | 1:36.2 | The report shows what each decision did. |
+| 1:42.4 | 1:42.0 | In the integrated test, only the city with both insurance and hedge repaired everything. |
+| 1:48.3 | end card | Recorded on a local validator, with test tokens and scripted counterparties. |
+
+"About thirty-one back" is the measured 30.83. "Forty percent" is the index move from 1.00 to
+1.40 shown on screen. "Fifty paid" is this pot only (25 staked, matched by the scripted
+underwriter).
