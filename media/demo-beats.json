@@ -1,0 +1,210 @@
+{
+ "totalSecs": 121.11900000000028,
+ "errors": [],
+ "beats": [
+  {
+   "type": "card",
+   "name": "title",
+   "secs": 3.5
+  },
+  {
+   "type": "card",
+   "name": "skip 16s: setting up the world on a local Solana validator",
+   "secs": 2
+  },
+  {
+   "type": "shot",
+   "name": "briefing + sealed forecast",
+   "start": "2026-12-07T18:11:09.408Z",
+   "realSecs": 31.011
+  },
+  {
+   "type": "caption",
+   "text": "Halden needs power for eight days. You cannot see the days in advance."
+  },
+  {
+   "type": "caption",
+   "text": "One of three possible seasons was sealed on-chain before play. Each day will be revealed and checked against that seal."
+  },
+  {
+   "type": "caption",
+   "text": "Three tools, three different jobs. Insurance, a pm-AMM prediction market, pays if a heat wave hits by day 5. It pays after the damage, not before."
+  },
+  {
+   "type": "caption",
+   "text": "Insure 25 credits against the heat wave."
+  },
+  {
+   "type": "caption",
+   "text": "The price hedge, a Percolator perpetual, follows the energy and materials price that sets what building and repairs cost."
+  },
+  {
+   "type": "caption",
+   "text": "Hedge rising prices: size 40, deposit 15."
+  },
+  {
+   "type": "caption",
+   "text": "Grid units prevent blackouts, but only from the next day on."
+  },
+  {
+   "type": "caption",
+   "text": "Every credit moves through one on-chain treasury, credited only from measured transfers."
+  },
+  {
+   "type": "caption",
+   "text": ""
+  },
+  {
+   "type": "card",
+   "name": "skip 230s: planning window closes; day 1 is revealed",
+   "secs": 2
+  },
+  {
+   "type": "gap",
+   "realSecs": 230.015
+  },
+  {
+   "type": "shot",
+   "name": "day 2 revealed, react",
+   "start": "2026-12-07T18:15:30.590Z",
+   "realSecs": 11.575
+  },
+  {
+   "type": "caption",
+   "text": "Day 2 is about to be revealed…"
+  },
+  {
+   "type": "caption",
+   "text": "Day 2 needs 0.80 GW. That rules out the mild season."
+  },
+  {
+   "type": "caption",
+   "text": "Build one more unit. It will protect from day 3, not from yesterday."
+  },
+  {
+   "type": "caption",
+   "text": ""
+  },
+  {
+   "type": "card",
+   "name": "skip 18s: waiting for day 3",
+   "secs": 2
+  },
+  {
+   "type": "gap",
+   "realSecs": 18.003
+  },
+  {
+   "type": "shot",
+   "name": "day 3 blackout",
+   "start": "2026-12-07T18:16:00.325Z",
+   "realSecs": 17.753
+  },
+  {
+   "type": "caption",
+   "text": "Day 3…"
+  },
+  {
+   "type": "caption",
+   "text": "The heat wave: 1.25 GW needed, 1.00 GW delivered. Halden goes dark."
+  },
+  {
+   "type": "caption",
+   "text": "Repairs: 71.88 credits at today's energy price, added to the bill."
+  },
+  {
+   "type": "caption",
+   "text": "Every day is a transaction: the reveal is checked against the sealed root before it counts."
+  },
+  {
+   "type": "caption",
+   "text": ""
+  },
+  {
+   "type": "card",
+   "name": "skip 280s: days 4–8, then the insurance market's minimum duration",
+   "secs": 2
+  },
+  {
+   "type": "gap",
+   "realSecs": 280.487
+  },
+  {
+   "type": "shot",
+   "name": "settlement",
+   "start": "2026-12-07T18:20:58.737Z",
+   "realSecs": 27.462
+  },
+  {
+   "type": "caption",
+   "text": "The world settles the insurance from its own revealed days, by program, not by a person. 25.00 staked, 50.00 paid."
+  },
+  {
+   "type": "caption",
+   "text": "Energy prices rose from 1.00 to 1.40. Close the hedge and bring its credits home."
+  },
+  {
+   "type": "caption",
+   "text": "Measured on-chain: 15.00 in, 30.83 back. Repairs still owed: 71.88."
+  },
+  {
+   "type": "caption",
+   "text": "Closing the season charges the repair bill to the treasury, on-chain. A treasury that cannot pay leaves the city dark."
+  },
+  {
+   "type": "caption",
+   "text": ""
+  },
+  {
+   "type": "gap",
+   "realSecs": 0
+  },
+  {
+   "type": "shot",
+   "name": "report",
+   "start": "2026-12-07T18:21:26.356Z",
+   "realSecs": 14.818
+  },
+  {
+   "type": "caption",
+   "text": "Halden went dark for 1 day, and you paid for every repair."
+  },
+  {
+   "type": "caption",
+   "text": "What each decision did. Grid: without the units, repairs would have cost 160.63. Insurance +25.00. Hedge +15.83."
+  },
+  {
+   "type": "caption",
+   "text": "In the integrated test, five scripted cities took the same blackout. Only the one with both insurance and hedge repaired everything."
+  },
+  {
+   "type": "caption",
+   "text": ""
+  },
+  {
+   "type": "card",
+   "name": "end + disclosures",
+   "secs": 7
+  }
+ ],
+ "final": {
+  "scenario": "heatwave",
+  "treasury": {
+   "available": 28.455674,
+   "eventStake": 25,
+   "eventSide": "YES",
+   "eventState": 2,
+   "eventProceeds": 49.999999,
+   "perpCollateral": 15,
+   "perpProceeds": 30.830675,
+   "infraSpent": 40.5
+  },
+  "report": {
+   "blackoutTicks": "1",
+   "repairCost": "71875000",
+   "repairPaid": "71875000",
+   "survived": true,
+   "settleSig": "2Apvazz9GqH6NeYhWoykpfZu8BDqG6eJvASDizKpafwDY7EdLJyXFtg62SFmx9WD3AcSJa2XzLPhun92LpoPjTZj"
+  }
+ }
+}

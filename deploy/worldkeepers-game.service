@@ -1,0 +1,25 @@
+[Unit]
+Description=Worldkeepers playtest: game server (hosted mode, loopback only, behind Caddy)
+After=worldkeepers-validator.service
+Requires=worldkeepers-validator.service
+
+[Service]
+Type=simple
+User=worldkeepers
+WorkingDirectory=/opt/worldkeepers
+EnvironmentFile=/etc/worldkeepers/playtest.env
+# The game only needs loopback (validator) and Caddy on loopback.
+IPAddressDeny=any
+IPAddressAllow=localhost
+ExecStart=/usr/bin/node app/server.js
+# Exits cleanly (code 0) when WK_EXPIRES_AT passes; on-failure means it is then not restarted.
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/worldkeepers
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

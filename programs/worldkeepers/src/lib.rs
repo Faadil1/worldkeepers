@@ -30,7 +30,9 @@ pub const BET_VAULT_DISC: [u8; 8] = [103, 78, 21, 234, 18, 250, 230, 209];
 pub const RESOLVE_BET_VAULT_DISC: [u8; 8] = [87, 30, 92, 24, 68, 181, 99, 230];
 
 pub const RULES_VERSION: u8 = 1;
-pub const MAX_TICKS: u16 = 256;
+/// V0.4: tick demands are stored on the world so every session's service outcome is
+/// evaluated tick by tick (capacity must be in service BEFORE the tick it serves).
+pub const MAX_TICKS: u16 = 32;
 pub const LEAF_DOMAIN: &[u8] = b"WK-LEAF-v1";
 pub const NODE_DOMAIN: &[u8] = b"WK-NODE-v1";
 
@@ -67,6 +69,8 @@ pub mod worldkeepers {
         w.last_index_e6 = 0;
         w.last_demand = 0;
         w.peak_demand = 0;
+        w.demands = [0u64; 32];
+        w.indices_e6 = [0u64; 32];
         w.event_hit = false;
         w.event_hit_tick = u16::MAX;
         w.event_vault = Pubkey::default();
@@ -127,6 +131,8 @@ pub mod worldkeepers {
         w.revealed_count = tick_index + 1;
         w.last_index_e6 = index_e6;
         w.last_demand = demand;
+        w.demands[tick_index as usize] = demand;
+        w.indices_e6[tick_index as usize] = index_e6;
         if demand > w.peak_demand {
             w.peak_demand = demand;
         }
@@ -204,11 +210,17 @@ pub mod worldkeepers {
     pub fn settle_event_leg(ctx: Context<SettleEventLeg>) -> Result<()> {
         treasury::settle_event_leg(ctx)
     }
+    pub fn refund_event_leg(ctx: Context<SettleEventLeg>) -> Result<()> {
+        treasury::refund_event_leg(ctx)
+    }
     pub fn build_infrastructure(ctx: Context<BuildInfrastructure>, units: u64) -> Result<()> {
         treasury::build_infrastructure(ctx, units)
     }
     pub fn city_outcome(ctx: Context<CityOutcome>) -> Result<()> {
         treasury::city_outcome(ctx)
+    }
+    pub fn settle_city(ctx: Context<SettleCity>) -> Result<()> {
+        treasury::settle_city(ctx)
     }
     pub fn bind_perp(ctx: Context<BindPerp>, asset_index: u16, market_id: u64, authority_epoch: u64) -> Result<()> {
         perp::bind_perp(ctx, asset_index, market_id, authority_epoch)
@@ -278,6 +290,9 @@ pub struct World {
     pub perp_asset_index: u16,
     pub perp_market_id: u64,
     pub perp_oracle_bump: u8,
+    /// Revealed demand and index of each tick (array position = tick); zero until revealed.
+    pub demands: [u64; 32],
+    pub indices_e6: [u64; 32],
 }
 
 impl World {
@@ -377,7 +392,7 @@ pub struct CreateWorld<'info> {
         seeds = [b"world", author.key().as_ref(), &world_id.to_le_bytes()],
         bump,
     )]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     pub collateral_mint: Account<'info, anchor_spl::token::Mint>,
     pub system_program: Program<'info, System>,
 }
@@ -386,7 +401,7 @@ pub struct CreateWorld<'info> {
 pub struct BindEvent<'info> {
     pub author: Signer<'info>,
     #[account(mut, has_one = author @ WkError::NotAuthor)]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     /// CHECK: owner, discriminator and fields validated in the handler.
     pub bet_vault: UncheckedAccount<'info>,
 }
@@ -395,14 +410,14 @@ pub struct BindEvent<'info> {
 pub struct RevealTick<'info> {
     pub revealer: Signer<'info>,
     #[account(mut)]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
 }
 
 #[derive(Accounts)]
 pub struct ResolveEvent<'info> {
     pub caller: Signer<'info>,
     #[account(mut)]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
     /// CHECK: PDA ["resolver", world]; signs the pm-AMM CPI.
     #[account(seeds = [b"resolver", world.key().as_ref()], bump = world.resolver_bump)]
     pub resolver: UncheckedAccount<'info>,
@@ -420,7 +435,7 @@ pub struct ResolveEvent<'info> {
 pub struct DeclareLivenessFailure<'info> {
     pub caller: Signer<'info>,
     #[account(mut)]
-    pub world: Account<'info, World>,
+    pub world: Box<Account<'info, World>>,
 }
 
 // ---------------------------------------------------------------- events / errors
@@ -465,4 +480,8 @@ pub enum WkError {
     #[msg("Leg already settled")] AlreadySettled,
     #[msg("Not this world's perp market")] WrongPerpMarket,
     #[msg("No verified world index yet")] NoIndexYet,
+    #[msg("The season is over: capacity can no longer be built")] SeasonOver,
+    #[msg("The season is not complete")] SeasonIncomplete,
+    #[msg("Settle the event leg before settling the city")] EventLegOpen,
+    #[msg("City already settled")] CityAlreadySettled,
 }

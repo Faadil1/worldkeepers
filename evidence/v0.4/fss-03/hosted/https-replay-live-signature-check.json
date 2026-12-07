@@ -1,0 +1,458 @@
+{
+ "url": "https://127.0.0.1:5443/",
+ "phase": "reported",
+ "total": 32,
+ "ok": 32,
+ "missing": 0,
+ "errored": 0,
+ "signatures": [
+  {
+   "sig": "3cyoYyXb93hQQpZtszLvUQtVU37iJF1P28jRyHGF2mN4NzuMMz9eyaf2WfiyH64kHMyq2rM6BcFhpA5W8RHo8DkT",
+   "phase": "setup",
+   "checkedAt": "2026-12-07T17:46:31.640Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 4,
+    "err": null,
+    "slot": 5462,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "jtx8oKR7c73Cb54PbhwVfHnckwJXNftyp3AUDQWfYQfRC4oqhiREL91fdfbi8LKVJKNMiGTpfv4RH7hkP9BRdMJ",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:34.670Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 5467,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3j5FvPAJyk9GTaEVesnwMj9WCLScxmcQrzht5fP1QTGa6bfUwsmP9rTs9qfbyiyzypFV5R5WYZbHXkSeF42uv6Zf",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:34.670Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 4,
+    "err": null,
+    "slot": 5469,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "5Dh587kt8W7g5DePRxG6TYcaQaP57RsKdssN8cUM3mgQ33rzz4eh5XEZBg1VsgTAGqBvFxS8YdG7FwqRcWP7iETG",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:40.728Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 1,
+    "err": null,
+    "slot": 5486,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3KGrY3JinF7Wps8vZH5AJEn6svpURcXLFtN51GBEE8wzCi3cc3yUFLJFtJncWcK79Egi5drHmax8TYqazfcgBZfF",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:40.728Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 2,
+    "err": null,
+    "slot": 5485,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "371A38cCvS7Vu5nAhEyTh5mgtjGX2nbnJYaj7Lf4qTwRFKf5vBkto61N7FuShPChw1SZeBFEjnocr4iukYJg35bh",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:46.791Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 5494,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4BM8F1Ddp6y8fy3N59xTkmkSd1mF6QaDJjNfdCLfZBR9axPA8RSNeFcoLJ2rrpFiKye5Vd6a625AYDtkswm1Q1eL",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:46.791Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 5495,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "bMu7LQ46x4YQ8NPyiQ1ArcwNNJg1bSYSPmZHkyQxdPmqhdiZoi8kxZvJNwtvDPkvZZaZKaoxXS3axzYEvRYadYW",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:46:46.791Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 1,
+    "err": null,
+    "slot": 5500,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2NfzXrihLQZordZXCmjK26SQRSVwMUweC3mARyU8rZBRCbLQch7eEgVm5cJade6gNrubAGvChQm4sYmXxT1WXQQN",
+   "phase": "pre-season",
+   "checkedAt": "2026-12-07T17:50:22.290Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 6009,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3N8o7k25KPxz3QzXkEMSKV5LXQrQq4C1UNF13yVABaWmXkGgN77gt27xHwKy6B3PVEi6y2evXERqLW8sD2zwU8sy",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:50:31.391Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 6031,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4yRLdWcLWDG2FRozb1t9RLL4u2bcJLg5nEs3RvNDAAFGwkmhjBmgGGwF5qPn58qkpvHgZfGaseo8KhGvNEQebTou",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:50:31.391Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 6032,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2J39X5XymBkxiWUQFLPvqqXG5LbKqzSX9yeqWNKnj1TdNG7RVN4thJMp9yQPr6AMMLxQKFtJzCjvMZboEgM9ddr6",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:01.700Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 6105,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4kPpFaCkDaicERE6VmQsgavC7qqWfeGhg9JzvSq3U9xSEdXopH7qeMuHe4wis1x6o8DBprftb6HdyAH2AQoqoqh2",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:01.700Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6106,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2LCtvcPLMikvEKbh2YRhcek9kzp67eQ3PXKT41RU6E7244u1rF2oFES87pKnvF3yFbjNR4aYjnYUp7KvGbNCVvsG",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:32.034Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6179,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "uEyy5488QuPdHfVK5J7wVN9KazkLzaTRukpeWsVqjz8yD2oEekkRJkHoGTzefbbzd5Mh9oXMkRS5niX2ocJXPUu",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:32.034Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 4,
+    "err": null,
+    "slot": 6180,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3K7NfGsJwLTj6EKuLffsWqwzq7YwJYgCktkfUzDRNXuu5LSm843T7Y79n9GqGN5vw8LKoh9t6Ty1VNrcEwxiUfoY",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:59.325Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 2,
+    "err": null,
+    "slot": 6247,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2iWMiATLncfbjxWX2hqT7Mjp6yaXVZj6FUpgLXrakRnubbAeLJgwh2Qs8Ky3ZpnCDYvS2SQQngtcvpvBrVkfcfsd",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:51:59.325Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 1,
+    "err": null,
+    "slot": 6248,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4YksQC1gr1QtsjhNZQAaoxc7fFvY7ux9syeTW17JTvDh2QRbtcG8sn2GHu39LX83ruQmzKyxC9zeFfHDzHxCap4D",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:52:32.680Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6321,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "66gXvpTiKvEKXtKYYepisXubakGhf4QMZ8QEJL9sgMnztJwEWjQCqjmx8C8VfHtSxtsg28ev5U7ZqBcWSUFKDGT8",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:52:32.680Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 4,
+    "err": null,
+    "slot": 6322,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3RsSKpNADc2tbZG7kE8MWp7sFFqUjMn4vejhggifaA9QEtnG68RmAGLC65qCNdqh3f2kQ6DAvnA7ynvvE1N5JYYa",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:53:02.984Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 6389,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3c9vfktWPCaMqzEhTBFzAGgKzoBsR1Tw5AkZgkzELBNpzWr8K44BAAeaXCRiW97M8ZSzPzs4WaqntaDsmJM95inr",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:53:02.984Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6390,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4nVwxjH3ZznqsHjUAPcyRkdpN9Umo1VqKQuJkphDhXwNvzBHMuaFoyG7kvEZy5J774vCjg3BtatKcFGQugNqvDrK",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:53:30.297Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 2,
+    "err": null,
+    "slot": 6457,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "59ycdQ5Tb7u1FMwqzq1gTLh3GkY69rSAHyDj8pzRe8U9HdFNMygZB3TCmRLp6FTGqxoQbALGo5Nw6D1at2sUfEok",
+   "phase": "season",
+   "checkedAt": "2026-12-07T17:53:30.297Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 1,
+    "err": null,
+    "slot": 6458,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3Ky1aJDZzAsuvUcmaSQzdQ3xHwTuQ9jo5skeiqb4gWP89bCTSThMATspZA9qjreekwNtJSrmWajPvozoi6uHWNdh",
+   "phase": "awaiting-resolution",
+   "checkedAt": "2026-12-07T17:54:03.655Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 6531,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4jPeukcsQwXSHgNfUophCr8STKBWxdNyEJgApYjAeih4LrFzxiAYFX2ifLx6kYtkJyWgVeNEdFUi6MFJWGXXDUGG",
+   "phase": "awaiting-resolution",
+   "checkedAt": "2026-12-07T17:54:03.655Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 6,
+    "err": null,
+    "slot": 6532,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "2zSt5bSMSLp7fdHQ9k9HLw94jCAjAkyJsmhwxjyNiBXz5sPcUDao7dT8cCAuQQP3oo7KDjdAwgA2jPt4Xv7gUEM4",
+   "phase": "settlement",
+   "checkedAt": "2026-12-07T17:56:23.093Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 6866,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4Myds3dSqrXDkyJeGXAdfL9EPqqokwx3GhdUrcRuS7bfVzF15qGzLwH2LNmwMHYSLhx9dV9UdzEh32YyWqha2H5f",
+   "phase": "settlement",
+   "checkedAt": "2026-12-07T17:56:23.093Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6868,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "4n1wUcKcphGwUN264ovZUj7jcAPMWnJEA7Ci8wJUo1fwBjVLYScXshhHJatQK4ugRugAnm9eR1NBKVcDFiySX9Qz",
+   "phase": "settlement",
+   "checkedAt": "2026-12-07T17:56:26.122Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 3,
+    "err": null,
+    "slot": 6877,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "DLKdMGPo51WxzJjyFL4x6nD1YpB3bWFnMmS5pzJmz1NjksCCQ8MSVyxgoq43SXSEW8WwZyPskM7b2NEHi8vJJJz",
+   "phase": "settlement",
+   "checkedAt": "2026-12-07T17:56:35.214Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 7,
+    "err": null,
+    "slot": 6895,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3UUjYMcoeMakPm8Xi8AyFuFZQb6zi8m7HmXgfNoN2tPCKntPhjVVUJNdE2SFanvVb5rmchcKxFQ7EwcayH5AQgNi",
+   "phase": "settlement",
+   "checkedAt": "2026-12-07T17:56:35.214Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 5,
+    "err": null,
+    "slot": 6897,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3P9JWCZ131n9XeAhS7cHbWcnDr4wnL1wu2pSYseyNAmSBvFqz352PX753V2wB54E86xtogDDA7wG2pLfrG9bsxPS",
+   "phase": "reported",
+   "checkedAt": "2026-12-07T17:56:41.284Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 2,
+    "err": null,
+    "slot": 6914,
+    "status": {
+     "Ok": null
+    }
+   }
+  },
+  {
+   "sig": "3c6Nc9hFjq2bnPtUQdspZD6zRbzMRe5rCant9XfdKqon5mcVcKk4P8N4aZZrmUNgFCGukAfxUubW6jB4uJikPSeX",
+   "phase": "reported",
+   "checkedAt": "2026-12-07T17:56:41.284Z",
+   "status": {
+    "confirmationStatus": "confirmed",
+    "confirmations": 4,
+    "err": null,
+    "slot": 6912,
+    "status": {
+     "Ok": null
+    }
+   }
+  }
+ ]
+}

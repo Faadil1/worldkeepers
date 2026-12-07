@@ -1,0 +1,6 @@
+fixtures/programs/mpl_token_metadata_devnet_metaq.so: OK
+fixtures/programs/percolator_prog_121d73a.so: OK
+fixtures/programs/pm_amm_devnet_GV1F.so: OK
+worldkeepers-v0.4-8a1fc5c4.so: OK
+worldkeepers-v0.4-idl-ff7333f2.json: OK
+

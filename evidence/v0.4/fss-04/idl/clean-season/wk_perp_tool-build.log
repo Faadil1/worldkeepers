@@ -1,0 +1,6 @@
+# clean clone at ae163dd (no target/), Rust toolchain:
+rustc 1.99.0 (b940084d7 2026-09-28)
+# cd proofs/perp && cargo +1.99.0 build --release --locked
+    Finished `release` profile [optimized] target(s) in 2m 29s
+warning: the following packages contain code that will be rejected by a future version of Rust: solana-client v1.18.26
+perp exit 0

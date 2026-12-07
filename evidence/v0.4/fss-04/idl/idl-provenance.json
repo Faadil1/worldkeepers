@@ -1,0 +1,33 @@
+{
+  "recorded": "2026-12-07T23:06:32.878Z",
+  "idl": {
+    "file": "evidence/v0.4/binaries/worldkeepers-v0.4-idl-ff7333f2.json",
+    "sha256": "ff7333f2993e0bc87c1f38e0ea58b5193ef06ffd65801fdbe26b6cc19447cdb3",
+    "bytes": 58306,
+    "name": "worldkeepers",
+    "version": "0.3.0",
+    "address": "2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2",
+    "instructions": 20,
+    "accounts": 2,
+    "errors": 31
+  },
+  "binary": {
+    "file": "evidence/v0.4/binaries/worldkeepers-v0.4-8a1fc5c4.so",
+    "sha256": "8a1fc5c46e2c7335e7cfb4f2877c164b482fbf54631b3e979f8807790d9df599"
+  },
+  "recovery": "Copied from target/idl/worldkeepers.json, written by the same build as the verified .so (same build time).",
+  "regeneration": {
+    "source_commit": "78ad16e",
+    "command": "anchor idl build -p worldkeepers -o regen.json (clean git worktree, Anchor 1.0.1)",
+    "exit": 0,
+    "sha256": "ff7333f2993e0bc87c1f38e0ea58b5193ef06ffd65801fdbe26b6cc19447cdb3",
+    "byte_identical": true
+  },
+  "binary_crosscheck": {
+    "address_matches_program_id": true,
+    "error_messages_found_in_binary": "31/31",
+    "account_discriminators_found_in_binary": "2/2",
+    "instruction_discriminators_found_as_raw_bytes": "0/20",
+    "note": "Instruction discriminators are compiled into immediate comparisons, so their absence as raw byte strings is expected and is not evidence either way. The behavioural check is the full browser season, which encodes its transactions with this IDL and sends them to this binary."
+  }
+}

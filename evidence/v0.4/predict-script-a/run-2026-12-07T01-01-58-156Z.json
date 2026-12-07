@@ -1,0 +1,2038 @@
+{
+  "name": "predict-script-a",
+  "started": "2026-12-07T01:01:58.156Z",
+  "finished": "2026-12-07T01:14:12.314Z",
+  "genesis": "Gii8HVYiZ4L1ydFr8ZesxMNegJcU9mTAH5mNohZnP3hk",
+  "mint": "GLLcszqAtsqd4YKNLSXMXyqcRKZqWjxb1e369ytKr1JY",
+  "worlds": {
+    "yes": {
+      "world": "JAJnxrGguMdJ29ZdWxy6VkhSJHTpZiANczWyb9suGm9w",
+      "resolver": "4W5CcxX91smztN1AMf1Z7tpdXdNNC3KxHnRtVvXjwUYs",
+      "vault": "2aY8XzCeiELkLCLeK5V8U1A9q9H8gkVpZEyAVMYDJ1xX",
+      "market": "DApGntHDX27HDSKnc9MHxh67d2GDHJNPocsTrZ2fboXh",
+      "root": "b0b78bda0c088df7a9e15477fbf4fbf47daffa476a28515cc74fd955f93c5d3b"
+    },
+    "no": {
+      "world": "7dDpR3Buj3vmhjtiEVggmnPx3XikRTRqDXK9UNdQz2kB",
+      "resolver": "AqPhL4ooDiWvQ51hmXNbuctZ7fVWxfHs3LykkTpVFULL",
+      "vault": "5LYXcPCj7WbXN2rYTE66juqWUiSBqtYU6RQMLkg7Aj9c",
+      "market": "GuobwcS2dbULKtss4EBmGFbQRJ1664txaZprcK5adTaL",
+      "root": "e0edee37008dfffb43d22fbb1f8b68162de8311d3a8510ace92705a1e5171100"
+    },
+    "void": {
+      "world": "Ho9kSqYC55k68A4fRxunDbjL3PwSSx4j6ZPRbDwtYEE2",
+      "resolver": "4FgLjR93ueoh37ECoT4kzhNzNL99d52FpLd4BxeTMJaT",
+      "vault": "HsYE79ohGrtZjrtKKsrR7spCTuiX2TAByvPHZ1GqwDAy",
+      "market": "3KHVmtPFGJXJxkma2FV94Cxkg6Q9vkStgXXtikTuQNo9",
+      "root": "2630fea9f2301579ac0c0c9525d46736969cea517b91bced16addd93733884fd"
+    }
+  },
+  "claims": {
+    "W-YES.playerA": "101950965",
+    "W-YES.playerB": "0",
+    "W-YES.traderC": "7949033",
+    "W-YES.traderD": "0",
+    "W-NO.playerA": "0",
+    "W-NO.playerB": "97430124",
+    "W-NO.traderC": "0",
+    "W-NO.traderD": "12469875"
+  },
+  "voidClaims": {
+    "playerA": "58458729",
+    "playerB": "38972486"
+  },
+  "singleSideAfterVoid": {
+    "traderC": {
+      "claimTxOk": false,
+      "err": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolv",
+      "delta": "0",
+      "yesHeld": "7948748",
+      "noHeld": "0",
+      "paidIn": "5000000"
+    },
+    "traderD": {
+      "claimTxOk": false,
+      "err": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolv",
+      "delta": "0",
+      "yesHeld": "0",
+      "noHeld": "12468784",
+      "paidIn": "5000000"
+    }
+  },
+  "liabilities": [
+    {
+      "world": "W-YES",
+      "resolved": true,
+      "winningSide": 1,
+      "voided": false,
+      "marketVault": "2",
+      "yesSupply": "0",
+      "noSupply": "0",
+      "marketLiability": "0",
+      "marketSurplus": "2",
+      "betVaultCollateral": "0",
+      "betVaultUnpaidLiability": "0",
+      "betVaultSurplus": "0"
+    },
+    {
+      "world": "W-NO",
+      "resolved": true,
+      "winningSide": 2,
+      "voided": false,
+      "marketVault": "1",
+      "yesSupply": "0",
+      "noSupply": "0",
+      "marketLiability": "0",
+      "marketSurplus": "1",
+      "betVaultCollateral": "0",
+      "betVaultUnpaidLiability": "0",
+      "betVaultSurplus": "0"
+    },
+    {
+      "world": "W-VOID",
+      "resolved": false,
+      "winningSide": 0,
+      "voided": true,
+      "marketVault": "12468785",
+      "yesSupply": "7948748",
+      "noSupply": "12468784",
+      "marketLiability": "7948748",
+      "marketSurplus": "4520037",
+      "betVaultCollateral": "0",
+      "betVaultUnpaidLiability": "0",
+      "betVaultSurplus": "0"
+    }
+  ],
+  "checks": [
+    {
+      "id": "T01.genesis_guard",
+      "pass": true,
+      "detail": {
+        "rpc": "http://127.0.0.1:8899",
+        "genesis": "Gii8HVYiZ4L1ydFr8ZesxMNegJcU9mTAH5mNohZnP3hk"
+      }
+    },
+    {
+      "id": "MINT.local_spl_mint_accepted",
+      "pass": true,
+      "detail": "initialize_bet_vault accepted a locally created classic SPL mint (6 dp) on the dumped binary"
+    },
+    {
+      "id": "MINT.token2022_rejected",
+      "pass": true,
+      "detail": {
+        "label": "init bet vault with Token-2022 mint",
+        "signature": "3NsYEXocQWBpqwucjD81w3bibhQXDSHRRL43Q94jVnNDdL6TjkF4xsUzBGoT9vjgiBnHPPYn66bYdArpNy3pBJBf",
+        "expected": "Error",
+        "got": "{\"InstructionError\":[1,{\"Custom\":3007}]} | Program log: AnchorError caused by account: collateral_mint. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbbf"
+      }
+    },
+    {
+      "id": "BIND.resolver_must_be_world_pda",
+      "pass": true,
+      "detail": {
+        "label": "bind vault whose resolver is a human key",
+        "signature": "4TEk9F3ZJoTYgnPqsnjEocXbGp8zPN66Vv4MaE3VVzAz6qwgHg7kfBNhPwnk1ZXzeZabCmxutYits57aergjMNn8",
+        "expected": "ResolverMismatch",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6005}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:97. Error Code: ResolverMismatch. Error Number: 6005. Error Message: Bet vault resolver is not this world's resolver PDA. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1775"
+      }
+    },
+    {
+      "id": "T01.foreign_mint_refused",
+      "pass": true,
+      "detail": {
+        "label": "bind vault using a foreign mint",
+        "signature": "wKaaf3jBp5fyB2SEA5UPeSMTr1sejjhYMLHnVAToGAPywRmUrm19Ud2QwN1W6fXY9o5mDpXmZ3K9Dix5PWoCd4R",
+        "expected": "MintMismatch",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6006}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:98. Error Code: MintMismatch. Error Number: 6006. Error Message: Collateral mint mismatch. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1776"
+      }
+    },
+    {
+      "id": "BIND.only_author",
+      "pass": true,
+      "detail": {
+        "label": "stranger binds",
+        "signature": "5Fe36fcDtyZFtuk2NE8BJQhprgagzBFZtz4wwag1u5NCsYnD2g1uZYWRy19xmT7XxLiLgkv77dJUSXdX4uHT8aU8",
+        "expected": "NotAuthor",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: world. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778"
+      }
+    },
+    {
+      "id": "BIND.write_once",
+      "pass": true,
+      "detail": {
+        "label": "re-bind",
+        "signature": "4jiEkvCP45vR39ktqEzDWKwGqPapNGUPjjWHfR42SEt3r34F7XZFu2MC1s99KY4q9SKVC6THurVxaQPAqxmfzFGV",
+        "expected": "AlreadyBound",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6002}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:91. Error Code: AlreadyBound. Error Number: 6002. Error Message: Event already bound. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1772"
+      }
+    },
+    {
+      "id": "T03.tampered_tick",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick0 with tampered demand",
+        "signature": "kE5acKNqSV3GjHTUmxxA6Uz1eNs4BscoWcpdH8Vhka6aoBKPCNBng2UEvPKvUqYsCUN7hgu1bJ5M9PKsJ6sPkPC",
+        "expected": "InvalidProof",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6015}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f"
+      }
+    },
+    {
+      "id": "T03.wrong_salt",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick0 with wrong salt",
+        "signature": "3pCrLU7ouJv774WHbNT6y2DW2fJtq1RrKTArHKDhdvC2Vx23YnMb6Voe5ETTs4h6mj8p427k6YjBCy8yD6WZKrby",
+        "expected": "InvalidProof",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6015}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f"
+      }
+    },
+    {
+      "id": "T03.out_of_order",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick1 before tick0",
+        "signature": "3uLRytuSfVr2QZYfnT9nkSFnXzRTXVydimuWG9EYHBZvXF3Jgib9XHPdCRBcBEPy3cDFgaXdo8abEKQ12mTpgAkw",
+        "expected": "TickOutOfOrder",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6012}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:122. Error Code: TickOutOfOrder. Error Number: 6012. Error Message: Tick revealed out of order. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177c"
+      }
+    },
+    {
+      "id": "T03.out_of_bounds",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick0 with index above bounds",
+        "signature": "4TZoqcmidJXT6GscsHdj9mkg2ndmhf5TgVp6DYapaKJXV3NTxVqQrgqqhdzCjELeTh7oRN48K2fiXs6bfJAiPc6W",
+        "expected": "ValueOutOfBounds",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6014}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:126. Error Code: ValueOutOfBounds. Error Number: 6014. Error Message: Tick value outside the world bounds. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177e"
+      }
+    },
+    {
+      "id": "T03.replay",
+      "pass": true,
+      "detail": {
+        "label": "replay tick0",
+        "signature": "4JNBNbegFy97bHTKrnTzm3BXtJGwqGXLauHTfn92ynCnMSxa7vPD8Xr2hto4gCjRXUfsZPNHbYGsFRJYemnzjx7j",
+        "expected": "TickReplay",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6011}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:121. Error Code: TickReplay. Error Number: 6011. Error Message: Tick already revealed (replay). | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177b"
+      }
+    },
+    {
+      "id": "T03.too_early",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick1 before eligibility",
+        "signature": "34AyiQ8NfgSUrMbvVLUQtPkgmi4eVR42ar48CvE8prJm6bxwNftW5iRYLSwWCCvTLSY1UXmXWCnmbThWNh6o85q1",
+        "expected": "TickNotYetEligible",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6013}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:124. Error Code: TickNotYetEligible. Error Number: 6013. Error Message: Tick not yet eligible. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177d"
+      }
+    },
+    {
+      "id": "T04.premature_resolve_rejected",
+      "pass": true,
+      "detail": {
+        "label": "W-YES resolve before market end",
+        "signature": "59edv7bBmTrxGi2rjGAGWehrW53QUSGbyUjta4vTgDXno5xLEK5fcbnGGbMWVuTu37MhCJSwUKGTwxhmNv2C5EGc",
+        "expected": "MarketNotExpired",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6003}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/resolve_bet_vault.rs:38. Error Code: MarketNotExpired. Error Number: 6003. Error Message: Market has not expired yet. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1773 | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1773"
+      }
+    },
+    {
+      "id": "T04.incomplete_predicate_refused",
+      "pass": true,
+      "detail": {
+        "label": "W-VOID resolve with withheld ticks",
+        "signature": "3mBnSE39SZcBLRkYMvbc7Y8aSY9TAsTjAfGtQSPy8wyGhMGM2PhF1XKWvrW1XVui4z6nnwH88YCMworbStnGM97a",
+        "expected": "PredicateIncomplete",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6018}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:155. Error Code: PredicateIncomplete. Error Number: 6018. Error Message: Predicate cannot be evaluated yet (incomplete reveals). | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1782"
+      }
+    },
+    {
+      "id": "T04.cross_world_vault_refused",
+      "pass": true,
+      "detail": {
+        "label": "W-YES resolve passing W-NO vault",
+        "signature": "3gz2QMyRAKNaQpxWpzHQfxPorzBnMTRamRi7zMer32PJuvEvkBUSXo4qjQDnzv2JgHkfNms1tvixiq5VfRSi1QCZ",
+        "expected": "WrongEventVault",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6017}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:152. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781"
+      }
+    },
+    {
+      "id": "T04.direct_resolve_by_author_rejected",
+      "pass": true,
+      "detail": {
+        "label": "author calls pm-AMM resolve_bet_vault",
+        "signature": "2oHgE4SbEe81GJKuynTLyxMcmCeJKLvKXiewmURr3TL7ePe62BDdMnGiPvJQGTWxBTXjZKh2qumFiETBeXdi6UVF",
+        "expected": "Unauthorized",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778"
+      }
+    },
+    {
+      "id": "T04.direct_resolve_by_stranger_rejected",
+      "pass": true,
+      "detail": {
+        "label": "stranger calls pm-AMM resolve_bet_vault",
+        "signature": "5RuSEh6H12AqvgGc7L6cHdr1Xv1HgvGmBjgb1SfqfPmtGFpXCEQLYs9wYLFkmF5Q6e9E8NFFzhxVYmHsvAXu9X8s",
+        "expected": "Unauthorized",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778"
+      }
+    },
+    {
+      "id": "T03.deadline_boundary",
+      "pass": true,
+      "detail": {
+        "note": "W-NO spike is at tick6 (after deadline) and is not yet revealed; predicate ticks 0..5 all below threshold",
+        "revealed": 6
+      }
+    },
+    {
+      "id": "T04.W-YES_outcome_matches_predicate",
+      "pass": true,
+      "detail": {
+        "winningSide": 1,
+        "expected": 1,
+        "worldStatus": 2,
+        "peak": "950000"
+      }
+    },
+    {
+      "id": "T04.W-NO_outcome_matches_predicate",
+      "pass": true,
+      "detail": {
+        "winningSide": 2,
+        "expected": 2,
+        "worldStatus": 3,
+        "peak": "850000"
+      }
+    },
+    {
+      "id": "T04.double_resolve_refused",
+      "pass": true,
+      "detail": {
+        "label": "W-YES resolve again",
+        "signature": "3CvkRwv91XVKSKV3Ab9eVdXnj41zojX4ygbUisXKCHCjJEBkkSRTdoM8C4xUakKypTR3FtDW5UgtMsyni7QPVizt",
+        "expected": "NotResolvable",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      }
+    },
+    {
+      "id": "T04.W-YES.playerA_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstDelta": "101950965",
+        "secondTxOk": false,
+        "secondDelta": "0",
+        "err": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      }
+    },
+    {
+      "id": "T04.W-YES.playerB_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstDelta": "0",
+        "secondTxOk": false,
+        "secondDelta": "0",
+        "err": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      }
+    },
+    {
+      "id": "T04.W-YES.traderC_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstOk": true,
+        "firstDelta": "7949033",
+        "secondOk": false,
+        "secondDelta": "0"
+      }
+    },
+    {
+      "id": "T04.W-YES.traderD_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstOk": true,
+        "firstDelta": "0",
+        "secondOk": false,
+        "secondDelta": "0"
+      }
+    },
+    {
+      "id": "T04.W-NO.playerA_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstDelta": "0",
+        "secondTxOk": false,
+        "secondDelta": "0",
+        "err": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      }
+    },
+    {
+      "id": "T04.W-NO.playerB_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstDelta": "97430124",
+        "secondTxOk": false,
+        "secondDelta": "0",
+        "err": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      }
+    },
+    {
+      "id": "T04.W-NO.traderC_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstOk": true,
+        "firstDelta": "0",
+        "secondOk": false,
+        "secondDelta": "0"
+      }
+    },
+    {
+      "id": "T04.W-NO.traderD_reclaim_pays_zero",
+      "pass": true,
+      "detail": {
+        "firstOk": true,
+        "firstDelta": "12469875",
+        "secondOk": false,
+        "secondDelta": "0"
+      }
+    },
+    {
+      "id": "T04.winners_paid_losers_not",
+      "pass": true,
+      "detail": {
+        "W-YES.playerA": "101950965",
+        "W-YES.playerB": "0",
+        "W-YES.traderC": "7949033",
+        "W-YES.traderD": "0",
+        "W-NO.playerA": "0",
+        "W-NO.playerB": "97430124",
+        "W-NO.traderC": "0",
+        "W-NO.traderD": "12469875"
+      }
+    },
+    {
+      "id": "LIVE.resolved_world_cannot_fail",
+      "pass": true,
+      "detail": {
+        "label": "declare failure on resolved world",
+        "signature": "WC2pZbetRykRi352CpiwtYTrEFouDjeH5eTvrkGqvJKcQRWHRRNTCr1w1ytLEPjcFV53f6yqRLg5TtLhi86b9an",
+        "expected": "NotResolvable",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:194. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      }
+    },
+    {
+      "id": "LIVE.late_reveal_refused",
+      "pass": true,
+      "detail": {
+        "label": "reveal tick3 after liveness failure",
+        "signature": "WW27w9FqpfxyJqHsZ2TLF9zYJimfjiHfvUs4jWvo9PY3ibJY8jifEu9pYDebai5HRby7o3DVfPXHRfkRkVN3CGr",
+        "expected": "WorldFrozen",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6009}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:119. Error Code: WorldFrozen. Error Number: 6009. Error Message: World is frozen after a liveness failure. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1779"
+      }
+    },
+    {
+      "id": "LIVE.no_default_winner",
+      "pass": true,
+      "detail": {
+        "label": "resolve after liveness failure",
+        "signature": "5UKvQUdLFZkswmtMC1wd3fe5nBjbAEGJs2dUSvQiyqdjmeSeC22skzWoEeqHYvz1aWYbGe3gMvfLrRw84YxoCsDQ",
+        "expected": "NotResolvable",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      }
+    },
+    {
+      "id": "LIVE.void_during_grace_refused",
+      "pass": true,
+      "detail": {
+        "label": "pm-AMM void during grace",
+        "signature": "3DiXxfmrbkzWZDeoPAUsFs3TVbvLmVePUfCr9TurQtirRpJaMfqUU56QGZSbNXHCESSJc2aWf8WCZZVtrGL9kon2",
+        "expected": "Error",
+        "got": "{\"InstructionError\":[1,{\"Custom\":6054}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/void_bet_vault.rs:64. Error Code: VoidTooEarly. Error Number: 6054. Error Message: Void grace period has not elapsed yet. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x17a6"
+      }
+    },
+    {
+      "id": "LIVE.void_refunds_committers",
+      "pass": true,
+      "detail": {
+        "refunds": {
+          "playerA": "58458729",
+          "playerB": "38972486"
+        },
+        "stakes": {
+          "playerA": "60000000",
+          "playerB": "40000000"
+        }
+      }
+    },
+    {
+      "id": "LIVE.void_single_side_traders_get_nothing",
+      "pass": true,
+      "detail": {
+        "traderC": {
+          "claimTxOk": false,
+          "err": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolv",
+          "delta": "0",
+          "yesHeld": "7948748",
+          "noHeld": "0",
+          "paidIn": "5000000"
+        },
+        "traderD": {
+          "claimTxOk": false,
+          "err": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolv",
+          "delta": "0",
+          "yesHeld": "0",
+          "noHeld": "12468784",
+          "paidIn": "5000000"
+        }
+      }
+    },
+    {
+      "id": "T06.token_conservation",
+      "pass": true,
+      "detail": {
+        "supply": "5000000000",
+        "sumOfAccounts": "5000000000",
+        "minted": "5000000000"
+      }
+    },
+    {
+      "id": "T06.market_vaults_cover_liabilities",
+      "pass": true,
+      "detail": [
+        {
+          "world": "W-YES",
+          "resolved": true,
+          "winningSide": 1,
+          "voided": false,
+          "marketVault": "2",
+          "yesSupply": "0",
+          "noSupply": "0",
+          "marketLiability": "0",
+          "marketSurplus": "2",
+          "betVaultCollateral": "0",
+          "betVaultUnpaidLiability": "0",
+          "betVaultSurplus": "0"
+        },
+        {
+          "world": "W-NO",
+          "resolved": true,
+          "winningSide": 2,
+          "voided": false,
+          "marketVault": "1",
+          "yesSupply": "0",
+          "noSupply": "0",
+          "marketLiability": "0",
+          "marketSurplus": "1",
+          "betVaultCollateral": "0",
+          "betVaultUnpaidLiability": "0",
+          "betVaultSurplus": "0"
+        },
+        {
+          "world": "W-VOID",
+          "resolved": false,
+          "winningSide": 0,
+          "voided": true,
+          "marketVault": "12468785",
+          "yesSupply": "7948748",
+          "noSupply": "12468784",
+          "marketLiability": "7948748",
+          "marketSurplus": "4520037",
+          "betVaultCollateral": "0",
+          "betVaultUnpaidLiability": "0",
+          "betVaultSurplus": "0"
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "at": "2026-12-07T01:01:58.199Z",
+      "label": "pm-amm program account",
+      "executable": true,
+      "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+      "fixtureSha256": [
+        "bb0842f6d5740eabe8f9fb3b723b9ecd89cadf9f48ef9ad6a9dc6cfa8a9658e4  fixtures/programs/mpl_token_metadata_devnet_metaq.so",
+        "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c  fixtures/programs/percolator_prog_121d73a.so",
+        "f8c52a12d4355fd6f1b9d82fd1e593513d7492791ec47f7e293cf697f5063460  fixtures/programs/pm_amm_devnet_GV1F.so"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:01.211Z",
+      "label": "identities",
+      "keys": {
+        "payer": "879oDAAYjkLQbFsQgxRe5ur2U3Nb6d7pk1QXtjDSQL5W",
+        "author": "57HBjHVnaQDUnzEdJpoop6xStW3QRhzUSVxmXNb5UXFW",
+        "playerA": "4Y7zuQKmxcGDqUC42pbUtYmz1a2tfESAe2xfTETVyjx4",
+        "playerB": "4VZPuyBbtQ776CANR9MmdFgruePmBZb6wGsES4vca4dR",
+        "traderC": "2pnpU23X86fPh6coVMwdCqHj2d3xkQsZSkW1VhXRaL6u",
+        "traderD": "4LYL32HzLqg7aHkAXJFgmLAzpWugVE9vLussgy5JxSVm",
+        "keeper": "ADwrnTHYpaoFqgx1R6PTfd5w3CW9iLcTVdkARG2PnL3m",
+        "stranger": "27zt3vJaBHjcbxMrhjGoiebGdz9Lbiod5NVsRBuJhHsc"
+      }
+    },
+    {
+      "at": "2026-12-07T01:02:06.524Z",
+      "label": "collateral",
+      "mint": "GLLcszqAtsqd4YKNLSXMXyqcRKZqWjxb1e369ytKr1JY",
+      "foreignMint": "HwMeQ54ULYxMbMNsFsz51qNDPEtPTCTyHgS1VpfMnqhT",
+      "daoAta": "EvQbRB29NrXxzgW47f9i3cZLEwXJkF4cqYjdjcNn7iQ2",
+      "minted": "5000000000"
+    },
+    {
+      "at": "2026-12-07T01:02:06.916Z",
+      "label": "W-YES: create_world",
+      "signature": "3YZKwgaVt91yY4iTAoP5iwWBXxiaX1suEpF8drj9yD8MC143mtYyhyC6xMtN9wGD5wR5ZKYeX1TD9UbQoXytoKaZ",
+      "ok": true,
+      "err": null,
+      "cu": 17684,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:07.329Z",
+      "label": "W-NO: create_world",
+      "signature": "5dtuzWfT3MM7SvVp1maR3UeroArGtsp3HwT42wrH8J4DfhzduNEoVYpuJfdy5HsVMa8bDD13tipq1rBUutjriREw",
+      "ok": true,
+      "err": null,
+      "cu": 16184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:07.728Z",
+      "label": "W-VOID: create_world",
+      "signature": "2mTapAFkq4TiNLRuRd1CTbPtdNxT8myzeYiNhYbiTw1YgAp9jrDEohSGDuBvSXMi8hVRgPEkamkfvtihRiww6tCv",
+      "ok": true,
+      "err": null,
+      "cu": 19184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:08.233Z",
+      "label": "init bet vault W-YES ",
+      "signature": "2T27mMiY65EttTMxAKZ7ByVGizudRg1hz2uihE6TyQwUAvj3wiQnbVX3xC7MgGeLhciwmA1W4jzVpuJC4gBdFtuZ",
+      "ok": true,
+      "err": null,
+      "cu": 48670,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:08.553Z",
+      "label": "init bet vault W-NO ",
+      "signature": "haix4emD7KF3c88eWAFtZqXtBx4NR4UQp9hUjm1eGzFV7bYV6PqBiaQSVuZAti3X4GGComSKJcSJ9XPAeKDuNUN",
+      "ok": true,
+      "err": null,
+      "cu": 42656,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:09.031Z",
+      "label": "init bet vault W-VOID ",
+      "signature": "4DtjUz6Pp86cZ3yZPEQR6XmCTaKNe3CMcnHxKDCLKxhHqGeiZendV3VA9tj6VkdDfPPmapA7gJHhRwtfx78wvcK8",
+      "ok": true,
+      "err": null,
+      "cu": 41184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:09.834Z",
+      "label": "init bet vault with Token-2022 mint",
+      "signature": "3NsYEXocQWBpqwucjD81w3bibhQXDSHRRL43Q94jVnNDdL6TjkF4xsUzBGoT9vjgiBnHPPYn66bYdArpNy3pBJBf",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3007
+          }
+        ]
+      },
+      "cu": 5187,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3007}]} | Program log: AnchorError caused by account: collateral_mint. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbbf",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: InitializeBetVault",
+        "Program log: AnchorError caused by account: collateral_mint. Error Code: AccountOwnedByWrongProgram. Error Number: 3007. Error Message: The given account is owned by a different program than expected.",
+        "Program log: Left:",
+        "Program log: TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "Program log: Right:",
+        "Program log: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 5037 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbbf"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:10.183Z",
+      "label": "init bet vault W-YES (resolver = author key)",
+      "signature": "4fHufi2ZxvoZkzjkcrqYD6g9MdrcpqQ4pfnZ2vAQ3ryCdQpGb5WjnF9WMeRGu93tPTKKAZAycUJgQiXWaAdPhbFm",
+      "ok": true,
+      "err": null,
+      "cu": 39670,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:10.634Z",
+      "label": "bind vault whose resolver is a human key",
+      "signature": "4TEk9F3ZJoTYgnPqsnjEocXbGp8zPN66Vv4MaE3VVzAz6qwgHg7kfBNhPwnk1ZXzeZabCmxutYits57aergjMNn8",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6005
+          }
+        ]
+      },
+      "cu": 8044,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6005}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:97. Error Code: ResolverMismatch. Error Number: 6005. Error Message: Bet vault resolver is not this world's resolver PDA. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1775",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BindEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:97. Error Code: ResolverMismatch. Error Number: 6005. Error Message: Bet vault resolver is not this world's resolver PDA.",
+        "Program log: Left:",
+        "Program log: 57HBjHVnaQDUnzEdJpoop6xStW3QRhzUSVxmXNb5UXFW",
+        "Program log: Right:",
+        "Program log: 4W5CcxX91smztN1AMf1Z7tpdXdNNC3KxHnRtVvXjwUYs",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 7894 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1775"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:11.015Z",
+      "label": "init bet vault W-YES (foreign mint)",
+      "signature": "2AvFbZn9QNoWdFdS4X7vABv68GTv663PTdzdDx1uitQVdJGVnYf1eGc1hTwxUQaFUM59P1ztgsbWBizM2dhJdPpW",
+      "ok": true,
+      "err": null,
+      "cu": 41170,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:11.436Z",
+      "label": "bind vault using a foreign mint",
+      "signature": "wKaaf3jBp5fyB2SEA5UPeSMTr1sejjhYMLHnVAToGAPywRmUrm19Ud2QwN1W6fXY9o5mDpXmZ3K9Dix5PWoCd4R",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6006
+          }
+        ]
+      },
+      "cu": 8029,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6006}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:98. Error Code: MintMismatch. Error Number: 6006. Error Message: Collateral mint mismatch. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1776",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BindEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:98. Error Code: MintMismatch. Error Number: 6006. Error Message: Collateral mint mismatch.",
+        "Program log: Left:",
+        "Program log: HwMeQ54ULYxMbMNsFsz51qNDPEtPTCTyHgS1VpfMnqhT",
+        "Program log: Right:",
+        "Program log: GLLcszqAtsqd4YKNLSXMXyqcRKZqWjxb1e369ytKr1JY",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 7879 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1776"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:11.836Z",
+      "label": "stranger binds",
+      "signature": "5Fe36fcDtyZFtuk2NE8BJQhprgagzBFZtz4wwag1u5NCsYnD2g1uZYWRy19xmT7XxLiLgkv77dJUSXdX4uHT8aU8",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6008
+          }
+        ]
+      },
+      "cu": 6050,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: world. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BindEvent",
+        "Program log: AnchorError caused by account: world. Error Code: NotAuthor. Error Number: 6008. Error Message: Only the world author may do this.",
+        "Program log: Left:",
+        "Program log: 57HBjHVnaQDUnzEdJpoop6xStW3QRhzUSVxmXNb5UXFW",
+        "Program log: Right:",
+        "Program log: 27zt3vJaBHjcbxMrhjGoiebGdz9Lbiod5NVsRBuJhHsc",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5900 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1778"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:12.242Z",
+      "label": "W-YES: bind_event",
+      "signature": "5JVTEGUJ4fpxZuLtJSmEi53rQ5KTyBA3NKxtxnHNehCtDAbAzY6ESH4JNzLEebzBMHsZ3VF8o5TwwqsLfBYwJnkD",
+      "ok": true,
+      "err": null,
+      "cu": 11009,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:12.741Z",
+      "label": "W-NO: bind_event",
+      "signature": "eWA5bAtw8PLH94Jzwdrvv3mw1eFzBtDPKgykmeuwko81R81P25Gy4pg6PLX8fQCq5ACRFiMJzp4SJP94NfJH3p8",
+      "ok": true,
+      "err": null,
+      "cu": 11009,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:13.064Z",
+      "label": "W-VOID: bind_event",
+      "signature": "5C34ob7gr7UuAun6d9ugaUBSUHgtKismXUdhbHjH6SwdvdAbaX9MGFRp9xWF3abcLQicgpT8eUUhgycmveszDCqe",
+      "ok": true,
+      "err": null,
+      "cu": 12509,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:13.539Z",
+      "label": "re-bind",
+      "signature": "4jiEkvCP45vR39ktqEzDWKwGqPapNGUPjjWHfR42SEt3r34F7XZFu2MC1s99KY4q9SKVC6THurVxaQPAqxmfzFGV",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6002
+          }
+        ]
+      },
+      "cu": 5726,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6002}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:91. Error Code: AlreadyBound. Error Number: 6002. Error Message: Event already bound. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1772",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: BindEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:91. Error Code: AlreadyBound. Error Number: 6002. Error Message: Event already bound.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5576 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1772"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:13.881Z",
+      "label": "W-YES: A commits YES 60",
+      "signature": "gFKBhrAcnGCc87bLVsw64C3dtgtojXBWiDDykphqEbAdHRufz8ybUz9BqQ5VPtEtrScUkbwNWrai3vQjr796AoD",
+      "ok": true,
+      "err": null,
+      "cu": 31133,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:14.287Z",
+      "label": "W-YES: B commits NO 40",
+      "signature": "5ds4BrujEG8ZTrXsxuCVTrRKhNWQkSWLgn38zJiHWU3xFoLC4bXCQBF7ZYmq231PDWj5YkQLNpdtfr7brnsr6aVq",
+      "ok": true,
+      "err": null,
+      "cu": 32692,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:14.744Z",
+      "label": "W-NO: A commits YES 60",
+      "signature": "53L6KkpmXP1bZHVcX6fBNpHcyXEgK7L1fxJ95ujubLYpHkJG174DFqwnfdkxsTts4XuzE53CiK3i7YYYeSictxHk",
+      "ok": true,
+      "err": null,
+      "cu": 28133,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:15.103Z",
+      "label": "W-NO: B commits NO 40",
+      "signature": "d59j8e8T61bcBV2kYAVp4zNT39Vxy9ngRP3Z2UaghQRTNHSyB8YXsdgGC7KgEHvCCjPrCnmbuLfr1nWbq7ZjLzd",
+      "ok": true,
+      "err": null,
+      "cu": 26692,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:15.545Z",
+      "label": "W-VOID: A commits YES 60",
+      "signature": "45MMRhcXLR55dcqzKXrbCXGQ4dsjAiTBp2iHJFDUEj4jXyX8vGCzUsJ356jMKAJsomAFLs2N7BV1TMrAgBNzszsj",
+      "ok": true,
+      "err": null,
+      "cu": 29633,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:15.919Z",
+      "label": "W-VOID: B commits NO 40",
+      "signature": "2NiVm4gyuJNAaZeQag1C9sb11NfLitZDNWCVUg9ziB21vNM5myz3qBSDxeDSY9mx87V5UDaEzmxmZQischXW4xDD",
+      "ok": true,
+      "err": null,
+      "cu": 26692,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:16.323Z",
+      "label": "reveal tick0 with tampered demand",
+      "signature": "kE5acKNqSV3GjHTUmxxA6Uz1eNs4BscoWcpdH8Vhka6aoBKPCNBng2UEvPKvUqYsCUN7hgu1bJ5M9PKsJ6sPkPC",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6015
+          }
+        ]
+      },
+      "cu": 7102,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6015}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 6952 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:16.748Z",
+      "label": "reveal tick0 with wrong salt",
+      "signature": "3pCrLU7ouJv774WHbNT6y2DW2fJtq1RrKTArHKDhdvC2Vx23YnMb6Voe5ETTs4h6mj8p427k6YjBCy8yD6WZKrby",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6015
+          }
+        ]
+      },
+      "cu": 7102,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6015}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:129. Error Code: InvalidProof. Error Number: 6015. Error Message: Merkle proof does not match the committed root.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 6952 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177f"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:17.139Z",
+      "label": "reveal tick1 before tick0",
+      "signature": "3uLRytuSfVr2QZYfnT9nkSFnXzRTXVydimuWG9EYHBZvXF3Jgib9XHPdCRBcBEPy3cDFgaXdo8abEKQ12mTpgAkw",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6012
+          }
+        ]
+      },
+      "cu": 5946,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6012}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:122. Error Code: TickOutOfOrder. Error Number: 6012. Error Message: Tick revealed out of order. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177c",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:122. Error Code: TickOutOfOrder. Error Number: 6012. Error Message: Tick revealed out of order.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5796 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177c"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:17.549Z",
+      "label": "reveal tick0 with index above bounds",
+      "signature": "4TZoqcmidJXT6GscsHdj9mkg2ndmhf5TgVp6DYapaKJXV3NTxVqQrgqqhdzCjELeTh7oRN48K2fiXs6bfJAiPc6W",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6014
+          }
+        ]
+      },
+      "cu": 6381,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6014}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:126. Error Code: ValueOutOfBounds. Error Number: 6014. Error Message: Tick value outside the world bounds. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177e",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:126. Error Code: ValueOutOfBounds. Error Number: 6014. Error Message: Tick value outside the world bounds.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 6231 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177e"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:17.952Z",
+      "label": "W-YES: reveal tick0",
+      "signature": "5WARPdXLRyFfjyKVM6BfJPr9W5AtQF9FVLkJs5fjgbGmFRxQaLhiSyiotT1skBpD1SRwJmTT41CKoNSVLUcghUZp",
+      "ok": true,
+      "err": null,
+      "cu": 10525,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:18.360Z",
+      "label": "W-NO: reveal tick0",
+      "signature": "ygsrYedcSAmVbXYJfJ7cV1Zv54Wz9Ahep488ejT2pQgW1zATha4hgu4khDxwtPf5bBQ27vZLVU9nWtzt8QenLVC",
+      "ok": true,
+      "err": null,
+      "cu": 10525,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:18.852Z",
+      "label": "W-VOID: reveal tick0",
+      "signature": "41PT5vDE6mvpQjWbqQ4sr4enwbtqFd55AbXAs7SFjfwvgwfNK3b1PmjqJM7upZdK9uk1rcXK36UwDydcw85cTTDg",
+      "ok": true,
+      "err": null,
+      "cu": 10525,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:02:19.175Z",
+      "label": "replay tick0",
+      "signature": "4JNBNbegFy97bHTKrnTzm3BXtJGwqGXLauHTfn92ynCnMSxa7vPD8Xr2hto4gCjRXUfsZPNHbYGsFRJYemnzjx7j",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6011
+          }
+        ]
+      },
+      "cu": 5941,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6011}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:121. Error Code: TickReplay. Error Number: 6011. Error Message: Tick already revealed (replay). | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177b",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:121. Error Code: TickReplay. Error Number: 6011. Error Message: Tick already revealed (replay).",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5791 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177b"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:02:19.653Z",
+      "label": "reveal tick1 before eligibility",
+      "signature": "34AyiQ8NfgSUrMbvVLUQtPkgmi4eVR42ar48CvE8prJm6bxwNftW5iRYLSwWCCvTLSY1UXmXWCnmbThWNh6o85q1",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6013
+          }
+        ]
+      },
+      "cu": 6363,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6013}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:124. Error Code: TickNotYetEligible. Error Number: 6013. Error Message: Tick not yet eligible. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177d",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:124. Error Code: TickNotYetEligible. Error Number: 6013. Error Message: Tick not yet eligible.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 6213 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x177d"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:03:08.942Z",
+      "label": "W-YES: launch",
+      "signature": "N75tHFYAncwxQkrm756QEMcZsjeAovLwKQWyajT423GBh2YsbPMmoP57vLvCDbLd8Z63Ww4rvn9F2WEqqji5tG2",
+      "ok": true,
+      "err": null,
+      "cu": 714718,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:09.349Z",
+      "label": "W-NO: launch",
+      "signature": "3NP8JemSNx8JpgPYtz6EKqtWvLHd7tWkhYKEiiuC7Hz2GXvVHEx1SCW7de5ZWv63zkYZd7JWhVE8ze1GQwppzvdn",
+      "ok": true,
+      "err": null,
+      "cu": 734666,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:09.763Z",
+      "label": "W-VOID: launch",
+      "signature": "3xoeCd2pNTB9SScwftCVWmX5SNwi4Cyav5wHjA4YLh1ou2Pzke82vy6S4ibTcJT1fPe4aVnNxgsRLMCSQxfMZPau",
+      "ok": true,
+      "err": null,
+      "cu": 717413,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:10.162Z",
+      "label": "W-YES: traderC usdcToYes 5",
+      "signature": "2jzWNgzqfrtkC3yeoz9WZj61KjuXAWqA98VsmWrahPCpaJp1Usnzs1ACPvGq6ZFXRRBfbpocWzUbmCp25JZkPU4q",
+      "ok": true,
+      "err": null,
+      "cu": 609941,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:10.569Z",
+      "label": "W-YES: traderD usdcToNo 5",
+      "signature": "2woPJPeLQFHx2HA3NykrpBFEuXP6vVKLp3cDjWfYxwUr43H3SbH7gnbK5EJsGoXctMnHMoawNU7ZVWBuDyGatgPf",
+      "ok": true,
+      "err": null,
+      "cu": 237043,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:11.067Z",
+      "label": "W-NO: traderC usdcToYes 5",
+      "signature": "4ubDRAXYNjaRo4ueBdyvUYZ23qz3KhaemULGUcKPWbJebX7TapsBtgdc1kJFAyK2AXiE8gj4A3qHrRdQf9mGbaCa",
+      "ok": true,
+      "err": null,
+      "cu": 617684,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:11.386Z",
+      "label": "W-NO: traderD usdcToNo 5",
+      "signature": "RGEnKR8gP2g3gU9hbdbFLcgU5Uzya6FSDF957Hio4KMf52SpjK3B8TBedwkkc2f3TsD2Hc6iXKynYDT2dgwk4Gz",
+      "ok": true,
+      "err": null,
+      "cu": 240018,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:11.868Z",
+      "label": "W-VOID: traderC usdcToYes 5",
+      "signature": "5ggPxTG6RuAFANrG9Ly8msPWkAYjRsHEBYheCAC11KSPMUe1spFqNgZbzdMh4HnFh3brhWzHcTfR1dRguCFSyQqU",
+      "ok": true,
+      "err": null,
+      "cu": 604222,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:12.201Z",
+      "label": "W-VOID: traderD usdcToNo 5",
+      "signature": "2PXsUQ64Qewrbhtu7Zhk2NEfxVWwq7FzvkAvZKf6Y7fHxDH23U1inCRbkrz12Yrp1xNyXEr2jdMAJXEA17rNVmTc",
+      "ok": true,
+      "err": null,
+      "cu": 618155,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:12.668Z",
+      "label": "W-YES: reveal tick1",
+      "signature": "5cjCACDdBzJNHgjXgaaXELii7o67ZAq8fJCWk38LugENbX1zVMqaFXvxQWDx7Xawr3KZw21ww8qZoM2BEnJ57qSG",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:13.018Z",
+      "label": "W-YES: reveal tick2",
+      "signature": "4aUQ6CSnJzY6Ds3xWTgGkPiHzXjhGhw4aU5JJ5yG9z1HJN6KoZBCaSaZENmdvy7tmqfcEYkJrfhj72wojnZpjVUx",
+      "ok": true,
+      "err": null,
+      "cu": 10531,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:13.422Z",
+      "label": "W-VOID: reveal tick1",
+      "signature": "5G64cH9Qf7m7XWYSETc4BPgqvg47kNBVJvWYFh4B8MccfzvgWe9Y4TmHD75763xoWoJrj8pfLZyJDEo3PTfbrv7w",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:13.872Z",
+      "label": "W-VOID: reveal tick2",
+      "signature": "4GSfCzhh9esc5xBAEZTZoJ1wukxVpGwChpeYySNk15E5KoRXyUtBtiWtu2ExHb4R1SDhTDMX4dzmWvey6bXd8c9n",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:14.238Z",
+      "label": "W-NO: reveal tick1",
+      "signature": "673Zqmoz9AchdpgM3eG9gR58gXSqnfZySbyv22L8auvokVQK9GoVK1wMS7aN2mC62D4Fth3X4sbPZRHvwqrnTQR",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:14.671Z",
+      "label": "W-NO: reveal tick2",
+      "signature": "52ubjL6DxUarb6CfTvYppTgkmmi9V6Jk8MaNd69mCmB5WHGYyCpWyeVDm75q1zXNRgJamJEcbpkHVDZMt6Qy2B9B",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:15.051Z",
+      "label": "W-NO: reveal tick3",
+      "signature": "4EW8J4qVJtAHfKDZFi9aBhbeLg1Z9LJiZwsNRpRESzFDEJYWNCq2dUe8T7SCpU3iK9ExzTfZXBfnAaLxQgubTeDe",
+      "ok": true,
+      "err": null,
+      "cu": 10527,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:32.205Z",
+      "label": "W-NO: reveal tick4",
+      "signature": "343og1qDNWxC7vmcvtjioTuuZfWbTP4xePCaDSTAt8ZWLF4rHAkpH9pprUyPDquQQWUd1pcmARTKShVxnWb3ZJis",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:51.340Z",
+      "label": "W-NO: reveal tick5",
+      "signature": "2ok2nmrC18KYdJNx4Ux2jYogpZBajFwGg8huC3ksXxjfrn64ibxjY7STjuoj7rLkCcdxMUcxpYZFwmj3Rf9DdHT9",
+      "ok": true,
+      "err": null,
+      "cu": 10527,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:03:51.840Z",
+      "label": "W-YES resolve before market end",
+      "signature": "59edv7bBmTrxGi2rjGAGWehrW53QUSGbyUjta4vTgDXno5xLEK5fcbnGGbMWVuTu37MhCJSwUKGTwxhmNv2C5EGc",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6003
+          }
+        ]
+      },
+      "cu": 15341,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6003}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/resolve_bet_vault.rs:38. Error Code: MarketNotExpired. Error Number: 6003. Error Message: Market has not expired yet. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1773 | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1773",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: ResolveEvent",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [2]",
+        "Program log: Instruction: ResolveBetVault",
+        "Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/resolve_bet_vault.rs:38. Error Code: MarketNotExpired. Error Number: 6003. Error Message: Market has not expired yet.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 7144 of 1391803 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1773",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 15191 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1773"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:03:52.148Z",
+      "label": "W-VOID resolve with withheld ticks",
+      "signature": "3mBnSE39SZcBLRkYMvbc7Y8aSY9TAsTjAfGtQSPy8wyGhMGM2PhF1XKWvrW1XVui4z6nnwH88YCMworbStnGM97a",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6018
+          }
+        ]
+      },
+      "cu": 8665,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6018}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:155. Error Code: PredicateIncomplete. Error Number: 6018. Error Message: Predicate cannot be evaluated yet (incomplete reveals). | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1782",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: ResolveEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:155. Error Code: PredicateIncomplete. Error Number: 6018. Error Message: Predicate cannot be evaluated yet (incomplete reveals).",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 8515 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1782"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:03:52.640Z",
+      "label": "W-YES resolve passing W-NO vault",
+      "signature": "3gz2QMyRAKNaQpxWpzHQfxPorzBnMTRamRi7zMer32PJuvEvkBUSXo4qjQDnzv2JgHkfNms1tvixiq5VfRSi1QCZ",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6017
+          }
+        ]
+      },
+      "cu": 8806,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6017}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:152. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: ResolveEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:152. Error Code: WrongEventVault. Error Number: 6017. Error Message: Wrong event vault.",
+        "Program log: Left:",
+        "Program log: 5LYXcPCj7WbXN2rYTE66juqWUiSBqtYU6RQMLkg7Aj9c",
+        "Program log: Right:",
+        "Program log: 2aY8XzCeiELkLCLeK5V8U1A9q9H8gkVpZEyAVMYDJ1xX",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 8656 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1781"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:03:52.958Z",
+      "label": "author calls pm-AMM resolve_bet_vault",
+      "signature": "2oHgE4SbEe81GJKuynTLyxMcmCeJKLvKXiewmURr3TL7ePe62BDdMnGiPvJQGTWxBTXjZKh2qumFiETBeXdi6UVF",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6008
+          }
+        ]
+      },
+      "cu": 6744,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ResolveBetVault",
+        "Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6594 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:03:53.441Z",
+      "label": "stranger calls pm-AMM resolve_bet_vault",
+      "signature": "5RuSEh6H12AqvgGc7L6cHdr1Xv1HgvGmBjgb1SfqfPmtGFpXCEQLYs9wYLFkmF5Q6e9E8NFFzhxVYmHsvAXu9X8s",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6008
+          }
+        ]
+      },
+      "cu": 6744,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6008}]} | Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ResolveBetVault",
+        "Program log: AnchorError caused by account: bet_vault. Error Code: Unauthorized. Error Number: 6008. Error Message: Unauthorized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6594 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1778"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:09.946Z",
+      "label": "W-YES: resolve_event (permissionless, keeper)",
+      "signature": "zQEECEBAW8UH4rbxMQk5Wse9yqe6r2DiSJpPHE2Y8QBTuTgwcFtpkUGDGtQPpn6NLXA5QqK7mDqe6uaQqrSTYDo",
+      "ok": true,
+      "err": null,
+      "cu": 25377,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:10.350Z",
+      "label": "W-NO: resolve_event (permissionless, keeper)",
+      "signature": "4dKC9cMxXWxyhP62GBBK9M41TAeNGde7TpG3VhxkHFL4p99e6iwXLQ8Wz6eHV1gkZYZtXk2xeqGgYRHqQWbHg38H",
+      "ok": true,
+      "err": null,
+      "cu": 25564,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:10.768Z",
+      "label": "W-YES resolve again",
+      "signature": "3CvkRwv91XVKSKV3Ab9eVdXnj41zojX4ygbUisXKCHCjJEBkkSRTdoM8C4xUakKypTR3FtDW5UgtMsyni7QPVizt",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6016
+          }
+        ]
+      },
+      "cu": 8420,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: ResolveEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 8270 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:11.162Z",
+      "label": "W-YES: settle_bet_vault",
+      "signature": "2B8T4UrvDpiGWZrZYhNt2LfFdC43oKnLGsKTYfDaVS27UzjhRbXjD5B2f51PVQn2TSQELz8vhxBaQgtMNRJf3SWU",
+      "ok": true,
+      "err": null,
+      "cu": 30533,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:11.570Z",
+      "label": "W-YES: playerA claim_bet",
+      "signature": "4FyobyCFiG74687uqbEczRmGKZ1eHsRhkMDPRwWMqH29hQVMSF8GJuxYPHc8GtVDafHjCznmJX9vBddeXBrw38dS",
+      "ok": true,
+      "err": null,
+      "cu": 28116,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:12.070Z",
+      "label": "W-YES: playerA claim_bet again",
+      "signature": "5E7q3k42Mqg8hzF192qAdTrpUjmYTDeoLSv9nZJQa6MFSFx91kvfJ8TPsKgTFJ7rKqBpekUMqRCjVyzcqVv4sJoH",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 5722,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimBet",
+        "Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 5572 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:12.384Z",
+      "label": "W-YES: playerB claim_bet",
+      "signature": "3Xs8zvJsyXZ9vz2z4a1wYxc4synJ7CQPuLcC8opNLSdNyci6Rmv8nKoC8dLWBz4yqrMrrBXuDe7MA7t6nahXgVnt",
+      "ok": true,
+      "err": null,
+      "cu": 21530,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:12.872Z",
+      "label": "W-YES: playerB claim_bet again",
+      "signature": "2d9v2WUerxtV8cYZjRr7yFY7bn4K9SLgGBzSQ51qknbBZ5r86MwVESAwK4rXVc6pdrnHdmEwCetbjiwXGyVKgsSa",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 5722,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimBet",
+        "Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 5572 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:13.198Z",
+      "label": "W-YES: traderC claim_winnings",
+      "signature": "hknK5u5oLCSt9CzbmQwzoSUEJQ1bijfwDHemjcDXdExiJPuJBjtraBH7jKahDwrnk7zKc8TJziv2vwgokushM7x",
+      "ok": true,
+      "err": null,
+      "cu": 34948,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:13.674Z",
+      "label": "W-YES: traderC claim_winnings again",
+      "signature": "5xUBL21DJpaYHBoVmhbWA2EGEno7eYuwfroysJhfxC9bWZM5ZZP9Ph8KSr7BQ2SpLG8yRWPGmthtE1ReJS19sbKZ",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 7055,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6905 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:14.015Z",
+      "label": "W-YES: traderD claim_winnings",
+      "signature": "36wGKCPbTZyNWPjmx7yAg6RDLPsc3LX64tSctq3VSriaUQjA5qnZ6kx3FVzXWnGey4RFFSg6aqWgm2b9t9mB9pm",
+      "ok": true,
+      "err": null,
+      "cu": 28553,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:14.422Z",
+      "label": "W-YES: traderD claim_winnings again",
+      "signature": "3Wq6zjwnkvnxPubDyh8TGkinTJxevMMJ2oGp9b1FdBg6YoZ1uSEvUUEKxsA7jPK1tcNWig7kF9k3gH9Sj4iAhQjP",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 7055,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6905 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:14.876Z",
+      "label": "W-NO: settle_bet_vault",
+      "signature": "3MgjMafwXgcTA2DdVPgT6HkpMry52F8uR6DVG7awWfEMJu92mNjQndcMqfpBPyTBsW3ovr1RiUvodJvpWRZopLf7",
+      "ok": true,
+      "err": null,
+      "cu": 26020,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:15.239Z",
+      "label": "W-NO: playerA claim_bet",
+      "signature": "X7Q1FwvVGr7fV6CJBS3EZyGo181FfaeKniNhjvzkoZtodLhiHxdBt1ZGDnt4MFg1CWC7CDVPGhysP5JarmP6c49",
+      "ok": true,
+      "err": null,
+      "cu": 17034,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:15.677Z",
+      "label": "W-NO: playerA claim_bet again",
+      "signature": "5iok7hAPEYNgNUCATkYu24zyvFg1WLo6AuWnyaMSn681RUpTsteUBE9yZKMwFUwFVoGiZdomcP6qwqNXL2YErqMk",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 5722,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimBet",
+        "Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 5572 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:16.064Z",
+      "label": "W-NO: playerB claim_bet",
+      "signature": "5PgrQ3WuZoBCJJz5RN9V83vZKmRNc1JBt55QHj4AEE7C7j9m3tcjwid8suNxr4SQmcikCcyApmYQte8GVcEpxEfu",
+      "ok": true,
+      "err": null,
+      "cu": 23611,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:16.470Z",
+      "label": "W-NO: playerB claim_bet again",
+      "signature": "YBbuXzX7v7tLPJ2hc63AJvak197ofNbkcN8maqMKJktUk8HbTLMAVqekSeKFozZEjbveBatifLEd32z4HYkpaVY",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 5722,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimBet",
+        "Program log: AnchorError caused by account: position. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 5572 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:16.880Z",
+      "label": "W-NO: traderC claim_winnings",
+      "signature": "5iWAWQWnngcWVVxwgzndHqWay46EGboCgEySfacE3kZqijupb2BGEkBc1z1oXAM44EegWhNwMDbDcx7MGf3o4QUW",
+      "ok": true,
+      "err": null,
+      "cu": 28551,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:17.285Z",
+      "label": "W-NO: traderC claim_winnings again",
+      "signature": "eU27UUpYyDiBtjLhh8QmQK47NiaCi3YfPwsk91J8zKrRtuQFVnELLEyF5FThzjGQXXrHLP6DeB61WrNgJkEWJWW",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 7055,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6905 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:17.783Z",
+      "label": "W-NO: traderD claim_winnings",
+      "signature": "3BeTEYmBqxjzCEQG62ZQwTpibH83zwXueY7nnky3femWz43P5ok4dMCnGRbqTRQx47Wx6XQht8UMn8Gdaq7XS19p",
+      "ok": true,
+      "err": null,
+      "cu": 34920,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:18.099Z",
+      "label": "W-NO: traderD claim_winnings again",
+      "signature": "V83WEjctgQdvZq7gSk9k33tkdSEg3nFAcngrofEtP9FSqo2dapzq1Z2XtByh6KbXDqwh1txxwbgBZ8x4AvDRJnJ",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 3012
+          }
+        ]
+      },
+      "cu": 7055,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":3012}]} | Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError caused by account: user_yes. Error Code: AccountNotInitialized. Error Number: 3012. Error Message: The program expected this account to be already initialized.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 6905 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0xbc4"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:18.508Z",
+      "label": "declare failure on resolved world",
+      "signature": "WC2pZbetRykRi352CpiwtYTrEFouDjeH5eTvrkGqvJKcQRWHRRNTCr1w1ytLEPjcFV53f6yqRLg5TtLhi86b9an",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6016
+          }
+        ]
+      },
+      "cu": 5685,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:194. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: DeclareLivenessFailure",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:194. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5535 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:18.983Z",
+      "label": "W-VOID: declare_liveness_failure",
+      "signature": "2ERNWaGzwzBQakqhUT47MkDp6XnNsZGGMmAfMii1vsfdGiLaS4mC6ocFK4QJ9Yo1gnevJQUh8a8KMfPruEAxW3T9",
+      "ok": true,
+      "err": null,
+      "cu": 9261,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:09:19.317Z",
+      "label": "reveal tick3 after liveness failure",
+      "signature": "WW27w9FqpfxyJqHsZ2TLF9zYJimfjiHfvUs4jWvo9PY3ibJY8jifEu9pYDebai5HRby7o3DVfPXHRfkRkVN3CGr",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6009
+          }
+        ]
+      },
+      "cu": 5944,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6009}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:119. Error Code: WorldFrozen. Error Number: 6009. Error Message: World is frozen after a liveness failure. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1779",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: RevealTick",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:119. Error Code: WorldFrozen. Error Number: 6009. Error Message: World is frozen after a liveness failure.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 5794 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1779"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:19.784Z",
+      "label": "resolve after liveness failure",
+      "signature": "5UKvQUdLFZkswmtMC1wd3fe5nBjbAEGJs2dUSvQiyqdjmeSeC22skzWoEeqHYvz1aWYbGe3gMvfLrRw84YxoCsDQ",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6016
+          }
+        ]
+      },
+      "cu": 8421,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6016}]} | Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state. | Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 invoke [1]",
+        "Program log: Instruction: ResolveEvent",
+        "Program log: AnchorError thrown in programs/worldkeepers/src/lib.rs:151. Error Code: NotResolvable. Error Number: 6016. Error Message: Event not in a resolvable state.",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 consumed 8271 of 1399850 compute units",
+        "Program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 failed: custom program error: 0x1780"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:09:20.138Z",
+      "label": "pm-AMM void during grace",
+      "signature": "3DiXxfmrbkzWZDeoPAUsFs3TVbvLmVePUfCr9TurQtirRpJaMfqUU56QGZSbNXHCESSJc2aWf8WCZZVtrGL9kon2",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6054
+          }
+        ]
+      },
+      "cu": 16040,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6054}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/void_bet_vault.rs:64. Error Code: VoidTooEarly. Error Number: 6054. Error Message: Void grace period has not elapsed yet. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x17a6",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: VoidBetVault",
+        "Program log: AnchorError thrown in programs/pm_amm/src/instructions/bet/void_bet_vault.rs:64. Error Code: VoidTooEarly. Error Number: 6054. Error Message: Void grace period has not elapsed yet.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 15890 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x17a6"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:14:10.679Z",
+      "label": "W-VOID: void_bet_vault (permissionless)",
+      "signature": "2ZDJuFxixVPgJydZAzbF8TC8XJVUMKkUV5wM2nCCnuc37SQYMsx48AYZ6B8gP4boskaPdsPj1kDjQUy2cfNEgXyT",
+      "ok": true,
+      "err": null,
+      "cu": 30484,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:14:11.040Z",
+      "label": "W-VOID: playerA claim_bet (refund)",
+      "signature": "4mPt3L4qL7Mm44tDQneLeNAK8x5EEixL4kegNU2NRDkvEuuX7jCdHePSd5CS5kie7qdtLoFAoKxs961Jiy2nfwRT",
+      "ok": true,
+      "err": null,
+      "cu": 23819,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:14:11.480Z",
+      "label": "W-VOID: playerB claim_bet (refund)",
+      "signature": "wsCgGH8UxFQZNpdGHQA3byQqyEffKPfzNLqKKjQsjgBbqYKmN3gZqQaRMyStmTpj2S4PsSxRk3pBaV2i1n6HndQ",
+      "ok": true,
+      "err": null,
+      "cu": 23621,
+      "errText": null
+    },
+    {
+      "at": "2026-12-07T01:14:11.880Z",
+      "label": "W-VOID: traderC claim_winnings after void",
+      "signature": "5zEJF4tYa8PBPyYqhaxsAvJxnTxdK1zW7svDdux8sWkWGhxHHrid57jEXtMdSQqaqPirvXv7bPfe6zDekNQtJVYR",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6001
+          }
+        ]
+      },
+      "cu": 12904,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolved. Error Number: 6001. Error Message: Market not yet resolved. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1771",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolved. Error Number: 6001. Error Message: Market not yet resolved.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 12754 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1771"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:14:12.263Z",
+      "label": "W-VOID: traderD claim_winnings after void",
+      "signature": "3ToN484maVevxtxUbz9vS4NZ2BQwp6FwpLF6pPmeTE94jT2HDVxecAzGB5snnksZbMXR8kJH1HpsbKbADNRPVM6U",
+      "ok": false,
+      "err": {
+        "InstructionError": [
+          1,
+          {
+            "Custom": 6001
+          }
+        ]
+      },
+      "cu": 12935,
+      "errText": "{\"InstructionError\":[1,{\"Custom\":6001}]} | Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolved. Error Number: 6001. Error Message: Market not yet resolved. | Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1771",
+      "logs": [
+        "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+        "Program ComputeBudget111111111111111111111111111111 success",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y invoke [1]",
+        "Program log: Instruction: ClaimWinnings",
+        "Program log: AnchorError thrown in programs/pm_amm/src/instructions/claim_winnings.rs:66. Error Code: MarketNotResolved. Error Number: 6001. Error Message: Market not yet resolved.",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y consumed 12785 of 1399850 compute units",
+        "Program GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y failed: custom program error: 0x1771"
+      ]
+    },
+    {
+      "at": "2026-12-07T01:14:12.313Z",
+      "label": "final balances",
+      "snapshotBeforeResolve": {
+        "supply": "5000000000",
+        "total": "5000000000",
+        "rows": [
+          {
+            "account": "e9kQkBapPkxcrMGmaAepxQjMZpiP23zV8gP3pXVsPbt",
+            "owner": "4VZPuyBbtQ776CANR9MmdFgruePmBZb6wGsES4vca4dR",
+            "label": null,
+            "amount": "880000000"
+          },
+          {
+            "account": "42HJ3HYSQcgzgDxSegWGV7ZAjjUAobgCmrcc1TNiYbYE",
+            "owner": "GuobwcS2dbULKtss4EBmGFbQRJ1664txaZprcK5adTaL",
+            "label": null,
+            "amount": "59800000"
+          },
+          {
+            "account": "4vRqUBK7oZ5qE6J5ANfFVHDp5DeTBuVtFGuvVYRgKwRu",
+            "owner": "4Y7zuQKmxcGDqUC42pbUtYmz1a2tfESAe2xfTETVyjx4",
+            "label": null,
+            "amount": "820000000"
+          },
+          {
+            "account": "66vnihdyELnL5v7oFp3eyspA2b6CUzo4dhDtkKXypWvu",
+            "owner": "3KHVmtPFGJXJxkma2FV94Cxkg6Q9vkStgXXtikTuQNo9",
+            "label": null,
+            "amount": "59800000"
+          },
+          {
+            "account": "6B4nG8p2UKRyKQRj6tUqXDGqmmNHSYVb2rbeDndvKjkC",
+            "owner": "HsYE79ohGrtZjrtKKsrR7spCTuiX2TAByvPHZ1GqwDAy",
+            "label": null,
+            "amount": "50100000"
+          },
+          {
+            "account": "79p3zX5spSXjbcc8FderkLbdTiwUB1jF8RjUuuQWg5zw",
+            "owner": "DApGntHDX27HDSKnc9MHxh67d2GDHJNPocsTrZ2fboXh",
+            "label": null,
+            "amount": "59800000"
+          },
+          {
+            "account": "B8vkFh1REe9ZA8BAXpUuVAAcjW9Zm8iijREhAAHV6nNE",
+            "owner": "5LYXcPCj7WbXN2rYTE66juqWUiSBqtYU6RQMLkg7Aj9c",
+            "label": null,
+            "amount": "50100000"
+          },
+          {
+            "account": "BnGEXXgycWf23Zb8F28BE9cFYzxNgfeZtbNwHZPFyzHk",
+            "owner": "2pnpU23X86fPh6coVMwdCqHj2d3xkQsZSkW1VhXRaL6u",
+            "label": null,
+            "amount": "985000000"
+          },
+          {
+            "account": "Caw2gu5ULLeqhixoRGbFQDWkVoBWpRXP1CMuAeLQSvRy",
+            "owner": "2aY8XzCeiELkLCLeK5V8U1A9q9H8gkVpZEyAVMYDJ1xX",
+            "label": null,
+            "amount": "50100000"
+          },
+          {
+            "account": "ETMNxWraAosVg3XW6L2Re3MDjdJQ5gfkVTuVfxXRTwc8",
+            "owner": "57HBjHVnaQDUnzEdJpoop6xStW3QRhzUSVxmXNb5UXFW",
+            "label": null,
+            "amount": "1000000000"
+          },
+          {
+            "account": "EvQbRB29NrXxzgW47f9i3cZLEwXJkF4cqYjdjcNn7iQ2",
+            "owner": "4qXyczAr5DuBVaHUwmZT5Xt6hgQ6RwqBYcFGtrv8QEph",
+            "label": null,
+            "amount": "300000"
+          },
+          {
+            "account": "FYHjR7rfMCrhZ38d74o3TiWBpPCVXoTViKgsxuySF1kq",
+            "owner": "HpyL9WSwQe9WGPCq8Ue12D4rQ6jAvroEhVeQ6ZQc6a7W",
+            "label": null,
+            "amount": "0"
+          },
+          {
+            "account": "GZAWvFAZHL1RRuGrsTUZQSpSLnvu5gedMdh2DRkPXGLa",
+            "owner": "4LYL32HzLqg7aHkAXJFgmLAzpWugVE9vLussgy5JxSVm",
+            "label": null,
+            "amount": "985000000"
+          }
+        ]
+      },
+      "snapshotFinal": {
+        "supply": "5000000000",
+        "total": "5000000000",
+        "rows": [
+          {
+            "account": "e9kQkBapPkxcrMGmaAepxQjMZpiP23zV8gP3pXVsPbt",
+            "owner": "4VZPuyBbtQ776CANR9MmdFgruePmBZb6wGsES4vca4dR",
+            "label": "playerB",
+            "amount": "1016402610"
+          },
+          {
+            "account": "42HJ3HYSQcgzgDxSegWGV7ZAjjUAobgCmrcc1TNiYbYE",
+            "owner": "GuobwcS2dbULKtss4EBmGFbQRJ1664txaZprcK5adTaL",
+            "label": "W-NO market vault",
+            "amount": "1"
+          },
+          {
+            "account": "4vRqUBK7oZ5qE6J5ANfFVHDp5DeTBuVtFGuvVYRgKwRu",
+            "owner": "4Y7zuQKmxcGDqUC42pbUtYmz1a2tfESAe2xfTETVyjx4",
+            "label": "playerA",
+            "amount": "980409694"
+          },
+          {
+            "account": "66vnihdyELnL5v7oFp3eyspA2b6CUzo4dhDtkKXypWvu",
+            "owner": "3KHVmtPFGJXJxkma2FV94Cxkg6Q9vkStgXXtikTuQNo9",
+            "label": "W-VOID market vault",
+            "amount": "12468785"
+          },
+          {
+            "account": "6B4nG8p2UKRyKQRj6tUqXDGqmmNHSYVb2rbeDndvKjkC",
+            "owner": "HsYE79ohGrtZjrtKKsrR7spCTuiX2TAByvPHZ1GqwDAy",
+            "label": "W-VOID bet vault (owner)",
+            "amount": "0"
+          },
+          {
+            "account": "79p3zX5spSXjbcc8FderkLbdTiwUB1jF8RjUuuQWg5zw",
+            "owner": "DApGntHDX27HDSKnc9MHxh67d2GDHJNPocsTrZ2fboXh",
+            "label": "W-YES market vault",
+            "amount": "2"
+          },
+          {
+            "account": "B8vkFh1REe9ZA8BAXpUuVAAcjW9Zm8iijREhAAHV6nNE",
+            "owner": "5LYXcPCj7WbXN2rYTE66juqWUiSBqtYU6RQMLkg7Aj9c",
+            "label": "W-NO bet vault (owner)",
+            "amount": "0"
+          },
+          {
+            "account": "BnGEXXgycWf23Zb8F28BE9cFYzxNgfeZtbNwHZPFyzHk",
+            "owner": "2pnpU23X86fPh6coVMwdCqHj2d3xkQsZSkW1VhXRaL6u",
+            "label": "traderC",
+            "amount": "992949033"
+          },
+          {
+            "account": "Caw2gu5ULLeqhixoRGbFQDWkVoBWpRXP1CMuAeLQSvRy",
+            "owner": "2aY8XzCeiELkLCLeK5V8U1A9q9H8gkVpZEyAVMYDJ1xX",
+            "label": "W-YES bet vault (owner)",
+            "amount": "0"
+          },
+          {
+            "account": "ETMNxWraAosVg3XW6L2Re3MDjdJQ5gfkVTuVfxXRTwc8",
+            "owner": "57HBjHVnaQDUnzEdJpoop6xStW3QRhzUSVxmXNb5UXFW",
+            "label": "author",
+            "amount": "1000000000"
+          },
+          {
+            "account": "EvQbRB29NrXxzgW47f9i3cZLEwXJkF4cqYjdjcNn7iQ2",
+            "owner": "4qXyczAr5DuBVaHUwmZT5Xt6hgQ6RwqBYcFGtrv8QEph",
+            "label": "protocol DAO fee ATA",
+            "amount": "300000"
+          },
+          {
+            "account": "FYHjR7rfMCrhZ38d74o3TiWBpPCVXoTViKgsxuySF1kq",
+            "owner": "HpyL9WSwQe9WGPCq8Ue12D4rQ6jAvroEhVeQ6ZQc6a7W",
+            "label": null,
+            "amount": "0"
+          },
+          {
+            "account": "GZAWvFAZHL1RRuGrsTUZQSpSLnvu5gedMdh2DRkPXGLa",
+            "owner": "4LYL32HzLqg7aHkAXJFgmLAzpWugVE9vLussgy5JxSVm",
+            "label": "traderD",
+            "amount": "997469875"
+          }
+        ]
+      }
+    }
+  ]
+}

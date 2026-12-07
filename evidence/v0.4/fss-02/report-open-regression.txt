@@ -1,0 +1,15 @@
+Report-table regression (scripts/regress-report-open.js), 2026-12-07
+Season: full heat-wave season played through the browser by scripts/playtest.js (automated, not a human)
+on a fresh server against the main local validator. Outcome: insurance 25 -> 50.00, hedge 15 -> 30.83,
+28.46 credits left, 0 page errors (browser-season-playtest-console.log, browser-season-heatwave-run-2026-12-07T16-14-45.json).
+
+Test: open the five-strategy <details class="ref">, then sample once per second for 8 s while the page
+polls every 1.5 s; a MutationObserver counts report re-renders.
+
+Current app.js (5f4cd5f):
+{"override":null,"waitedSecs":8,"reportRerenders":5,"openAtEverySample":true,"samples":"11111111","pageErrors":[]}  -> PASS (exit 0)
+
+Pre-fix app.js (25eec59), served in place of the current one, same season:
+{"override":"app-prefix.js","waitedSecs":8,"reportRerenders":6,"openAtEverySample":false,"samples":"00000000","pageErrors":[]}  -> FAIL (exit 1), as expected
+
+The test detects the bug and the fix removes it.

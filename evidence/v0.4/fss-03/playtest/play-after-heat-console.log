@@ -1,0 +1,13 @@
+start season
+insurance yes 25 -> Insurance committed.
+hedge long 40/15 -> Hedge opened.
+build 3 -> Built.
+after day 2 [ 0.6, 0.8 ] grid 0.95 -> build 1
+build 1 after day 2 -> Built.
+close hedge -> Hedge closed.
+bring credits home -> Credits brought home.
+build refused after season: true
+pay repairs and close -> Season settled on-chain.
+{"scenario":"heatwave","event":{"outcome":"YES","refunded":false,"noMarket":false,"deadlineDay":5},"treasury":{"available":28.455629,"eventStake":25,"eventSide":"YES","eventState":2,"eventProceeds":49.999999,"perpCollateral":15,"perpProceeds":30.83063,"infraSpent":40.5},"units":4,"repairsWithoutUnits":160.625,"report":{"blackoutTicks":"1","repairCost":"71875000","repairPaid":"71875000","survived":true,"available":"28455629"}}
+errors: []
+exit 0

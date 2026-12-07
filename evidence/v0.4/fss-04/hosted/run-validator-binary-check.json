@@ -1,0 +1,6 @@
+{
+ "check": "program 2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2 dumped from the validator started by deploy/run-validator.sh",
+ "dumpedSha256": "8a1fc5c46e2c7335e7cfb4f2877c164b482fbf54631b3e979f8807790d9df599",
+ "committed": "evidence/v0.4/binaries/worldkeepers-v0.4-8a1fc5c4.so",
+ "identical": true
+}
