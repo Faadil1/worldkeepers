@@ -44,7 +44,7 @@ See `docs/ARCHITECTURE.md`. In short:
 | The pm-AMM primitive works on the fixture binary (resolve YES/NO, void, claims) | Script A 39/39 checks, `evidence/v0.4/predict-script-a/` |
 | The session treasury credits only measured, settled flows; units serve only later days; repairs execute | Script S 31/31, `evidence/v0.4/session-script-s/` |
 | Both primitives work on one world with five sessions; the five strategies compare as in the report | Script I 42/42, `evidence/v0.4/integrated-script-i/` |
-| A human can play a full season in the browser, on desktop and phone, with honest numbers | Playtests and screenshots, `evidence/v0.4/VERIFICATION.md`, `evidence/v0.4/screens-final/` |
+| A full season plays through the browser UI on desktop and phone, with honest numbers (automated browser playtests, not human testers) | Playtests and screenshots, `evidence/v0.4/VERIFICATION.md`, `evidence/v0.4/screens-final/` |
 | The verified program binary | sha256 `8a1fc5c4…df599`, `evidence/v0.4/binaries/` |
 
 All accounts are scripted test identities on a local validator. Nothing here is user traction.

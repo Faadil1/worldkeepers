@@ -42,15 +42,15 @@ commit window, and the player's stake was stranded. Fixes:
 | Script A (PREDICT primitive, unchanged, rerun on the V0.4 binary) | 39/39 | `predict-script-a/` |
 | Script S (session treasury, per-tick service, repairs, never-launch refund) | 31/31 | `session-script-s/` |
 | Script I (both primitives, one world, five sessions) | 42/42 | `integrated-script-i/` |
-| Browser playtest, mild scenario | season completed through the UI: no blackouts, YES stake lost, long lost as the index fell | `playtest/ui-season-mild-…`, `screens/mild-report.png` |
-| Browser playtest, heat-wave scenario | 4 units (3 planned + 1 after tick 2); tick 3 short 0.25 GW, repair 71.875 paid in full from event (50.00) and perp (30.83) proceeds | `playtest/ui-season-heatwave-…`, `screens/heatwave-*.png` |
+| First browser playtests (V0.4 UI before the product pass) | mild and heat-wave seasons completed | `playtest/ui-season-*` |
+| Product-pass playtests (current UI) | heat wave, mild, refund path, uncredited-profit render | see `VERIFICATION.md` |
 
-The screenshots predate two display fixes. In `mild-report.png` the verdict reads "NaN": the
-report's keys were not normalized. In `heatwave-*.png` the blackout bar's repair is labelled in
-token atoms (−71875000) instead of tokens (−71.88). The chain data and the ledger were correct
-in both. Both labels are fixed in `app/`.
+The first playtests' screenshots were removed: they predate the display fixes and the current
+UI, and must not be used as proof. Current, verified frames are in `screens-final/`.
 
 Bugs found by the playtests and fixed in V0.4:
+- report keys not normalized (verdict read "NaN"), and blackout repairs labelled in token atoms;
+- the "pay repairs" button called itself instead of the action (found by the product-pass playtest);
 - the event market launch window (above);
 - the keeper loop stopped for good on one failed round. It now retries, makes reveals
   idempotent, and tracks a portfolio only after it is initialized;

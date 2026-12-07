@@ -24,8 +24,14 @@ simulated or sped up inside a shot. The last beat shows recorded test evidence, 
 | 10 | 1:52–2:00 | Report's "five reference strategies" table, labelled *integrated test, scripted players* | "In our integrated test, five scripted cities had the same grid and the same blackout. Only the one that used both tools repaired everything." |
 
 ## Shots to capture (from the actual product)
-`evidence/v0.4/screens-final/` holds verified still frames for beats 1–3, 5, 8 and 9–10. They
-come from the clean-checkout run; see `evidence/v0.4/VERIFICATION.md`. The video recording
+`evidence/v0.4/screens-final/` holds verified still frames from the clean-checkout heat-wave run:
+- `1-plan`: beats 1–2;
+- `2-planned`: beat 3;
+- `3-season`: beats 4–5;
+- `4-settle`: beats 6–8;
+- `5-report`: beats 9–10.
+
+See `evidence/v0.4/VERIFICATION.md`. The video recording
 itself still has to be made. See the blockers in `docs/SUBMISSION.md`.
 
 ## Disclosure text (end card)

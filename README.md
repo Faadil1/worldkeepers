@@ -1,44 +1,54 @@
-# Worldkeepers — V0.4 localnet prototype
+# Worldkeepers
 
-A playable strategic world in which a city must keep its lights on through a season. One
-canonical world state (Merkle-committed ticks, revealed in order) drives:
+**Keep a city's lights on through a season you cannot see ahead.**
 
-- **Conditional event protection**: a pm-AMM (PREDICT) Bet Vault v2 that only the world's
-  resolver PDA can resolve, from the world's own revealed demand predicate.
-- **Continuous exposure**: a Percolator perpetual whose mark only the world's oracle PDA can
-  push, and only from the latest verified tick index. The human oracle and asset-admin roles
-  are handed over and burned at bind time.
-- **Consequences**: each player's session treasury funds both legs from one budget. It credits
-  only measured, settled token deltas, and buys grid capacity priced in the same world index.
-  A grid unit serves only the ticks revealed **after** it is built. Every tick whose demand
-  exceeds the capacity in service is a blackout, and its repair bill (priced in that tick's
-  index) is charged to the treasury on-chain by `settle_city`. Grid units prevent damage,
-  event protection pays a fixed amount for a discrete event, and a long index position hedges
-  what building and repairs cost.
+Halden needs power for eight days. One of three possible seasons (mild, an early heat wave or a
+late surge) is sealed on-chain before you act, and its days are revealed one at a time. You have
+100 credits and three tools, each with its own job:
 
-Everything here runs on a local validator with disposable keys. All accounts in the proofs are
-scripted test identities, **not users**. No devnet or mainnet transactions are made.
+| Tool | What it does | On-chain |
+|---|---|---|
+| **Grid** | Prevents blackouts, but only from the day after you build | session treasury buys capacity priced in the world index |
+| **Insurance** | Pays out if a heat wave arrives by day 5; the payout funds repairs | a pm-AMM (PREDICT) bet vault that only the world can resolve, from its own revealed days |
+| **Price hedge** | Gains when energy and materials prices rise, offsetting what building and repairs cost | a Percolator perpetual whose mark only the world can move, to its latest verified index |
+
+Every day whose demand exceeds the grid in service is a blackout. Closing the season charges
+the repair bill to your treasury on-chain. If the treasury cannot pay, the city stays dark.
+The season report shows what each decision did.
+
+V0.4 is a **local prototype**: it runs on a local Solana validator with test tokens and disposable
+keys. The market maker, the underwriter and the keeper are scripted accounts, **not users**.
+No devnet or mainnet transaction has been made.
+
+- How it works: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Submission pack (evidence, limits, licensing): [`docs/SUBMISSION.md`](docs/SUBMISSION.md)
+- Demo storyboard: [`docs/DEMO_STORYBOARD.md`](docs/DEMO_STORYBOARD.md)
+- Devnet readiness (plan only): [`docs/DEVNET_PLAN.md`](docs/DEVNET_PLAN.md)
+- Verification of this build: [`evidence/v0.4/VERIFICATION.md`](evidence/v0.4/VERIFICATION.md)
+
+![Season report after a heat wave](evidence/v0.4/screens-final/5-report-desktop.png)
 
 ## Play a season (local)
+Build once (see "Reproduce" below), then:
 ```bash
-scripts/localnet.sh start          # after the build steps in "Reproduce" below
+scripts/localnet.sh start          # verifies fixture hashes, loads the four programs
 node app/server.js                 # http://127.0.0.1:5180 (binds to localhost only)
 ```
-Open the page and press **New season**. Setup takes about a minute. Then:
+Open the page and press **Start a season**. Setup takes about a minute. The banner at the top
+always says what to do next:
 
-1. **Before the season** (about 3 minutes): commit heat-wave protection (YES or NO), open a long
-   or short on the city index, and build grid units ahead of the heat.
-2. **During the season**: eight ticks are revealed, one every 30 seconds. Each verified tick
-   moves the perp mark. Units you build serve from the next tick on. The chart shows demand
-   against the capacity you had in service, and the repairs each blackout will cost.
-3. **After the last tick**: the world resolves the event market from its own ticks. Close your
-   perp, collect it to the treasury, then **close the season**: repairs are paid on-chain, and
-   a city whose treasury cannot cover them stays dark.
+1. **Plan** (about 3 minutes): insure against the heat wave or bet against it, open a price
+   hedge, and build grid units.
+2. **Season**: one day is revealed every 30 seconds. The forecast rules out seasons that no
+   longer fit. Units you build now protect from the next day.
+3. **Settle**: the world settles the insurance from its own days. Close your hedge, bring its
+   credits home, then pay repairs to close the season.
+4. **Report**: the outcome of each tool, the sealed season revealed, and five reference
+   strategies from the integrated test.
 
-The scenario (heat wave, mild or late surge) is chosen at random and stays hidden until the
-report. The market maker, the underwriter that takes the other side of your protection, and
-the keeper are scripted accounts. The server holds a disposable localnet key for you.
-`WK_TICK_SECS` changes the tick length.
+The season is random. For testing, `WK_SCENARIO=heatwave|mild|lateSurge` fixes it, and
+`WK_TICK_SECS` changes the day length. `node scripts/playtest.js <outDir>` plays a whole season
+through the browser and captures desktop and phone screenshots.
 
 ## Layout
 | Path | What |
@@ -69,7 +79,7 @@ the keeper are scripted accounts. The server holds a disposable localnet key for
 ## Reproduce (Linux or WSL2 Debian; toolchain under `$WK_ROOT/toolchain`)
 ```bash
 . scripts/env.sh
-scripts/build-sbf.sh programs/worldkeepers && anchor idl build -p worldkeepers -o target/idl/worldkeepers.json
+scripts/build-sbf.sh programs/worldkeepers && mkdir -p target/idl && anchor idl build -p worldkeepers -o target/idl/worldkeepers.json
 (cd proofs && npm ci) && (cd proofs/perp && cargo build --release)
 scripts/localnet.sh start                       # verifies fixture hashes, loads all four programs
 (cd proofs && node predict/script-a.js)         # ~13 min (waits for pm-AMM market and void clocks)
