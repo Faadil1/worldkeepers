@@ -3,7 +3,7 @@
 **Baseline:** `009fb8b`. **Result commit:** the commit that adds this file on branch `v0.4`
 (`git log -- evidence/v0.4/FSS-04_RECEIPT.md`).
 
-**Unchanged:**
+**Unchanged in sections 1–5** (section 6 changes how `app/season.js` and the proofs load the IDL):
 - `programs/`, `fixtures/`, `proofs/`, `Anchor.toml` and `app/season.js`;
 - protocol IDs, economic rules, hosted-mode isolation, invites, CSRF, rate limits, expiry and
   the localnet-only guards.
@@ -97,3 +97,60 @@ report code, programs or proofs. The FSS-03 results (table stays open; A/S/I 112
    - merging PR #1;
    - the submission.
 6. **Human playtests:** 0 completed.
+
+## 6. Deployment blocker correction: committed IDL, Rust 1.99.0 (2026-12-07)
+**Reported from the OptiPlex:**
+- The host check passed. Agave 3.0.14, Node.js and the npm dependencies are installed.
+- `wk_perp_tool` compiles with Rust 1.99.0 and `--locked`. Rust 1.100.1 fails, because of
+  `solana-client` 1.18.26 (never-type inference).
+- The blocker: `app/season.js` read `target/idl/worldkeepers.json`. `target/` is not committed,
+  and producing that file would need Anchor on the host.
+
+**The IDL.** It is committed as `evidence/v0.4/binaries/worldkeepers-v0.4-idl-ff7333f2.json`,
+with its line in `SHA256SUMS`.
+- Checksum: sha256 `ff7333f2993e0bc87c1f38e0ea58b5193ef06ffd65801fdbe26b6cc19447cdb3`,
+  58,306 bytes, 20 instructions, 2 accounts, 31 errors. Its address is
+  `2n68r4p2UG5bLw983rSWdYd6ChgHavccN3VKekhJreM2`.
+- **Recovered:** it was written by the same build that produced the verified
+  `worldkeepers-v0.4-8a1fc5c4.so`.
+- **Regenerated independently:** `anchor idl build -p worldkeepers` in a clean git worktree
+  of `78ad16e` gave a **byte-identical** file.
+- **Checked against the binary:**
+  - all 31 error messages and both account discriminators appear in the verified `.so`;
+  - instruction discriminators are compiled into comparisons, so they are not found as raw
+    bytes (0/20). That is expected and proves nothing either way;
+  - the behavioural check is the season below.
+  - Details: `fss-04/idl/idl-provenance.json`.
+
+**Loading it without Anchor:**
+- `proofs/lib/common.js` gains `loadIdl()`. It reads the committed IDL and refuses it if the
+  SHA-256 does not match.
+- `app/season.js` and proof scripts A, S and I use it. They no longer read `target/`.
+- `WK_IDL=<path>` overrides it for local development builds, without the checksum check.
+- `deploy/run-validator.sh` already runs `sha256sum -c` on `SHA256SUMS`, so it now verifies the
+  IDL too.
+- **Unchanged:** `programs/`, the program binary, protocol IDs, economic rules and the hosted
+  mode.
+
+**Validated in a clean clone** (`ae163dd`, no `target/` directory, Anchor not on `PATH` for the
+server):
+- `cargo +1.99.0 build --release --locked` in `proofs/perp/`: exit 0.
+- `npm ci` in `proofs/`: exit 0.
+- `deploy/run-validator.sh`:
+  - fixture hashes OK;
+  - `worldkeepers-v0.4-8a1fc5c4.so: OK`, `worldkeepers-v0.4-idl-ff7333f2.json: OK`.
+- `node app/server.js`, then a **full browser heat-wave season** with `scripts/playtest.js`:
+  - insurance, hedge, three builds before the season and one after day 2, hedge closed, credits
+    brought home;
+  - a build after the season was refused, as designed;
+  - **settled on-chain**: repairs 71.875 of 71.875 paid, survived, 28.456111 credits left;
+  - **page errors: none** (`errors: []`).
+- Evidence: `fss-04/idl/clean-season/`.
+- `scripts/hosted-check.js` against the same clean deployment: **41/41 passed** (`fss-04/idl/clean-season/hosted-check.json`).
+
+**Rust.** Rust 1.99.0 is documented as the compatible host toolchain in `docs/DEPLOYMENT.md`,
+the README and `deploy/host-check.sh`. That script now also reports whether 1.99.0 is installed.
+
+**Still not deployed.** No external URL has been verified. Nothing was deployed to devnet or
+mainnet, nothing was spent and nothing was merged.
+
