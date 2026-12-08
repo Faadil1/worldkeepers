@@ -69,11 +69,10 @@ function saveRegistry() {
 }
 const active = () => [...seasons.values()].filter(s => !["reported", "failed"].includes(s.phase)).length;
 function newSeason(owner) {
-  const opts = { tickSecs: Number(process.env.WK_TICK_SECS || 30) };
-  // FSS-05 timing experiment switches (testing only; defaults keep the V0.4 timing).
-  if (process.env.WK_PRESEASON_SECS) opts.preSeasonSecs = Number(process.env.WK_PRESEASON_SECS);
-  if (process.env.WK_ALIGN_MARKET === "1") opts.alignMarket = true;
-  if (process.env.WK_LAUNCH_SLACK_SECS) opts.launchSlackSecs = Number(process.env.WK_LAUNCH_SLACK_SECS);
+  // FSS-05 timing (owner-approved, measured in design/fss-05/TIMING_FEASIBILITY.md): 80 s pre-season, 40 s days,
+  // the event market ends with day 8, 30 s launch slack. Environment overrides are for testing.
+  const opts = { tickSecs: Number(process.env.WK_TICK_SECS || 40), preSeasonSecs: Number(process.env.WK_PRESEASON_SECS || 80),
+    alignMarket: process.env.WK_ALIGN_MARKET !== "0", launchSlackSecs: Number(process.env.WK_LAUNCH_SLACK_SECS || 30) };
   if (!HOSTED) opts.scenario = process.env.WK_SCENARIO || undefined; // testing only, local mode
   const s = new Season(opts); s.startedAt = new Date().toISOString(); seasons.set(owner, s); delete interrupted[owner];
   s.setup().then(() => { saveRegistry(); s.run(); }).catch(e => { s.error = String(e.stack || e); s.phase = "failed"; log(`season ${owner} setup failed:`, s.error.split("\n")[0]); saveRegistry(); });
@@ -169,7 +168,7 @@ async function handler(req, res) {
       }
       if (p === "/api/new" && req.method === "POST") {
         if (season && !["reported", "failed"].includes(season.phase)) return send(409, { error: "Your season is still in progress." });
-        if (active() >= MAX_SEASONS) return send(503, { error: "Another tester is playing a season right now. Try again in about 10 minutes." });
+        if (active() >= MAX_SEASONS) return send(503, { error: "Another tester is playing a season right now. Try again in about 8 minutes." });
         newSeason(owner); log(`season started: ${owner}`); return send(200, { ok: true });
       }
       if (p === "/api/action" && req.method === "POST") {
@@ -178,7 +177,9 @@ async function handler(req, res) {
         if (!a) return send(400, { error: "Unknown action." });
         if (!season || ["setup", "failed"].includes(season.phase)) return send(409, { error: "There is no season to act on." });
         const ok = a.v(b); if (ok !== true) return send(400, { error: ok });
-        try { await a.run(season, b); saveRegistry(); return send(200, { ok: true }); } catch (e) { log(`action ${b.type} by ${owner} refused:`, String(e.message || e).split("\n")[0].slice(0, 300)); return send(422, { error: safeError(e) }); }
+        // The reply lists the transactions this action landed, so the player sees each one with its signature.
+        const t0 = Date.now();
+        try { await a.run(season, b); saveRegistry(); return send(200, { ok: true, txs: season.log.filter(e => e.t >= t0 && e.sig).map(e => ({ text: e.text, sig: e.sig })) }); } catch (e) { log(`action ${b.type} by ${owner} refused:`, String(e.message || e).split("\n")[0].slice(0, 300)); return send(422, { error: safeError(e) }); }
       }
       return send(404, { error: "Not found." });
     }
