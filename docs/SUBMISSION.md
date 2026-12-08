@@ -2,6 +2,16 @@
 
 Solana Perps and Prediction Markets Hackathon · PREDICT Spark bounty · deadline 2026-12-08, 4 PM ET
 
+## Public demo and current release
+
+**[Play Worldkeepers — no account, invitation or wallet](https://worldkeepers.pages.dev/)** · [Practice](https://worldkeepers.pages.dev/practice.html) · [Recorded Replay](https://worldkeepers.pages.dev/replay.html)
+
+**Current source:** [FSS-09 public candidate](https://github.com/Faadil1/worldkeepers/tree/fss-09-public), deployed application baseline `5f6515e`.
+
+Published on December 8, 2026: Cloudflare Pages is public at https://worldkeepers.pages.dev/. The owner launched the anonymous Live World on an OptiPlex through Cloudflare Quick Tunnel after the host gate passed (76/76 guest checks, 43/43 invite-only checks; browser checks performed separately in development). The owner's screenshot confirms the Live World link is enabled on Pages. A full independent external-network season and real-device validation remain pending. The initial live window expires December 11, 2026 at 15:53 UTC; the tunnel can change or go offline. Use the stable Pages URL, not the temporary tunnel, as the submission link.
+
+Development: 86/86 guest checks, 43/43 hosted checks, 31/31 static checks with and without a live link, a full guest season with exact vault reconciliation and zero hidden-state audit findings. Host: 76/76 guest checks (browser section skipped locally), 43/43 hosted checks. See [FSS-09 receipt](../evidence/fss-09/FSS-09_RECEIPT.md) and [runbook](PUBLIC_DEMO.md). No devnet or mainnet; no real funds. No independently validated user adoption.
+
 ## Title and tagline
 **Worldkeepers: playable risk intelligence.**
 *Keep a city's lights on through a season you cannot see ahead.*
@@ -61,10 +71,7 @@ consequences are executed rather than narrated.
 
 **Hypothesis, not evidence.** We believe a game that makes the consequences of a bad hedge
 visible will teach risk instruments better than an explainer, and that seasons played in
-shared worlds can give one-off event markets real counterparties. **This is untested.** No
-human has completed a playtest yet (0 completed; protocol ready in
-[`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md)). There are no users. The first test of the
-hypothesis is the two-person playtest, then a shared-world pilot on devnet.
+shared worlds can give one-off event markets real counterparties. **This is untested.** Two owner playtests on FSS-05 and FSS-06 informed the subsequent releases. No independent FSS-09 human playtest or adoption evidence has been collected yet. The next step is an external playtest ([`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md)); any future devnet pilot requires separate authorization.
 
 ## Why Solana is structurally necessary
 These are properties the design relies on, not branding:
@@ -141,14 +148,15 @@ It separates what we verified (script A, 39/39) from what the pm-AMM docs state.
   - captions, the pointer and the highlight ring were added;
   - the five-strategy table comes from a scripted test.
 
-## Three strongest screenshots
-All are from the final interface (FSS-04), in `evidence/v0.4/fss-04/screens/`.
-1. `05-blackout-1280-fold.jpg`: a blackout day. The red sky and banner, the repair bill in the
-   HUD, the day strip and the build preview.
-2. `09-reported-1280-fold.jpg`: the season report. The city at the end, the headline result, and
-   what each decision did.
-3. `03-pre-season-390-fold.jpg`: planning on a phone. Treasury, the eight sealed days and the
-   action dock on one screen.
+## Current product screenshots
+
+These are FSS-09 automated-browser captures from the development rehearsal, not independent external playtests.
+
+1. [Public landing, desktop](../evidence/fss-09/static/with-live-link/static-start-1366x768.png)
+2. [Live season, phone](../evidence/fss-09/guest-season/3-season-phone.png)
+3. [Guest season report, desktop](../evidence/fss-09/guest-season/5-report-desktop.png)
+
+The existing demo video and thumbnail are historical FSS-03 footage. A current-version video is still pending.
 
 ## Architecture summary
 See [`ARCHITECTURE.md`](ARCHITECTURE.md).
@@ -161,10 +169,10 @@ See [`ARCHITECTURE.md`](ARCHITECTURE.md).
   renders chain state.
 
 ## Links
-All links point at the `v0.4` branch of the public repository.
+Use FSS-09 for current source and submission. Historical v0.4 evidence and video links are retained.
 | What | Link |
 |---|---|
-| Repository | https://github.com/Faadil1/worldkeepers/tree/v0.4 |
+| Repository (current candidate) | https://github.com/Faadil1/worldkeepers/tree/fss-09-public |
 | Pull request (V0.4, open, not merged) | https://github.com/Faadil1/worldkeepers/pull/1 |
 | Demo video, narrated | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo-narrated.mp4 |
 | Demo video, silent | https://github.com/Faadil1/worldkeepers/blob/v0.4/media/worldkeepers-demo.mp4 |
@@ -178,9 +186,9 @@ All links point at the `v0.4` branch of the public repository.
 | Polish, narration and deployment receipt (FSS-04) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-04_RECEIPT.md |
 | UX audit | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/UX_AUDIT.md |
 | Hosted playtest package (not deployed) | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEPLOYMENT.md |
-| Public demo runbook (FSS-09, branch `fss-09-public`; not deployed) | https://github.com/Faadil1/worldkeepers/blob/fss-09-public/docs/PUBLIC_DEMO.md |
-| Public demo: stable Practice and Replay site | **fill in after Part A of PUBLIC_DEMO.md** (e.g. `https://worldkeepers.pages.dev`) |
-| Public demo: Live World (temporary) | **fill in after Part B**; the quick-tunnel URL changes on every restart |
+| Public demo runbook (FSS-09) | https://github.com/Faadil1/worldkeepers/blob/fss-09-public/docs/PUBLIC_DEMO.md |
+| Public demo: official stable URL | https://worldkeepers.pages.dev/ |
+| Public demo: Live World (temporary) | Open Live World from https://worldkeepers.pages.dev/; availability limited, URL changes on tunnel restart |
 | Demo storyboard and voice-over script | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEMO_STORYBOARD.md |
 
 ## Evidence
@@ -199,17 +207,11 @@ The counts below are from the verified V0.4 runs. Scripts A, S and I were rerun 
 | A full season plays through the browser UI, on desktop and phone, with honest numbers | Automated browser playtests, `evidence/v0.4/VERIFICATION.md` |
 | A clean clone rebuilds the verified binary byte for byte | sha256 `8a1fc5c4…df599`, `evidence/v0.4/VERIFICATION.md` |
 
-There are no users, traction, volume or fees to report. Every account is a scripted test
-identity on a local validator.
+There is no independently validated adoption, trading volume or fees to report. Protocol counterparties remain scripted test identities on a local validator.
 
 ## Limitations
-- **Localnet only.** Worldkeepers is not deployed to devnet or mainnet, and no hosted playtest is
-  live. The FSS-09 public demo ([`PUBLIC_DEMO.md`](PUBLIC_DEMO.md)) is prepared, not published.
-  When it runs:
-  - its Live World is one season at a time on the owner's machine, with no uptime guarantee;
-  - its Practice and Replay site is static. Every transaction so far ran on a local test validator. The hosted-playtest package in
-  [`DEPLOYMENT.md`](DEPLOYMENT.md) also runs a local validator, on the host; see
-  [`DEVNET_PLAN.md`](DEVNET_PLAN.md) for devnet.
+- **Localnet only.** The public web demo is published; transactions run on the team's private local Solana validator, not devnet or mainnet. Live World allows one season at a time, depends on the host and has no uptime guarantee. Independent external validation is pending. Practice, Replay and Learn work without the validator. See [PUBLIC_DEMO.md](PUBLIC_DEMO.md).
+
 - **Single-player against scripts.** One human per local server. The market maker, underwriter
   and keeper are scripted. No wallet integration.
 - **No live trading in the game.** The game's insurance is the committed stake. Live trading
@@ -222,7 +224,7 @@ identity on a local validator.
 - **The hedge is not a matched hedge.** It offsets some or all of what higher prices add,
   depending on its size and timing. In the demo season, prices added about 9.88 to repairs and
   building, and the hedge returned +15.83.
-- **Season length.** A season takes about seven minutes (FSS-05 timing: 80 s planning, 40 s days,
+- **Season length.** A live season takes roughly 7–9 minutes (FSS-05 timing: 80 s planning, 40 s days,
   the event market aligned with day 8).
 - **Three recognisable families.** Seasons now vary within three public families (FSS-05). After two
   days the family is never more than 90 % certain in our measurement; once a peak is seen (usually
@@ -264,13 +266,13 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 ## Final submission checklist
 | Item | Status |
 |---|---|
-| Public repository, V0.4 branch with verification | done (PR #1, awaiting owner approval to merge) |
+| Public repository, FSS-09 candidate with verification | done: `fss-09-public`; historical v0.4 PR #1 remains open, no merge authorized |
 | Title, tagline, short and long descriptions | done (this file) |
 | Main-track positioning; PREDICT bounty explanation | done |
 | Demo video (90–120 s) from the real product, with disclosures | done: `media/worldkeepers-demo.mp4` (121.2 s, FSS-03 interface) |
 | FSS-02 demo and narrated variant | archived unchanged in `media/archive/fss-02/` |
 | Thumbnail from real footage | done: `media/thumbnail.png` |
-| Three screenshots | done (listed above) |
+| Three screenshots | FSS-09 development captures linked above |
 | Architecture, evidence, limitations, vision | done |
 | Source license | **pending co-owner approval**: see [`LICENSE_PROPOSAL.md`](LICENSE_PROPOSAL.md) |
 | Human playtests | **2, both by the owner: FSS-05 (too hard for a first-time player) and FSS-06 (clearer, still read like a financial simulator). FSS-07 responds; FSS-08 adds the responsive and accessibility pass (automated and keyboard checks only, no screen-reader user).** No external tester yet. Protocol ready in [`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md) |
@@ -280,6 +282,6 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Narrated video from the FSS-03 footage | done: `media/worldkeepers-demo-narrated.mp4` (118.6 s). **Owner to listen** |
 | Choose primary video (narrated or silent) | **owner action** |
 | Hosted playtest (HTTPS, invited testers) | **not deployed**: the OptiPlex plan is ready; the machine was not reachable from the build session ([`DEPLOYMENT.md`](DEPLOYMENT.md)) |
-| Public demo for judges (no account) | **prepared, not deployed** ([`PUBLIC_DEMO.md`](PUBLIC_DEMO.md)). Owner steps, in order: (1) publish the static site (Part A, free Cloudflare account); (2) on the OptiPlex, run the security gate and `public-up.sh` (Part B); (3) run the phone-on-cellular checks (B6); (4) only then put both URLs in the form. If (2) or (3) cannot pass in time, submit the static site URL alone and keep the invite-only hosted mode as a labelled secondary option |
-| Share with outside testers (e.g. Benita) | **owner review first** |
+| Public demo for judges (no account) | **Published:** https://worldkeepers.pages.dev/. Host gate passed; Live World linked; independent external validation pending. If unavailable, the static experience remains usable. |
+| Share with outside testers (e.g. Benita) | public link ready; independent playtest pending |
 | Submit on the hackathon platform (form, links, team) | **owner action** |
