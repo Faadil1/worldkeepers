@@ -7,7 +7,21 @@ fallback.
 - No devnet, no mainnet, no real funds, no spending.
 - No protocol, program, timing or settlement-rule change.
 
-**Status: prepared and tested here, NOT DEPLOYED.**
+## Deployment addendum — December 8, 2026
+
+The development receipt below preserves the original FSS-09 test environment and results. Its pre-deployment status statements describe the time of that rehearsal, not the current public release.
+
+- Stable public demo: https://worldkeepers.pages.dev/ (published by the owner; Practice, Learn and Recorded Replay work independently of the live host).
+- Live World: the owner launched public guest mode on the OptiPlex through Cloudflare Quick Tunnel and enabled its link on Pages. The initial window expires December 11, 2026 at 15:53 UTC. The tunnel may change or become unavailable; use the stable Pages URL.
+- Host results supplied by the owner: guest gate 76/76 (browser section skipped on this host; exercised in development), invite-only regression 43/43, healthy Agave 3.0.14 validator, WSL NAT and systemd loopback restrictions configured. No devnet, mainnet or real funds.
+- External AI review (Grok, reported December 8): the reviewer reports reaching Pages, completing two off-chain Practice runs, viewing lessons and Replay, and receiving a healthy guest endpoint response via GET. It did not start a live season or independently rerun the protocol or host checks.
+- Still pending: independent full live season from an external network, real-device checks, and independent human playtest. AI review is not human adoption evidence.
+
+See [current public runbook](../../docs/PUBLIC_DEMO.md) and [submission pack](../../docs/SUBMISSION.md). Historical development results and raw evidence remain unchanged.
+
+## Original development receipt
+
+**Status at development rehearsal: prepared and tested here, not yet deployed.**
 - No public URL exists yet. The stable site and the Live World both need the owner to run
   [`docs/PUBLIC_DEMO.md`](../../docs/PUBLIC_DEMO.md):
   - Part A: the owner's free Cloudflare account;
