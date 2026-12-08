@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept A: Lamplight (the city is the board)</title>
+<style>
+@font-face{font-family:Pub;src:url(fonts/public-sans-latin-400-normal.woff2)}
+@font-face{font-family:Pub;font-weight:700;src:url(fonts/public-sans-latin-700-normal.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+:root{--ground:#e7e1d2;--road:#fbf8f1;--ink:#1f2227;--lamp:#e3a52a;--dark:#4a4d55;--water:#b8cdd3;--ins:#2f6f8f;--hedge:#7a4fa0;--grid:#1f2227;--muted:#6d6a62}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ground);color:var(--ink);font:16px/1.35 Pub,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.app{position:relative;height:100vh;overflow:hidden}
+svg.map{position:absolute;inset:0;width:100%;height:100%}
+.num{font-family:Plex,monospace;font-variant-numeric:tabular-nums}
+/* top strip: place name and the eight days */
+.top{position:absolute;left:24px;right:24px;top:30px;display:flex;align-items:center;gap:20px}
+.top h1{font-size:20px;font-weight:700;letter-spacing:.02em}
+.top .sub{color:var(--muted);font-size:14px}
+.days{display:flex;gap:4px;align-items:flex-end;margin-left:18px}
+.day{width:34px;height:40px;border:1.5px solid var(--ink);display:flex;flex-direction:column;justify-content:flex-end;position:relative;background:var(--road)}
+.day i{display:block;background:var(--ink)}
+.day.out i{background:#b8442c}
+.day.sealed{border-style:dashed;border-color:#9a958a;background:transparent}
+.day b{position:absolute;top:-17px;left:0;font-size:11px;font-weight:400;color:var(--muted)}
+.day .thr{position:absolute;left:-3px;right:-3px;border-top:1.5px solid #b8442c}
+.clock{font-size:14px;margin-left:auto;white-space:nowrap}
+/* bottom tray: the whole allocation in one strip */
+.tray{position:absolute;left:24px;right:24px;bottom:20px;background:var(--road);border:2px solid var(--ink);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center}
+.bar{display:flex;height:26px;border:1.5px solid var(--ink)}
+.bar span{display:flex;align-items:center;padding-left:6px;font-size:12px;white-space:nowrap;overflow:hidden;border-right:1.5px solid var(--ink)}
+.bar span:last-child{border-right:0}
+.bar .g{background:var(--grid);color:#fff}.bar .i{background:var(--ins);color:#fff}.bar .h{background:var(--hedge);color:#fff}.bar .r{background:var(--road)}
+.bar.draft .g,.bar.draft .i,.bar.draft .h{background:var(--road);color:var(--ink);outline:2px dashed currentColor;outline-offset:-4px}
+.bar.draft .g{color:var(--grid)}.bar.draft .i{color:var(--ins)}.bar.draft .h{color:var(--hedge)}
+.legend{font-size:14px;color:var(--muted)}
+.legend b{color:var(--ink)}
+.go{font:700 16px Pub;background:var(--ink);color:#fff;border:0;padding:14px 20px;cursor:pointer;white-space:nowrap}
+.go.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.status{font-size:13px;color:var(--muted)}
+/* end-of-season ledger, a sign-board rather than a card */
+.ledger{position:absolute;right:24px;top:84px;width:380px;background:var(--road);border:2px solid var(--ink)}
+.ledger h2{font-size:15px;padding:10px 14px;background:var(--ink);color:#fff;font-weight:700}
+.ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.ledger td{padding:8px 14px;border-top:1px solid #d9d2c1}
+.ledger td:last-child{text-align:right}
+.ledger tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.ledger .ref td{font-size:13px;color:var(--muted);padding:5px 14px}
+.ledger p{padding:10px 14px;font-size:13px;color:var(--muted);border-top:1px solid #d9d2c1}
+@media (max-width:600px){
+  .psigns{display:flex;gap:8px;overflow-x:auto;margin:-2px 0 8px;scroll-snap-type:x mandatory}
+  .psign{flex:0 0 86%;scroll-snap-align:start;border:2px solid var(--ink);padding:10px 12px;display:flex;flex-direction:column;font-size:13.5px;background:var(--road)}
+  .psign b{font-size:15px;margin-bottom:2px}.pbtn{display:flex;gap:8px;margin-top:8px}.pbtn .go{padding:10px;font-size:14px}
+  .top{left:14px;right:14px;top:12px;flex-wrap:wrap;gap:6px}
+  .days{margin-left:0;width:100%;margin-top:18px}.day{flex:1;height:30px}.top .sub{display:none}
+  .clock{margin-left:auto}
+  .tray{left:0;right:0;bottom:0;border-width:2px 0 0;grid-template-columns:1fr;padding:12px 14px 16px}
+  .go{width:100%}
+  .ledger{left:0;right:0;top:auto;bottom:0;width:auto;border-width:2px 0 0;max-height:52vh;overflow:auto}
+}
+</style></head>
+<body><div class="app" id="app"></div>
+<script src="data.js"></script>
+<script>
+const S = new URLSearchParams(location.search).get("s") || "plan";
+const PHONE = innerWidth < 600;
+const E = WK.engine, H = WK.heatwave, P = WK.plan, D = WK.dayState, END = WK.end;
+const ns = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const app = document.getElementById("app");
+const svg = el("svg", { class: "map", "font-family": "Pub", viewBox: PHONE ? "150 40 760 980" : "0 0 1200 760", preserveAspectRatio: "xMidYMid slice" }, app);
+
+// ground, river, roads
+el("rect", { x: -400, y: -400, width: 2000, height: 1600, fill: "var(--ground)" }, svg);
+const OX = 210, OY = 90, CW = 900, CH = 600, plant = { x: 80, y: 400 };
+const units = S === "end" ? END.units : P.units;
+const cap = E.baseGW + units * E.unitGW;
+const dayIdx = S === "end" ? 2 : S === "day" ? 1 : -1;               // which revealed day the map shows
+const share = dayIdx >= 0 ? darkShare(H.demand[dayIdx], S === "end" ? 1.0 : cap) : 0;
+const L = cityLayout(CW, CH, 11, { x: plant.x - OX, y: plant.y - OY });
+const city = el("g", { transform: `translate(${OX},${OY})` }, svg);
+el("path", { d: "M-600 " + L.riverY(-600) + " " + Array.from({ length: 60 }, (_, i) => { const x = -600 + i * 40; return `L${x} ${L.riverY(x)}`; }).join(" "), stroke: "var(--water)", "stroke-width": 30, fill: "none" }, city);
+el("line", { x1: plant.x - OX + 40, y1: plant.y - OY, x2: 120, y2: plant.y - OY, stroke: "var(--ink)", "stroke-width": 4 + units * 3 }, city);
+L.parks.forEach(q => el("rect", { x: q.x, y: q.y, width: q.w, height: q.h, fill: "#cdd5b3" }, city));
+L.xs.forEach(x => el("line", { x1: x, x2: x, y1: -40, y2: CH + 40, stroke: "var(--road)", "stroke-width": 10, "stroke-linecap": "round" }, city));
+L.ys.forEach(y => el("line", { x1: -150, x2: CW + 40, y1: y, y2: y, stroke: "var(--road)", "stroke-width": 10, "stroke-linecap": "round" }, city));
+// buildings: lit, or dark in proportion to unserved load (city-level; far edge drawn dark first)
+const nDark = Math.round(L.blocks.length * share);
+L.blocks.forEach((b, k) => {
+  const dark = k >= L.blocks.length - nDark;
+  el("rect", { x: b.x, y: b.y, width: b.w, height: b.h, fill: dark ? "var(--dark)" : b.civic ? "#efe6cf" : "#fbf8f1", stroke: dark ? "#3a3c42" : "#c9bfa9", "stroke-width": 1.2 }, city);
+  if (b.w > 22 && b.h > 18) el("rect", { x: b.x + 5, y: b.y + 5, width: 6, height: 6, fill: dark ? "#5c5f67" : "var(--lamp)" }, city);
+  if (b.w > 40 && b.h > 18) el("rect", { x: b.x + 16, y: b.y + 5, width: 6, height: 6, fill: dark ? "#5c5f67" : "var(--lamp)" }, city);
+});
+
+// the plant, its unit pads and the feeder into town
+const pg = el("g", {}, svg);
+el("rect", { x: plant.x - 40, y: plant.y - 40, width: 80, height: 80, fill: "var(--ink)" }, pg);
+el("rect", { x: plant.x - 22, y: plant.y - 8, width: 44, height: 16, fill: "var(--lamp)" }, pg);
+for (let u = 0; u < 6; u++) {
+  const x = plant.x - 30 + (u % 3) * 30, y = plant.y + 66 + Math.floor(u / 3) * 30, built = u < units;
+  const drafted = S === "plan" && built;
+  el("circle", { cx: x, cy: y, r: 11, fill: built && !drafted ? "var(--ink)" : "var(--road)", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": drafted ? "4 3" : built ? "" : "1 4" }, pg);
+  if (!built) el("text", { x, y: y + 5, "text-anchor": "middle", "font-size": 15, fill: "var(--muted)" }, pg).textContent = "+";
+  else if (!drafted) el("circle", { cx: x, cy: y, r: 4, fill: "var(--lamp)" }, pg);
+}
+// weather station (insurance) and exchange (hedge)
+const ws = { x: 860, y: 112 }, ex = { x: OX + 470, y: OY + 230 };
+el("line", { x1: ws.x, y1: ws.y + 30, x2: ws.x, y2: ws.y - 8, stroke: "var(--ins)", "stroke-width": 3 }, svg);
+el("path", { d: `M${ws.x} ${ws.y - 8} l26 7 l-26 7 z`, fill: S === "plan" ? "var(--road)" : "var(--ins)", stroke: "var(--ins)", "stroke-width": 2, "stroke-dasharray": S === "plan" ? "3 2" : "" }, svg);
+el("rect", { x: ex.x - 22, y: ex.y - 22, width: 44, height: 44, fill: "var(--hedge)" }, svg);
+el("path", { d: `M${ex.x - 14} ${ex.y + 8} l9 -6 l8 4 l12 -14`, stroke: "#fff", "stroke-width": 2.5, fill: "none" }, svg);
+
+// wayfinding signs pinned to places (square plates, plain words)
+const phoneSigns = [];
+function sign(x, y, lines, opt = {}) {
+  if (PHONE) { phoneSigns.push({ lines, btn: opt.btn }); return; }
+  const g = el("g", {}, svg), w = opt.w || 270, lh = 20, h = 16 + lines.length * lh + (opt.btn ? 40 : 0);
+  const sx = opt.left ? x - w - 18 : x + 18, sy = y - 14;
+  el("line", { x1: x, y1: y, x2: opt.left ? sx + w : sx, y2: sy + 16, stroke: "var(--ink)", "stroke-width": 1.5 }, g);
+  el("rect", { x: sx, y: sy, width: w, height: h, fill: opt.fill || "var(--road)", stroke: "var(--ink)", "stroke-width": 2 }, g);
+  lines.forEach((t, i) => { const tx = el("text", { x: sx + 12, y: sy + 24 + i * lh, "font-size": i === 0 ? 15 : 13.5, "font-weight": i === 0 ? 700 : 400, fill: opt.fill ? "#fff" : i === 0 ? "var(--ink)" : "#45433d" }, g); tx.textContent = t; });
+  if (opt.btn) opt.btn.forEach((b, i) => { const bx = sx + 12 + i * 128, by = sy + h - 36;
+    el("rect", { x: bx, y: by, width: 120, height: 28, fill: i === 0 ? "var(--ink)" : "var(--road)", stroke: "var(--ink)", "stroke-width": 1.5 }, g);
+    const t = el("text", { x: bx + 60, y: by + 19, "text-anchor": "middle", "font-size": 13.5, "font-weight": 700, fill: i === 0 ? "#fff" : "var(--ink)" }, g); t.textContent = b; });
+  return g;
+}
+
+const topBar = document.createElement("div"); topBar.className = "top"; app.appendChild(topBar);
+const dayBoxes = Array.from({ length: 8 }, (_, i) => {
+  const rev = S === "end" ? true : S === "day" ? i < D.revealed : false;
+  if (!rev) return `<div class="day sealed"><b>${i + 1}</b></div>`;
+  const d = H.demand[i], c = S === "end" ? (i < 1 ? 0.95 : 1.0) : cap;
+  return `<div class="day ${d > c ? "out" : ""}"><b>${i + 1}</b><span class="thr" style="bottom:${(c / 1.4) * 100}%"></span><i style="height:${(d / 1.4) * 100}%"></i></div>`;
+}).join("");
+const clock = S === "plan" ? "Halden is being set up · 9 s" : S === "day" ? `Day 3 revealed in <span class="num">${D.nextRevealIn}</span>` : "Season settled";
+topBar.innerHTML = `<h1>Halden</h1><span class="sub">${S === "end" ? "season of an early heat wave" : "8 days · the season's weather is sealed"}</span><div class="days">${dayBoxes}</div><span class="clock">${clock}</span>`;
+
+if (S === "plan") {
+  sign(plant.x + 50, plant.y + 70, ["Grid: 3 units drafted · 30.00", `Capacity 0.80 → ${cap.toFixed(2)} GW`, "Heat line 1.00 GW. Tap + to add a unit."], { w: 290 });
+  sign(ws.x + 28, ws.y + 2, ["Heat insurance · 25 drafted", "Pays about 50 if any day 1–5 reaches", "1.00 GW. Otherwise the 25 is lost.", "Closes 10 s before day 1."], { w: 300 });
+  sign(ex.x + 24, ex.y + 10, ["Power-price hedge · drafted", "Exposure 40: each +0.10 in price = +4.00,", "each −0.10 = −4.00. Locks 15 credits.", "Change size and lock separately."], { w: 320 });
+  const t = document.createElement("div"); t.className = "tray"; app.appendChild(t);
+  t.innerHTML = `<div><div class="bar draft"><span class="g" style="width:30%">Grid 30.00</span><span class="i" style="width:25%">Insurance 25</span><span class="h" style="width:15%">Hedge 15</span><span class="r" style="width:30%">Reserve 30.00</span></div>
+  <div class="legend" style="margin-top:8px">Draft. <b>Nothing is on-chain yet.</b> Reserve pays any repairs after a blackout. <span class="status">Setting up the world, market and treasury: you can plan meanwhile.</span></div></div>
+  <button class="go">Confirm plan · 3 actions</button>`;
+}
+if (S === "day") {
+  sign(plant.x + 50, plant.y + 70, ["Day 2: 0.80 GW wanted, all served.", "Your grid: 0.95 GW. Heat line: 1.00.", "Day 3 is sealed. One unit now: 10.50."], { w: 300, btn: ["Build 1 · 10.50", "Not now"] });
+  sign(ex.x + 24, ex.y + 10, ["Hedge: +2.00 so far", "Price 1.00 → 1.05. Exposure 40, lock 15.", "Close, or change size, at any time."], { w: 300 });
+  sign(ws.x + 28, ws.y + 2, ["Insurance: 25 committed (closed)", "Pays if day 1–5 reaches 1.00 GW."], { w: 290 });
+  const t = document.createElement("div"); t.className = "tray"; app.appendChild(t);
+  t.innerHTML = `<div><div class="bar"><span class="g" style="width:30%">Grid 30.00</span><span class="i" style="width:25%">Insurance 25</span><span class="h" style="width:15%">Hedge 15</span><span class="r" style="width:30%">Available 30.00</span></div>
+  <div class="legend" style="margin-top:8px">On-chain. Units built now serve from day 3. <span class="status">Last action: build ×3 · signature 4xQm…9kTe</span></div></div>
+  <button class="go ghost">City log</button>`;
+}
+if (S === "end") {
+  sign(OX + 860, OY + 470, ["Day 3: 1.25 GW wanted, 1.00 served.", "A fifth of the load went unserved.", "Repairs 71.88, paid from your treasury."], { left: true, w: 300, fill: "var(--ink)" });
+  const l = document.createElement("div"); l.className = "ledger"; app.appendChild(l);
+  l.innerHTML = `<h2>Halden was repaired in full</h2><table>
+  <tr><td>Grid · 4 units</td><td class="num">−40.50</td></tr>
+  <tr><td>Insurance · 25 in, 50 back</td><td class="num">+25.00</td></tr>
+  <tr><td>Hedge · 15 in, 30.83 back</td><td class="num">+15.83</td></tr>
+  <tr><td>Repairs · day 3</td><td class="num">−71.88</td></tr>
+  <tr class="total"><td>Credits left (of 100)</td><td class="num">28.46</td></tr>
+  <tr class="ref"><td colspan="2">Without the 4 units, repairs would have been 160.63.</td></tr></table>
+  <p>Same season, scripted reference players: insurance + hedge 14.17 · hedge only −0.83 · insurance only −5.63 · neither −20.63.</p>
+  <div style="padding:12px 14px;border-top:2px solid var(--ink)"><button class="go" style="width:100%">Play another season · new sealed weather</button></div>`;
+}
+if (PHONE && phoneSigns.length) {
+  const host = document.querySelector(".tray") || document.querySelector(".ledger");
+  const box = document.createElement("div"); box.className = "psigns";
+  box.innerHTML = phoneSigns.map(g => `<div class="psign"><b>${g.lines[0]}</b>${g.lines.slice(1).map(t => `<span>${t}</span>`).join("")}${g.btn ? `<div class="pbtn">${g.btn.map((b, i) => `<button class="go ${i ? "ghost" : ""}">${b}</button>`).join("")}</div>` : ""}</div>`).join("");
+  host.prepend(box);
+}
+</script></body></html>

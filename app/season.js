@@ -56,7 +56,11 @@ class Season {
     this.tickSecs = opts.tickSecs || 30;
     this.nTicks = 8;
     this.deadlineTicks = opts.deadlineTicks || 5; // event deadline after tick 4 (ticks 0..4 count)
-    this.preSeasonSecs = opts.preSeasonSecs || 240; // setup takes ~60 s; the rest is the player's planning time
+    this.preSeasonSecs = opts.preSeasonSecs || 240; // counted from create_world; setup measures ~4 s after it, the rest is planning time
+    // FSS-05 timing experiment (default off): end the event market with the last day instead of a fixed 6-minute floor.
+    // pm-AMM itself requires >= 300 s of market life at launch; launchSlackSecs is the margin for the keeper to launch it.
+    this.alignMarket = !!opts.alignMarket;
+    this.launchSlackSecs = opts.launchSlackSecs ?? 60;
     this.scenarioName = opts.scenario || Object.keys(SCENARIOS)[crypto.randomInt(Object.keys(SCENARIOS).length)];
     this.sc = SCENARIOS[this.scenarioName];
     this.log = []; this.lock = new Mutex(); this.phase = "setup"; this.error = null;
@@ -144,6 +148,7 @@ class Season {
     const tv = await L.chainTime(c);
     this.commitSecs = Math.max(60, this.start - tv - 10); // pm-AMM: commit window >= 1 min
     this.marketSecs = Math.max(360, this.deadline - (tv + this.commitSecs) + 15); // pm-AMM refuses a launch with < 5 min left: keep 60 s of launch slack
+    if (this.alignMarket) this.marketSecs = Math.max(300 + this.launchSlackSecs, this.start + this.nTicks * this.tickSecs - (tv + this.commitSecs));
     // TEST ONLY: a market duration at pm-AMM's 5-minute floor can never launch after the commit window,
     // which drives the real on-chain refund path (refund_event_leg) for verification.
     if (process.env.WK_TEST_UNLAUNCHABLE === "1") { this.marketSecs = 300; this.note("info", "TEST MODE: this season's event market is configured so that it cannot launch (refund path)."); }

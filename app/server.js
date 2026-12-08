@@ -70,6 +70,10 @@ function saveRegistry() {
 const active = () => [...seasons.values()].filter(s => !["reported", "failed"].includes(s.phase)).length;
 function newSeason(owner) {
   const opts = { tickSecs: Number(process.env.WK_TICK_SECS || 30) };
+  // FSS-05 timing experiment switches (testing only; defaults keep the V0.4 timing).
+  if (process.env.WK_PRESEASON_SECS) opts.preSeasonSecs = Number(process.env.WK_PRESEASON_SECS);
+  if (process.env.WK_ALIGN_MARKET === "1") opts.alignMarket = true;
+  if (process.env.WK_LAUNCH_SLACK_SECS) opts.launchSlackSecs = Number(process.env.WK_LAUNCH_SLACK_SECS);
   if (!HOSTED) opts.scenario = process.env.WK_SCENARIO || undefined; // testing only, local mode
   const s = new Season(opts); s.startedAt = new Date().toISOString(); seasons.set(owner, s); delete interrupted[owner];
   s.setup().then(() => { saveRegistry(); s.run(); }).catch(e => { s.error = String(e.stack || e); s.phase = "failed"; log(`season ${owner} setup failed:`, s.error.split("\n")[0]); saveRegistry(); });

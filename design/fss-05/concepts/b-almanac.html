@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept B: Almanac (the season as an atlas plate)</title>
+<style>
+@font-face{font-family:Serif4;src:url(fonts/source-serif-4-latin-400-normal.woff2)}
+@font-face{font-family:Serif4;font-style:italic;src:url(fonts/source-serif-4-latin-400-italic.woff2)}
+@font-face{font-family:Serif4;font-weight:600;src:url(fonts/source-serif-4-latin-600-normal.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+:root{--paper:#f3efe6;--ink:#22201c;--pencil:#8d8a83;--red:#c4432b;--blue:#3c5a73;--ochre:#9a7424;--rule:#cfc8b8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--paper);color:var(--ink);font:17px/1.45 Serif4,Georgia,serif}
+.n{font-family:Plex,monospace;font-size:.86em;font-variant-numeric:tabular-nums}
+.sc{font-variant:small-caps;letter-spacing:.06em;text-transform:lowercase}
+.page{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);height:100vh}
+.plate{position:relative;border-right:1px solid var(--ink);padding:28px 30px 24px}
+.plate > svg{width:100%;height:calc(100% - 64px);display:block}
+.cartouche{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.cartouche h1{font-weight:600;font-size:28px;letter-spacing:.01em}
+.cartouche .sc{font-size:15px;color:#55524b}
+.cartouche .right{margin-left:auto;font-style:italic;color:#55524b;font-size:15px}
+.legend{position:absolute;left:30px;bottom:22px;font-size:13px;color:#55524b;display:flex;gap:18px;align-items:center}
+.legend i{display:inline-block;width:18px;height:11px;border:1px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.margin{padding:28px 30px 24px;overflow:auto}
+.margin h2{font-size:15px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:6px;margin:18px 0 8px}
+.margin h2:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:52px 1fr 92px;gap:10px;align-items:center;border-bottom:1px solid var(--rule);height:30px;font-size:15px}
+.row .bar{position:relative;height:12px}
+.row .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+.row .bar i.over{background:var(--red)}
+.row .bar s{position:absolute;top:-5px;bottom:-5px;border-left:1.5px solid var(--red)}
+.row .bar u{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed var(--ink);text-decoration:none}
+.row.sealed{color:var(--pencil)}
+.row.sealed .bar{border-bottom:1px dotted var(--pencil);height:0;margin-top:6px}
+.row .v{text-align:right}
+.note{font-style:italic;font-size:15px;color:#45423c;margin:8px 0}
+.pencil{color:var(--pencil);font-style:italic}
+.pencil .n{color:var(--pencil)}
+.scale{position:relative;height:38px;margin:8px 0 4px}
+.scale .seg{position:absolute;top:10px;height:12px;border:1px solid var(--ink)}
+.scale.draft .seg{border-style:dashed;border-color:var(--pencil)}
+.scale .seg.g{background:var(--ink)}.scale .seg.i{background:var(--blue)}.scale .seg.h{background:var(--ochre)}
+.scale.draft .seg.g,.scale.draft .seg.i,.scale.draft .seg.h{background:transparent}
+.scale .tick{position:absolute;top:26px;font:11px Plex,monospace;color:#55524b;transform:translateX(-50%)}
+.entry{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.entry .what{font-weight:600}
+.entry .why{grid-column:1/-1;font-size:14px;color:#55524b}
+.entry.pencil .what{font-weight:400}
+.btns{display:flex;gap:10px;margin-top:12px}
+.btn{font:600 15px Serif4,serif;padding:10px 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.o{background:transparent;color:var(--ink)}
+.status{font-size:13.5px;color:#55524b;margin-top:10px}
+.prose{font-size:16.5px;margin:6px 0 10px}
+.prose b{font-weight:600}
+table.ref{width:100%;border-collapse:collapse;font-size:14px}
+table.ref td{border-bottom:1px solid var(--rule);padding:4px 0}
+table.ref td:last-child{text-align:right}
+@media (max-width:600px){
+  .page{display:block;height:auto}
+  .plate{border-right:0;border-bottom:1px solid var(--ink);padding:16px 14px 12px;height:48vh}
+  .plate > svg{height:calc(100% - 46px)}
+  .cartouche h1{font-size:22px}.cartouche .right{display:none}
+  .legend{display:none}
+  .margin{padding:14px 14px 24px}
+}
+</style></head>
+<body><div class="page"><section class="plate" id="plate"></section><aside class="margin" id="margin"></aside></div>
+<script src="data.js"></script>
+<script>
+const S = new URLSearchParams(location.search).get("s") || "plan";
+const PHONE = innerWidth < 600;
+const E = WK.engine, H = WK.heatwave, P = WK.plan, D = WK.dayState, END = WK.end;
+const ns = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const plate = document.getElementById("plate"), margin = document.getElementById("margin");
+const units = S === "end" ? END.units : P.units, cap = E.baseGW + units * E.unitGW;
+
+plate.innerHTML = `<div class="cartouche"><h1>Halden</h1><span class="sc">plate of the season</span>
+  <span class="right">${S === "plan" ? "Weather sealed under a Merkle root · 8 days" : S === "day" ? "Day 2 of 8 · day 3 revealed in " + D.nextRevealIn : "The season of an early heat wave · settled"}</span></div>
+  <div class="legend"><span><i></i>served</span><span><svg width="18" height="11" style="vertical-align:-1px;margin-right:6px"><rect width="18" height="11" fill="url(#hatchL)" stroke="#22201c"/></svg>unserved share of the load (the city is one load; the far edge is drawn first)</span></div>`;
+const svg = el("svg", { viewBox: "-200 20 1130 620", preserveAspectRatio: "xMidYMid meet", "font-family": "Serif4" }, plate);
+plate.insertBefore(svg, plate.querySelector(".legend"));
+const defs = el("defs", {}, svg);
+const hatch = el("pattern", { id: "hatch", width: 5, height: 5, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+el("line", { x1: 0, y1: 0, x2: 0, y2: 5, stroke: "#22201c", "stroke-width": 1.6 }, hatch);
+const hl = el("svg", { width: 0, height: 0, style: "position:absolute" }, document.body);
+const hd = el("defs", {}, hl), hp = el("pattern", { id: "hatchL", width: 4, height: 4, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, hd);
+el("line", { x1: 0, y1: 0, x2: 0, y2: 4, stroke: "#22201c", "stroke-width": 1.4 }, hp);
+
+const CW = 900, CH = 600, plant = { x: -90, y: 330 };
+const L = cityLayout(CW, CH, 11, plant);
+// river as two ruled banks, contour-style
+for (const off of [-15, 15]) el("path", { d: "M-150 " + (L.riverY(-150) + off) + " " + Array.from({ length: 56 }, (_, i) => { const x = -150 + i * 20; return `L${x} ${L.riverY(x) + off}`; }).join(" "), stroke: "#22201c", "stroke-width": 1, fill: "none" }, svg);
+for (let k = 0; k < 3; k++) el("path", { d: "M-150 " + (L.riverY(-150) - 8 + k * 8) + " " + Array.from({ length: 56 }, (_, i) => { const x = -150 + i * 20; return `L${x} ${L.riverY(x) - 8 + k * 8}`; }).join(" "), stroke: "#22201c", "stroke-width": 0.4, fill: "none", "stroke-dasharray": "2 6" }, svg);
+L.parks.forEach(q => { el("rect", { x: q.x, y: q.y, width: q.w, height: q.h, fill: "none", stroke: "#22201c", "stroke-width": 0.6 }, svg);
+  for (let i = 0; i < 18; i++) el("circle", { cx: q.x + 10 + (i * 37) % (q.w - 20), cy: q.y + 10 + (i * 53) % (q.h - 20), r: 3.5, fill: "none", stroke: "#22201c", "stroke-width": 0.7 }, svg); });
+const day = S === "end" ? 2 : S === "day" ? 1 : -1, share = day >= 0 ? darkShare(H.demand[day], S === "end" ? 1.0 : cap) : 0;
+const nDark = Math.round(L.blocks.length * share);
+L.blocks.forEach((b, k) => el("rect", { x: b.x, y: b.y, width: b.w, height: b.h, fill: k >= L.blocks.length - nDark ? "url(#hatch)" : b.civic ? "#e8e1d0" : "none", stroke: "#22201c", "stroke-width": b.civic ? 1.3 : 0.9 }, svg));
+// the works: plant and its unit pads; drafts in pencil
+el("rect", { x: plant.x - 34, y: plant.y - 34, width: 68, height: 68, fill: "#22201c" }, svg);
+el("text", { x: plant.x, y: plant.y - 44, "text-anchor": "middle", "font-size": 15, "font-style": "italic" }, svg).textContent = "Halden Works";
+el("path", { d: `M${plant.x + 34} ${plant.y} L${L.xs[1]} ${plant.y}`, stroke: "#22201c", "stroke-width": 1 + units, fill: "none" }, svg);
+for (let u = 0; u < 6; u++) {
+  const x = plant.x - 28 + (u % 3) * 28, y = plant.y + 58 + Math.floor(u / 3) * 26, built = u < units, draft = S === "plan" && built;
+  el("rect", { x: x - 9, y: y - 9, width: 18, height: 18, fill: built && !draft ? "#22201c" : "none", stroke: draft ? "#8d8a83" : "#22201c", "stroke-width": draft ? 1.4 : 0.8, "stroke-dasharray": draft ? "3 2" : built ? "" : "1 3" }, svg);
+}
+el("text", { x: plant.x, y: plant.y + 122, "text-anchor": "middle", "font-size": 14, fill: S === "plan" ? "#8d8a83" : "#22201c", "font-style": "italic" }, svg).textContent = `${cap.toFixed(2)} GW of 1.00 GW heat line`;
+// compass and scale, quietly
+el("path", { d: "M900 10 l7 22 l-7 -6 l-7 6 z", fill: "#22201c" }, svg);
+el("text", { x: 900, y: 52, "text-anchor": "middle", "font-size": 13 }, svg).textContent = "N";
+if (S === "end") {
+  const far = L.blocks[L.blocks.length - 1];
+  el("line", { x1: far.x + far.w / 2, y1: far.y + far.h / 2, x2: 860, y2: 600, stroke: "#c4432b", "stroke-width": 1 }, svg);
+  const t = el("text", { x: 860, y: 618, "text-anchor": "end", "font-size": 15, "font-style": "italic", fill: "#c4432b" }, svg); t.textContent = "Day 3 · 0.25 GW unserved · repaired for 71.88";
+}
+
+// margin: the almanac, the plan and the notes
+const rows = H.demand.map((d, i) => {
+  const shown = S === "end" || (S === "day" && i < D.revealed);
+  if (!shown) return `<div class="row sealed"><span class="n">day ${i + 1}</span><span class="bar"></span><span class="v sc">sealed</span></div>`;
+  const c = S === "end" ? (i < 1 ? 0.95 : 1.0) : cap, over = d > c;
+  return `<div class="row"><span class="n">day ${i + 1}</span><span class="bar"><i class="${over ? "over" : ""}" style="width:${d / 1.4 * 100}%"></i><s style="left:${1 / 1.4 * 100}%"></s><u style="left:${c / 1.4 * 100}%"></u></span><span class="v n">${d.toFixed(2)} GW</span></div>`;
+}).join("");
+const almanac = `<h2>Almanac <span class="sc" style="font-weight:400;color:#55524b">· demand against your grid (dashed) and the heat line (red)</span></h2>${rows}`;
+const scale = (draft, label) => `<div class="scale ${draft ? "draft" : ""}">
+  <span class="seg g" style="left:0;width:30%"></span><span class="seg i" style="left:30%;width:25%"></span><span class="seg h" style="left:55%;width:15%"></span><span class="seg" style="left:70%;width:30%"></span>
+  ${[0, 30, 55, 70, 100].map(v => `<span class="tick" style="left:${v}%">${v}</span>`).join("")}</div><div class="note">${label}</div>`;
+
+if (S === "plan") margin.innerHTML = `
+  <h2>Your plan <span class="pencil" style="font-weight:400">· in pencil until you ink it</span></h2>
+  ${scale(true, "100 credits: grid 30, insurance 25, hedge lock 15, reserve 30 for repairs.")}
+  <div class="entry pencil"><span class="what">Build 3 grid units</span><span class="n">30.00</span><span class="why">Halden's grid goes from 0.80 to 0.95 GW. Each unit adds 0.05 GW and serves from day 1.</span></div>
+  <div class="entry pencil"><span class="what">Insure against heat: 25</span><span class="n">25.00</span><span class="why">If any of days 1–5 reaches 1.00 GW, about 50 comes back; if none does, the 25 is lost. Last chance: 10 s before day 1.</span></div>
+  <div class="entry pencil"><span class="what">Hedge the power price, exposure 40</span><span class="n">lock 15.00</span><span class="why">Each 0.10 rise in price pays 4.00; each 0.10 fall costs 4.00. Exposure and lock are set separately; a small lock can be liquidated.</span></div>
+  <div class="btns"><button class="btn">Ink the plan · 3 transactions</button><button class="btn o">Plan nothing</button></div>
+  <p class="status">Surveying Halden: the world, its markets and your treasury are being created (9 s). You can pencil in your plan meanwhile; nothing is sent until you ink it.</p>
+  ${almanac}`;
+if (S === "day") margin.innerHTML = `
+  ${almanac}
+  <h2>Before day 3</h2>
+  <p class="prose">Day 2 asked 0.80 GW and your 0.95 GW grid served it all. Day 3 is sealed. The heat line is 1.00 GW; one more unit costs <span class="n">10.50</span> at today's price index.</p>
+  <div class="btns"><button class="btn">Build one unit · 10.50</button><button class="btn o">Leave the grid</button></div>
+  <h2>Holdings</h2>
+  ${scale(false, "Inked: grid 30, insurance 25, hedge lock 15. Available 30.00.")}
+  <div class="entry"><span class="what">Hedge, exposure 40</span><span class="n">+2.00</span><span class="why">The price index moved 1.00 → 1.05. Close it or change the exposure at any time.</span></div>
+  <div class="entry"><span class="what">Heat insurance</span><span class="n">25.00</span><span class="why">Committed; the window closed before day 1. Pays if day 1–5 reaches 1.00 GW.</span></div>`;
+if (S === "end") margin.innerHTML = `
+  ${almanac}
+  <h2>The season, told</h2>
+  <p class="prose">On <b>day 3</b> demand reached 1.25 GW against your 1.00 GW. A fifth of the load went unserved, and the repairs of <span class="n">71.88</span> were paid from your treasury. The insurance you bought before the season returned <span class="n">50.00</span> for <span class="n">25.00</span>; the hedge returned <span class="n">30.83</span> for <span class="n">15.00</span>. Without your four units, the repairs would have been <span class="n">160.63</span>.</p>
+  <p class="prose" style="font-size:20px"><b>Halden was repaired in full.</b> You end with <span class="n">28.46</span> of 100.</p>
+  <h2>Other ways through the same weather <span class="sc" style="font-weight:400;color:#55524b">· scripted reference players</span></h2>
+  <table class="ref">${WK.reference.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2] > 0 ? "+" : ""}${r[2].toFixed(2)}</td></tr>`).join("")}</table>
+  <div class="btns"><button class="btn">Begin another season</button><button class="btn o">Every transaction</button></div>`;
+</script></body></html>

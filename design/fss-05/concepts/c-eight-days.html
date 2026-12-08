@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept C: Eight Days (one decision a day, over the skyline)</title>
+<style>
+@font-face{font-family:Lit;src:url(fonts/literata-latin-400-normal.woff2)}
+@font-face{font-family:Lit;font-style:italic;src:url(fonts/literata-latin-400-italic.woff2)}
+@font-face{font-family:Lit;font-weight:600;src:url(fonts/literata-latin-600-normal.woff2)}
+@font-face{font-family:Plex;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2)}
+:root{--ink:#26262e;--card:#fffdf7;--lit:#ffcf5a;--heat:#e9a46a;--calm:#a9c7d3;--night:#2f3350;--red:#b93a2b;--ins:#2f6f8f;--hedge:#7a4fa0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;color:var(--ink);font:18px/1.45 Lit,Georgia,serif}
+.n{font-family:Plex,monospace;font-variant-numeric:tabular-nums;font-size:.88em}
+.stage{position:relative;height:100vh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.night .m{color:#e9e6dd}.night .m .fill{background:rgba(255,255,255,.25)}.night .m .fill i{background:#e9e6dd}.night .foot{color:#e9e6dd}.night .dots i{border-color:#e9e6dd}
+/* the four meters, in words and a fill line */
+.meters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:20px 32px 0;max-width:980px;margin:0 auto;width:100%}
+.m{font-size:14px;color:var(--ink)}
+.m b{display:block;font:600 22px Plex,monospace}
+.m .fill{height:5px;background:rgba(38,38,46,.18);margin-top:6px}
+.m .fill i{display:block;height:100%;background:var(--ink)}
+.m.draft b{color:#6c6a66}.m.draft .fill i{background:#6c6a66}
+.center{display:flex;align-items:center;justify-content:center;padding:10px 20px}
+.deck{position:relative;width:min(560px,92vw)}
+.card{position:relative;background:var(--card);border:2px solid var(--ink);padding:26px 28px 22px}
+.under{position:absolute;inset:0;border:2px solid var(--ink);background:var(--card)}
+.under.u1{transform:translate(8px,8px)}.under.u2{transform:translate(16px,16px)}
+.who{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#6c6a66;font-family:Plex,monospace}
+.card h2{font-size:27px;font-weight:600;line-height:1.2;margin:8px 0 10px}
+.card p{font-size:17.5px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.ch{border:2px solid var(--ink);padding:12px 14px;background:var(--card);font:600 17px Lit,serif;text-align:left;cursor:pointer}
+.ch small{display:block;font:400 14px Lit,serif;color:#55534e;margin-top:3px}
+.ch.yes{background:var(--ink);color:var(--card)}.ch.yes small{color:#d9d6cf}
+.amt{display:flex;gap:6px;margin-top:12px;align-items:center;font-size:14px;color:#55534e}
+.amt span{border:1.5px solid var(--ink);padding:3px 10px;font-family:Plex,monospace;font-size:14px;color:var(--ink)}
+.amt span.on{background:var(--ink);color:var(--card)}
+.why{margin-top:14px;font-size:14.5px;color:#55534e;border-top:1px solid #d9d3c4;padding-top:10px}
+.foot{display:flex;gap:16px;align-items:center;justify-content:center;padding:0 20px 22px;font-size:15px}
+.dots{display:flex;gap:6px}
+.dots i{width:30px;height:8px;border:1.5px solid var(--ink);display:block;background:var(--card)}
+.dots i.done{background:var(--ink)}.dots i.out{background:var(--red);border-color:var(--red)}.dots i.now{outline:2px solid var(--ink);outline-offset:2px}
+.drafts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tag{border:1.5px dashed var(--ink);padding:3px 10px;font-size:14px;background:var(--card)}
+.seal{font:600 16px Lit,serif;background:var(--ink);color:var(--card);border:0;padding:11px 18px}
+.ledger{margin-top:14px;font-size:16px}
+.ledger div{display:flex;justify-content:space-between;border-bottom:1px solid #d9d3c4;padding:5px 0}
+.ledger div.t{font-weight:600;border-bottom:2px solid var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:14px}
+.strip svg{width:100%;height:46px;border:1.5px solid var(--ink)}
+.strip span{font:12px Plex,monospace;text-align:center;display:block}
+@media (max-width:600px){
+  .meters{grid-template-columns:repeat(2,1fr);gap:10px 16px;padding:14px 16px 0}
+  .m b{font-size:18px}
+  .card{padding:18px 18px 16px}.card h2{font-size:22px}.card p{font-size:16px}
+  .choices{grid-template-columns:1fr}
+  .foot{flex-direction:column;gap:8px;padding-bottom:16px}
+  .dots i{width:24px}
+}
+</style></head>
+<body><div class="stage" id="stage"></div>
+<script src="data.js"></script>
+<script>
+const S = new URLSearchParams(location.search).get("s") || "plan";
+const PHONE = innerWidth < 600;
+const E = WK.engine, H = WK.heatwave, P = WK.plan, D = WK.dayState, END = WK.end;
+const ns = "http://www.w3.org/2000/svg";
+const el = (t, a, p) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const stage = document.getElementById("stage");
+
+// the skyline in elevation: flat colour, one sky per moment, lit share = served share of the load
+function skyline(parent, w, h, litShare, sky, seed, minimal) {
+  const svg = el("svg", { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: "xMidYMax slice", class: minimal ? "" : "sky" }, parent);
+  el("rect", { width: w, height: h, fill: sky }, svg);
+  if (!minimal) el("circle", { cx: w * 0.78, cy: h * 0.16, r: 34, fill: sky === "var(--night)" ? "#e9e4cf" : "#fff3d6" }, svg);
+  let s = seed; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const bs = []; for (let x = 0; x < w;) { const bw = (minimal ? 10 : 38) + r() * (minimal ? 14 : 60), bh = h * (0.12 + r() * (minimal ? 0.5 : 0.32)); bs.push({ x, bw, bh }); x += bw + (minimal ? 1 : 3); }
+  const order = bs.map((b, i) => i).sort((a, b) => a - b);  // left (the plant side) served first
+  const litN = Math.round(bs.length * litShare);
+  bs.forEach((b, i) => {
+    const lit = order.indexOf(i) < litN;
+    el("rect", { x: b.x, y: h - b.bh, width: b.bw, height: b.bh, fill: "var(--ink)" }, svg);
+    if (!minimal) for (let y = h - b.bh + 12; y < h - 14; y += 18) for (let x = b.x + 8; x < b.x + b.bw - 10; x += 14)
+      if (r() > 0.45) el("rect", { x, y, width: 6, height: 8, fill: lit ? "var(--lit)" : "#3b3c47" }, svg);
+    if (minimal && lit) el("rect", { x: b.x + 3, y: h - b.bh + 4, width: Math.max(2, b.bw - 6), height: 3, fill: "var(--lit)" }, svg);
+  });
+  return svg;
+}
+const cap = (S === "end" ? 1.0 : E.baseGW + P.units * E.unitGW);
+const share = S === "end" ? 1 : S === "day" ? 1 - darkShare(H.demand[1], cap) : 1;
+if (S === "end") stage.classList.add("night");
+skyline(stage, 1600, 1000, share, S === "plan" ? "var(--calm)" : S === "day" ? "var(--heat)" : "var(--night)", 5);
+
+const meter = (label, val, frac, draft) => `<div class="m ${draft ? "draft" : ""}">${label}<b>${val}</b><div class="fill"><i style="width:${Math.max(0, Math.min(1, frac)) * 100}%"></i></div></div>`;
+let meters, center, foot;
+if (S === "plan") {
+  meters = meter("Treasury", "100.00", 1) + meter("Grid · heat line 1.00", "0.95 GW", 0.95, true) + meter("Insurance", "25 drafted", 0.25, true) + meter("Hedge", "not set", 0, true);
+  center = `<div class="deck"><div class="under u2"></div><div class="under u1"></div><div class="card">
+    <div class="who">Before the season · 2 of 3</div>
+    <h2>The forecaster says a heat wave is possible before day 5.</h2>
+    <p>Insure Halden? If any of days 1–5 reaches 1.00 GW, the insurance pays about twice what you put in. If none does, it is lost.</p>
+    <div class="amt">Amount <span>10</span><span class="on">25</span><span>40</span></div>
+    <div class="choices"><button class="ch">No insurance<small>Keep the 25 for repairs</small></button><button class="ch yes">Insure with 25<small>About 50 back if it gets hot</small></button></div>
+    <div class="why">Why can't I insure later? The insurance market only takes commitments until 10 s before day 1.</div></div></div>`;
+  foot = `<div class="drafts"><span class="tag">Grid +3 units · 30.00 (draft)</span><span class="tag">Insurance 25 (draft)</span><span class="tag" style="border-style:dotted;color:#6c6a66">Hedge: next card</span></div>
+    <button class="seal">Seal the plan · 3 actions</button><span style="font-size:14px">Halden is being set up · 9 s</span>`;
+}
+if (S === "day") {
+  meters = meter("Treasury", "30.00", 0.30) + meter("Grid · heat line 1.00", "0.95 GW", 0.95) + meter("Insurance", "25 in", 0.25) + meter("Hedge", "+2.00", 0.55);
+  center = `<div class="deck"><div class="under u1"></div><div class="card">
+    <div class="who">Evening of day 2 · day 3 in ${D.nextRevealIn}</div>
+    <h2>Day 2 asked 0.80 GW. Every light stayed on.</h2>
+    <p>Your grid is 0.95 GW, just under the 1.00 GW heat line. Tomorrow is sealed. One more unit costs <span class="n">10.50</span> at today's price.</p>
+    <div class="choices"><button class="ch">Not now<small>Keep 30.00 for repairs</small></button><button class="ch yes">Build one unit<small>Grid 1.00 GW from day 3</small></button></div>
+    <div class="why">Also today: your price hedge is up 2.00 (price 1.00 → 1.05). <u>Adjust or close it</u></div></div></div>`;
+  foot = `<div class="dots">${H.demand.map((_, i) => `<i class="${i < 2 ? "done" : i === 2 ? "now" : ""}"></i>`).join("")}</div><span>Day 3 of 8</span>`;
+}
+if (S === "end") {
+  meters = meter("Credits left", "28.46", 0.2846) + meter("Repairs paid", "71.88 / 71.88", 1) + meter("Insurance", "25 → 50", 1) + meter("Hedge", "15 → 30.83", 1);
+  const mini = H.demand.map((d, i) => { const c = i < 1 ? 0.95 : 1.0; return { d, lit: 1 - darkShare(d, c) }; });
+  center = `<div class="deck"><div class="card">
+    <div class="who">After day 8 · settled on-chain</div>
+    <h2>Halden went dark for one day. You paid for every repair.</h2>
+    <div class="strip" id="strip">${mini.map((m, i) => `<div><span>${i + 1}</span></div>`).join("")}</div>
+    <div class="ledger"><div><span>4 grid units</span><span class="n">−40.50</span></div><div><span>Insurance: 25 in, 50 back</span><span class="n">+25.00</span></div><div><span>Hedge: 15 in, 30.83 back</span><span class="n">+15.83</span></div><div><span>Repairs, day 3</span><span class="n">−71.88</span></div><div class="t"><span>Left of 100</span><span class="n">28.46</span></div></div>
+    <div class="why">Without the units, day 3 would have cost 160.63. Scripted players on the same weather: insurance + hedge 14.17, hedge only −0.83, neither −20.63.</div>
+    <div class="choices"><button class="ch">Every transaction<small>Signatures on the local chain</small></button><button class="ch yes">Another season<small>New sealed weather</small></button></div></div></div>`;
+  foot = `<div class="dots">${H.demand.map((d, i) => `<i class="${i === 2 ? "out" : "done"}"></i>`).join("")}</div><span>8 of 8</span>`;
+  setTimeout(() => document.querySelectorAll("#strip > div").forEach((cell, i) => skyline(cell, 120, 46, mini[i].lit, i === 2 ? "var(--heat)" : "var(--calm)", 9, true)), 0);
+}
+stage.insertAdjacentHTML("beforeend", `<div class="meters">${meters}</div><div class="center">${center}</div><div class="foot">${foot}</div>`);
+</script></body></html>
