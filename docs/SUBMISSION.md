@@ -269,7 +269,7 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Public repository, FSS-09 candidate with verification | done: `fss-09-public`; historical v0.4 PR #1 remains open, no merge authorized |
 | Title, tagline, short and long descriptions | done (this file) |
 | Main-track positioning; PREDICT bounty explanation | done |
-| Demo video (90–120 s) from the real product, with disclosures | done: `media/worldkeepers-demo.mp4` (121.2 s, FSS-03 interface) |
+| Demo video (90–120 s) from the current product, with disclosures | **Pending FSS-09 recording**; historical FSS-03 video available (`media/worldkeepers-demo.mp4`, 121.2 s). |
 | FSS-02 demo and narrated variant | archived unchanged in `media/archive/fss-02/` |
 | Thumbnail from real footage | done: `media/thumbnail.png` |
 | Three screenshots | FSS-09 development captures linked above |
