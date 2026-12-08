@@ -55,6 +55,8 @@ and a perpetual's price) was found in the competitor sample we reviewed. Submiss
 > **Release status:** FSS-05 release candidate on branch `fss-05-experience`; v0.4 remains the fallback. Playable
 > on a local Solana test validator. **No public or remote playtest URL is live.** No devnet or mainnet deployment,
 > no real funds. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
+> Release gate (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
+> [`evidence/fss-05/FSS-05_RECEIPT.md`](evidence/fss-05/FSS-05_RECEIPT.md). Human playtests completed: 0.
 
 ## The game
 
