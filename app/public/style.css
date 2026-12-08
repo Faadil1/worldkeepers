@@ -458,3 +458,7 @@ h3 .num { width: 22px; height: 22px; }
 #learn .learn-text .confirm { border-top: 1px solid var(--rule); margin-top: 12px; z-index: 2; }
 .menu a { color: inherit; }
 .pin { min-height: 44px; align-items: center; padding: 4px 10px; }
+
+/* FSS-09: public guest mode and static site */
+.notice { border: 2px solid var(--ink); border-left-width: 8px; background: #fff7e0; padding: 10px 14px; margin: 10px 0 14px; font-weight: 600; }
+.entry-card.off { border-style: dashed; color: var(--muted); cursor: default; }

@@ -10,3 +10,9 @@ keys/
 hosted-check/
 *.pem
 *.private.json
+
+# public-guest rehearsal output and built static sites: never commit
+guest-check/
+.wk-hosted/
+.wk-public/
+dist/

@@ -1,0 +1,32 @@
+PASS  START.390x844.practice_card  {}
+PASS  START.390x844.live_world_card  {"live":true}
+PASS  START.390x844.labels_distinguish_kinds  {}
+PASS  START.390x844.no_overflow  
+PASS  A11Y.390x844.start  []
+PASS  LEARN.390x844.uses_frozen_model  {"hottestDay":"1.25"}
+PASS  LEARN.390x844.three_lessons  ["1 of 3 · PreventionAdd supply, light mor","2 of 3 · Event protectionCover the heat,","3 of 3 · Price protectionMove the price,"]
+PASS  PRACTICE.390x844.played_to_result  {}
+PASS  PRACTICE.390x844.no_overflow  
+PASS  A11Y.390x844.practice_result  []
+PASS  REPLAY.390x844.played_to_end  {}
+PASS  REPLAY.390x844.no_overflow  
+PASS  A11Y.390x844.replay_end  []
+PASS  START.1366x768.practice_card  {}
+PASS  START.1366x768.live_world_card  {"live":true}
+PASS  START.1366x768.labels_distinguish_kinds  {}
+PASS  START.1366x768.no_overflow  
+PASS  A11Y.1366x768.start  []
+PASS  LEARN.1366x768.uses_frozen_model  {"hottestDay":"1.25"}
+PASS  LEARN.1366x768.three_lessons  ["1 of 3 · PreventionAdd supply, light mor","2 of 3 · Event protectionCover the heat,","3 of 3 · Price protectionMove the price,"]
+PASS  PRACTICE.1366x768.played_to_result  {}
+PASS  PRACTICE.1366x768.no_overflow  
+PASS  A11Y.1366x768.practice_result  []
+PASS  REPLAY.1366x768.played_to_end  {}
+PASS  REPLAY.1366x768.no_overflow  
+PASS  A11Y.1366x768.replay_end  []
+PASS  OFFLINE.no_game_server_calls  []
+PASS  OFFLINE.no_other_origins_and_no_missing_assets  []
+PASS  OFFLINE.no_console_errors  []
+PASS  PACKAGE.required_files  []
+PASS  PACKAGE.nothing_private  []
+31/31 static checks passed

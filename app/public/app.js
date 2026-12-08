@@ -37,6 +37,11 @@ const STEP_NAMES = { units: "grid units", insAmt: "heat cover credits", hedgeSiz
 const RULES0 = { threshold: 1.0, baseCapacity: 0.8, unitCapacity: 0.05, unitCostAtIndex1: 10, budget: 100, repairPerGwTick: 250 };
 const SCEN = { heatwave: "an early heat wave", mild: "a mild season", lateSurge: "a late surge" };
 
+// STATIC: the public static site (Cloudflare Pages) has no game server. It shows the start screen, the lessons (from a
+// frozen copy of the published model) and links to the live world, which runs elsewhere and may be offline.
+const STATIC = !!document.querySelector('meta[name="wk-static"]');
+let LIVE = null; // static site: { url, note } from live.json, written at deploy time
+let notice = null; // a message on the start screen: busy, paused, limit, session ended
 let S = null, polledAt = 0, offline = false, MODEL = null; // MODEL: the published season model before any day (GET api/model)
 let draft = { units: 0, insSide: null, insAmt: 20, hedgeDir: null, hedgeSize: 30, hedgeLock: 10 };
 let run = null;           // { title, steps:[{label,type,body,status,txs,error}], done }
@@ -50,17 +55,25 @@ const now = () => (S && S.now ? S.now + (Date.now() - polledAt) / 1000 : 0);
 const phase = () => (S ? S.phase : "none");
 const ready = () => S && !["none", "setup", "failed", "unreachable"].includes(phase());
 
+// The live world: a button on the game server; on the static site, a link to wherever the live world runs today.
+function liveCard() {
+  const what = `<span>About 7 minutes. The weather is sealed, then revealed one day every 40 s.</span><small>Real transactions on a local Solana validator (localnet, test tokens)${S && S.guest ? " · no account, no wallet · one player at a time" : S && S.static ? " · no account, no wallet" : ""}</small>`;
+  if (!STATIC) return `<button class="entry-card" id="again"><b>Live World</b>${what}</button>`;
+  if (!LIVE || !/^https:\/\//.test(LIVE.url || "")) return `<div class="entry-card off"><b>Live World</b><span>Not online right now. It runs on the team's machine during demo hours.</span><small>Practice and the recorded season work at any time</small></div>`;
+  return `<a class="entry-card" id="liveGo" href="${esc(LIVE.url)}" rel="noopener"><b>Live World ↗</b>${what}<small>${esc(LIVE.note || "Runs on the team's machine: it can be offline or busy")}</small></a>`;
+}
 function toast(msg, ok) { const t = $("toast"); t.textContent = msg; t.className = "toast" + (ok ? " ok" : ""); t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => (t.hidden = true), ok ? 2600 : 7000); }
 
 // ---------------------------------------------------------------- server
 async function api(path, opts = {}) {
   const r = await fetch(path, { ...opts, credentials: "same-origin", headers: { "content-type": "application/json", "x-wk": "1", ...(opts.headers || {}) } });
-  if (r.status === 401) { location.href = "login"; throw new Error("Please sign in again."); }
   let j = {}; try { j = await r.json(); } catch (e) { j = { error: "Unexpected reply from the server." }; }
+  if (r.status === 401) { if (!j.guest) { location.href = "login"; throw new Error("Please sign in again."); } S = { phase: "none", guest: true }; notice = j.error; }
   return { ok: r.ok, status: r.status, j };
 }
 async function poll() {
-  try { const { ok, j } = await api("api/state"); if (ok) { S = j; polledAt = Date.now(); offline = false; } else offline = true; }
+  if (STATIC) { S = { phase: "none", static: true }; render(); return; }
+  try { const { ok, j } = await api("api/state"); if (ok) { S = j; polledAt = Date.now(); offline = false; } else { offline = true; if (j.paused) { S = { phase: "none", guest: true }; notice = j.error; } } }
   catch (e) { offline = true; if (!S) S = { phase: "unreachable" }; }
   if (S && S.accounts && S.accounts.world !== world) onNewWorld(S.accounts.world);
   if (queued && phase() === "pre-season" && !run) { queued = false; confirmPlan(); }
@@ -121,9 +134,9 @@ async function newSeason() {
   // in that moment must not be wiped when it returns
   draft = { units: 0, insSide: null, insAmt: 20, hedgeDir: null, hedgeSize: 30, hedgeLock: 10 };
   run = null; panel = null; queued = false; planSent = false; dismissed = {}; world = null;
-  const { ok, j } = await api("api/new", { method: "POST" }).catch(e => ({ ok: false, j: { error: String(e) } }));
-  if (!ok) return toast(j.error || "Could not start a season.");
-  poll();
+  const { ok, status, j } = await api("api/new", { method: "POST" }).catch(e => ({ ok: false, j: { error: String(e) } }));
+  if (!ok) { if (j.busy || j.paused || status === 429 || status === 503) { notice = j.error; render(); announce(j.error); $("sheet").focus(); return; } return toast(j.error || "Could not start a season."); }
+  notice = null; poll();
 }
 
 // ---------------------------------------------------------------- plan (draft until confirmed)
@@ -555,10 +568,12 @@ function renderSheet() {
   if (p === "unreachable") html = `<h2>The game server is not answering</h2><p class="lead">Check that the local validator and <code>node app/server.js</code> are running.</p>`;
   else if (p === "failed") html = `<h2>The season stopped</h2><p class="lead">${esc(S.error || "A keeper round failed repeatedly.")}</p><div class="confirm"><button class="primary" id="again">Start a new season</button></div>`;
   else if (p === "none") html = `<h2>Keep Halden's lights on for eight days</h2><p class="lead mission">When the city needs more power than you supply, part of it goes dark and repairs are owed. You have <b>100 credits</b> and three tools: <b>grid units</b>, <b>heat cover</b> and <b>price protection</b>.</p>
+  ${notice ? `<p class="notice" role="status">${esc(notice)}</p>` : ""}
   <div class="entry"><a class="entry-card primary" id="practiceGo" href="practice.html"><b>Practice Challenge</b><span>About 1 minute. Three decisions, a whole season.</span><small>Off-chain simulation in your browser · nothing is sent</small></a>
-  <button class="entry-card" id="again"><b>Live World</b><span>About 7 minutes. The weather is sealed, then revealed one day every 40 s.</span><small>Real transactions on a local Solana validator (localnet, test tokens)</small></button></div>
+  ${liveCard()}</div>
   ${S && S.interrupted ? `<p class="muted">Your previous season was interrupted by a server restart.</p>` : ""}
-  <p class="links"><button class="link" id="learnGo">Learn the three tools first (untimed)</button> · <a class="link" href="replay.html">Watch a recorded season</a></p>`;
+  ${S && S.reclaimed === "stopped" ? `<p class="muted">Your previous season was stopped after a few minutes without a visit, so the next player could start.</p>` : ""}
+  <p class="links"><button class="link" id="learnGo">Learn the three tools first (untimed)</button><span><a class="link" href="replay.html">Watch a recorded season</a> <span class="fine">(a past live season, replayed from its record)</span></span></p>`;
   else if (run && (!run.done || run.steps.some(s => s.status === "failed") || !run.ack)) html = sheetRun();
   else if (!planSent && ["setup", "pre-season"].includes(p)) html = sheetPlan();
   else if (["pre-season", "season"].includes(p)) html = sheetSeason();
@@ -736,8 +751,9 @@ $("sheetToggle").onclick = () => { const on = !document.body.classList.contains(
   $("sheetToggle").setAttribute("aria-expanded", String(on)); $("sheetToggle").textContent = on ? "Show the city" : "More room for decisions"; placePins(); };
 function syncToggle() { $("sheetToggle").hidden = !(innerWidth < 600 && S && !["none", "unreachable"].includes(phase())); if ($("sheetToggle").hidden) document.body.classList.remove("sheet-full"); }
 $("newBtn").onclick = newSeason;
-fetch("healthz").then(r => r.json()).then(h => { if (h.mode === "hosted") { $("logout").hidden = false; $("logout").onclick = async () => { await fetch("logout", { method: "POST", headers: { "x-wk": "1" } }); location.href = "login"; }; } }).catch(() => {});
+if (!STATIC) fetch("healthz").then(r => r.json()).then(h => { if (h.mode === "hosted") { $("logout").hidden = false; $("logout").onclick = async () => { await fetch("logout", { method: "POST", headers: { "x-wk": "1" } }); location.href = "login"; }; } }).catch(() => {});
 addEventListener("resize", () => { placePins(); syncToggle(); });
-api("api/model").then(({ ok, j }) => { if (ok) { MODEL = j; render(); } }).catch(() => {});
+if (STATIC) { fetch("model.json").then(r => r.json()).then(j => { MODEL = j; render(); }).catch(() => {}); fetch("live.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(j => { LIVE = j; render(); }).catch(() => {}); $("logBtn").hidden = true; }
+else api("api/model").then(({ ok, j }) => { if (ok) { MODEL = j; render(); } }).catch(() => {});
 $("learnBtn").onclick = () => Learn.open();
-poll(); setInterval(poll, 1500); setInterval(() => { tickActive(); renderHud(); renderStatus(); renderBanner(); renderSheet(); placePins(); renderRail(); }, 1000);
+poll(); if (!STATIC) setInterval(poll, 1500); setInterval(() => { tickActive(); renderHud(); renderStatus(); renderBanner(); renderSheet(); placePins(); renderRail(); }, 1000);

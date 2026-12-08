@@ -12,7 +12,7 @@ const fs = require("fs");
 const OUT = process.argv[2] || "playtest-out";
 const ST = Object.assign({ side: "yes", stake: 25, hedge: "long", size: 40, deposit: 15, build: 3, react: true, trim: 0 }, JSON.parse(process.argv[3] || "{}"));
 const URL = process.env.WK_PLAY_URL || "http://127.0.0.1:5180/";
-const COOKIE = process.env.WK_PLAY_COOKIE || "";
+let COOKIE = process.env.WK_PLAY_COOKIE || ""; // public guest mode: taken from the browser once it starts a season
 if (process.env.WK_INSECURE_TLS === "1") process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // self-signed rehearsal certificate only
 const st = async () => {
   for (let i = 0; ; i++) { try { const r = await fetch(URL + "api/state", { headers: COOKIE ? { cookie: COOKIE } : {} }); const j = await r.json(); if (r.ok && j.phase) return j; } catch (e) {}
@@ -67,6 +67,9 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
   if (["none", "reported", "failed"].includes((await st()).phase)) {
     await desk.screenshot({ path: `${OUT}/0-start-desktop.png` });
     await drv.click("#again"); act("start season");
+    if (!COOKIE) { // public guest mode: the anonymous session is created by that press; follow it here and on the second screen
+      for (let i = 0; i < 20 && !COOKIE; i++) { const c = (await drv.context().cookies()).find(x => x.name === "wk_sid"); if (c) { COOKIE = `wk_sid=${c.value}`; await view.context().addCookies([{ name: "wk_sid", value: c.value, url: URL }]); } else await wait(250); }
+      if (COOKIE) act("guest session created"); }
   }
   // draft during setup
   await drv.waitForSelector("#confirm", { timeout: 60000 });

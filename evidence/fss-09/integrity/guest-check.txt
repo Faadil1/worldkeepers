@@ -1,0 +1,89 @@
+PASS  CONFIG.hosted_and_guest_refused  {"exit":2}
+PASS  CONFIG.public_host_required  {"exit":2}
+PASS  CONFIG.nonloopback_bind_refused  {"exit":2}
+PASS  CONFIG.scenario_switch_refused  {"exit":2}
+PASS  CONFIG.season_seed_refused  {"exit":2}
+PASS  CONFIG.test_mode_refused  {"exit":2}
+PASS  CONFIG.timing_override_refused  {"exit":2}
+PASS  CONFIG.nonloopback_rpc_refused  {"exit":2}
+PASS  CONFIG.expiry_required  {"exit":2}
+PASS  CONFIG.expiry_within_31_days  {"exit":2}
+(node:3942) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  BOOT.https_up  
+PASS  HEALTH.public_minimal  {"ok":true,"validator":"ok","mode":"guest","expiresAt":"2026-12-08T20:53:56.326Z","paused":false,"busy":false}
+PASS  ANON.game_opens_without_sign_in  {"status":200,"setCookie":false}
+PASS  HEADERS.security  {"csp":"default-src 'self'; img-src 'self' data:; style-src 'self'; "}
+PASS  ANON.state_is_start_screen_no_session  {"phase":"none","guest":true}
+PASS  ANON.published_model_readable  {"status":200}
+PASS  ANON.static_practice_html  {"status":200}
+PASS  ANON.static_replay_html  {"status":200}
+PASS  ANON.static_replays_season_1_json  {"status":200}
+PASS  ANON.static_practice_js  {"status":200}
+PASS  ANON.static_replay_js  {"status":200}
+PASS  ANON.static_fonts_public_sans_latin_400_normal_woff2  {"status":200}
+PASS  ANON.no_path_traversal__app_server_js  {"status":404}
+PASS  ANON.no_path_traversal__2e_2e_app_server_js  {"status":404}
+PASS  ANON.no_path_traversal__2fapp_2fserver_js  {"status":404}
+PASS  ANON.no_path_traversal__wk_hosted_seasons_json  {"status":404}
+PASS  ANON.action_without_session_refused  {"status":401}
+PASS  ANON.forged_session_refused  {"status":401}
+PASS  ANON.malformed_session_ignored  {"status":200}
+PASS  CSRF.missing_header_refused  {"status":403}
+PASS  CSRF.missing_origin_refused  {"status":403}
+PASS  CSRF.foreign_origin_refused  {"status":403}
+PASS  CSRF.lookalike_origin_refused  {"status":403}
+PASS  CSRF.cross_site_fetch_refused  {"status":403}
+PASS  CSRF.nothing_started  
+PASS  SESSION.anonymous_start_ok  {"status":200}
+PASS  SESSION.cookie_flags  {"setCookie":"wk_sid=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200; Secure"}
+PASS  SEASON.one_season_per_player  {"status":409}
+PASS  CAPACITY.second_player_busy  {"error":"Someone is playing the live world right now (one season at a time). Try again in about 9 minutes. The Practice Challenge and the recorded season work meanwhile.","busy":true,"retryAfterMins":9}
+PASS  CAPACITY.health_reports_busy  
+PASS  SEASON.reaches_planning  {"phase":"pre-season"}
+PASS  SECRECY.no_future_path_in_state  {"keys":24}
+PASS  SECRECY.sealed_season_not_in_state  {"scenarioHidden":"hidden until the report"}
+PASS  VALIDATION.unknown_type  {"status":400}
+PASS  VALIDATION.stake_too_big  {"status":400}
+PASS  VALIDATION.stake_string  {"status":400}
+PASS  VALIDATION.stake_fraction  {"status":400}
+PASS  VALIDATION.bad_side  {"status":400}
+PASS  VALIDATION.units_negative  {"status":400}
+PASS  VALIDATION.perp_size_too_big  {"status":400}
+PASS  VALIDATION.prototype_key  {"status":400}
+PASS  VALIDATION.oversized_body  {"status":413}
+PASS  VALIDATION.malformed_json  {"status":400}
+PASS  ERRORS.chain_error_sanitized  {"status":422,"error":"That does not match your price protection's current state."}
+PASS  VALIDATION.no_side_effects  {"available":100}
+PASS  RATELIMIT.actions_per_player  {"first429":28}
+PASS  RATELIMIT.anonymous_reads_per_address  {"first429":120}
+PASS  PROXY.spoofed_forwarding_headers_ignored  {"status":429}
+PASS  PROXY.other_address_unaffected  {"status":200}
+PASS  RATELIMIT.all_requests_per_address  {"first429":600}
+PASS  RECLAIM.abandoned_season_frees_the_slot  
+PASS  RECLAIM.returning_player_is_told  {"phase":"none","reclaimed":"stopped"}
+PASS  ISOLATION.second_player_starts  {"status":200}
+PASS  ISOLATION.other_player_cannot_read  {"a":"none","worldsDiffer":true}
+PASS  ISOLATION.other_player_cannot_act  {"status":409}
+PASS  ISOLATION.other_player_cannot_take_the_slot  {"status":503}
+PASS  ISOLATION.tampered_cookie_refused  {"status":401}
+PASS  ISOLATION.season_untouched  {"units":0}
+PASS  BROWSER.start_screen_without_sign_in  {}
+PASS  BROWSER.busy_message_with_practice  {"notice":"Someone is playing the live world right now (one season at a time). Try again in"}
+PASS  BROWSER.no_session_while_busy  
+PASS  BROWSER.restart_does_not_block  {}
+PASS  BROWSER.independent_sessions  {"first":true,"second":false}
+PASS  BROWSER.cookie_not_readable_by_script  {}
+PASS  BROWSER.no_console_errors  []
+PASS  KILL.api_paused  {"error":"The live world is paused by its owner. The Practice Challenge and the recorded season still work.","paused":true}
+PASS  KILL.no_new_seasons  {"status":503}
+PASS  KILL.static_still_served  
+PASS  KILL.resume  {"status":200}
+PASS  CAP.total_seasons  {"first":200,"second":503,"limit":true}
+PASS  CAP.sessions_full_while_all_play  {"first":200,"second":503}
+PASS  RATELIMIT.season_starts_per_address  {"codes":[200,200,200,200,200,200,429],"otherAddr":200}
+PASS  RECLAIM.long_reaches_settlement  {"phase":"settlement"}
+PASS  RECLAIM.settlement_closed_on_chain  {"phase":"reported","reclaimed":"closed"}
+PASS  RECLAIM.books_balance  {"expected":0,"available":0}
+PASS  EXPIRY.gone_and_exits  {"status":"closed","exit":0}
+86/86 guest checks passed

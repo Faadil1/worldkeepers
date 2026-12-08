@@ -191,7 +191,8 @@ class Season {
   async run() {
     // A failed keeper round is recorded and retried; only repeated consecutive failures stop the season.
     let fails = 0;
-    while (this.phase !== "reported") {
+    // `halted`: set by the server when a public guest abandons the season; the keeper stops and nothing more is sent.
+    while (this.phase !== "reported" && !this.halted) {
       try {
         const now = await L.chainTime(this.c);
         if (this.revealed.length < this.nTicks && now >= this.start + this.revealed.length * this.tickSecs) await this.revealNext();

@@ -1,0 +1,37 @@
+[Unit]
+Description=Worldkeepers public demo: game server in PUBLIC GUEST MODE (127.0.0.1:5180 only; the tunnel is the only way in)
+After=worldkeepers-validator.service
+Requires=worldkeepers-validator.service
+# The invite-only game uses the same port; only one of the two may run.
+Conflicts=worldkeepers-game.service
+
+[Service]
+Type=simple
+User=worldkeepers
+WorkingDirectory=/opt/worldkeepers
+EnvironmentFile=/etc/worldkeepers/public.env
+# The game talks only to the validator on loopback and is reached only by cloudflared on loopback.
+IPAddressDeny=any
+IPAddressAllow=localhost
+ExecStart=/usr/bin/node app/server.js
+# Exits with code 0 when WK_EXPIRES_AT passes; on-failure means it then stays stopped.
+Restart=on-failure
+RestartSec=5
+# Season registry and the kill-switch file live here: /var/lib/worldkeepers-public (PAUSE pauses the live world).
+StateDirectory=worldkeepers-public
+StateDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+# A season writes a short-lived operator key file here while it sets up its market, then deletes it.
+ReadWritePaths=/opt/worldkeepers/keys
+MemoryMax=3G
+TasksMax=256
+# Not enabled at boot: deploy/public-up.sh starts it after the security gate and the tunnel.

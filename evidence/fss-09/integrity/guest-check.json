@@ -1,0 +1,614 @@
+{
+ "at": "2026-12-08T15:02:33.410Z",
+ "long": true,
+ "commit": "7ebc6cb1ec0c5d38e2d949281dd32f62df8143e9",
+ "codeSha256": "b67b838ded2d2e0f9992f97ea5ce9a9a45783c1a9f04bf4b1f5cebe04290c0fe",
+ "skipped": [],
+ "results": [
+  {
+   "id": "CONFIG.hosted_and_guest_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.public_host_required",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.nonloopback_bind_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.scenario_switch_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.season_seed_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.test_mode_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.timing_override_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.nonloopback_rpc_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.expiry_required",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.expiry_within_31_days",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "BOOT.https_up",
+   "pass": true
+  },
+  {
+   "id": "HEALTH.public_minimal",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "validator": "ok",
+    "mode": "guest",
+    "expiresAt": "2026-12-08T20:53:56.326Z",
+    "paused": false,
+    "busy": false
+   }
+  },
+  {
+   "id": "ANON.game_opens_without_sign_in",
+   "pass": true,
+   "info": {
+    "status": 200,
+    "setCookie": false
+   }
+  },
+  {
+   "id": "HEADERS.security",
+   "pass": true,
+   "info": {
+    "csp": "default-src 'self'; img-src 'self' data:; style-src 'self'; "
+   }
+  },
+  {
+   "id": "ANON.state_is_start_screen_no_session",
+   "pass": true,
+   "info": {
+    "phase": "none",
+    "guest": true
+   }
+  },
+  {
+   "id": "ANON.published_model_readable",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_practice_html",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_replay_html",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_replays_season_1_json",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_practice_js",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_replay_js",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.static_fonts_public_sans_latin_400_normal_woff2",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ANON.no_path_traversal__app_server_js",
+   "pass": true,
+   "info": {
+    "status": 404
+   }
+  },
+  {
+   "id": "ANON.no_path_traversal__2e_2e_app_server_js",
+   "pass": true,
+   "info": {
+    "status": 404
+   }
+  },
+  {
+   "id": "ANON.no_path_traversal__2fapp_2fserver_js",
+   "pass": true,
+   "info": {
+    "status": 404
+   }
+  },
+  {
+   "id": "ANON.no_path_traversal__wk_hosted_seasons_json",
+   "pass": true,
+   "info": {
+    "status": 404
+   }
+  },
+  {
+   "id": "ANON.action_without_session_refused",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "ANON.forged_session_refused",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "ANON.malformed_session_ignored",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "CSRF.missing_header_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.missing_origin_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.foreign_origin_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.lookalike_origin_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.cross_site_fetch_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.nothing_started",
+   "pass": true
+  },
+  {
+   "id": "SESSION.anonymous_start_ok",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "SESSION.cookie_flags",
+   "pass": true,
+   "info": {
+    "setCookie": "wk_sid=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200; Secure"
+   }
+  },
+  {
+   "id": "SEASON.one_season_per_player",
+   "pass": true,
+   "info": {
+    "status": 409
+   }
+  },
+  {
+   "id": "CAPACITY.second_player_busy",
+   "pass": true,
+   "info": {
+    "error": "Someone is playing the live world right now (one season at a time). Try again in about 9 minutes. The Practice Challenge and the recorded season work meanwhile.",
+    "busy": true,
+    "retryAfterMins": 9
+   }
+  },
+  {
+   "id": "CAPACITY.health_reports_busy",
+   "pass": true
+  },
+  {
+   "id": "SEASON.reaches_planning",
+   "pass": true,
+   "info": {
+    "phase": "pre-season"
+   }
+  },
+  {
+   "id": "SECRECY.no_future_path_in_state",
+   "pass": true,
+   "info": {
+    "keys": 24
+   }
+  },
+  {
+   "id": "SECRECY.sealed_season_not_in_state",
+   "pass": true,
+   "info": {
+    "scenarioHidden": "hidden until the report"
+   }
+  },
+  {
+   "id": "VALIDATION.unknown_type",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_too_big",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_string",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_fraction",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.bad_side",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.units_negative",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.perp_size_too_big",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.prototype_key",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.oversized_body",
+   "pass": true,
+   "info": {
+    "status": 413
+   }
+  },
+  {
+   "id": "VALIDATION.malformed_json",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "ERRORS.chain_error_sanitized",
+   "pass": true,
+   "info": {
+    "status": 422,
+    "error": "That does not match your price protection's current state."
+   }
+  },
+  {
+   "id": "VALIDATION.no_side_effects",
+   "pass": true,
+   "info": {
+    "available": 100
+   }
+  },
+  {
+   "id": "RATELIMIT.actions_per_player",
+   "pass": true,
+   "info": {
+    "first429": 28
+   }
+  },
+  {
+   "id": "RATELIMIT.anonymous_reads_per_address",
+   "pass": true,
+   "info": {
+    "first429": 120
+   }
+  },
+  {
+   "id": "PROXY.spoofed_forwarding_headers_ignored",
+   "pass": true,
+   "info": {
+    "status": 429
+   }
+  },
+  {
+   "id": "PROXY.other_address_unaffected",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "RATELIMIT.all_requests_per_address",
+   "pass": true,
+   "info": {
+    "first429": 600
+   }
+  },
+  {
+   "id": "RECLAIM.abandoned_season_frees_the_slot",
+   "pass": true
+  },
+  {
+   "id": "RECLAIM.returning_player_is_told",
+   "pass": true,
+   "info": {
+    "phase": "none",
+    "reclaimed": "stopped"
+   }
+  },
+  {
+   "id": "ISOLATION.second_player_starts",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "ISOLATION.other_player_cannot_read",
+   "pass": true,
+   "info": {
+    "a": "none",
+    "worldsDiffer": true
+   }
+  },
+  {
+   "id": "ISOLATION.other_player_cannot_act",
+   "pass": true,
+   "info": {
+    "status": 409
+   }
+  },
+  {
+   "id": "ISOLATION.other_player_cannot_take_the_slot",
+   "pass": true,
+   "info": {
+    "status": 503
+   }
+  },
+  {
+   "id": "ISOLATION.tampered_cookie_refused",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "ISOLATION.season_untouched",
+   "pass": true,
+   "info": {
+    "units": 0
+   }
+  },
+  {
+   "id": "BROWSER.start_screen_without_sign_in",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "BROWSER.busy_message_with_practice",
+   "pass": true,
+   "info": {
+    "notice": "Someone is playing the live world right now (one season at a time). Try again in"
+   }
+  },
+  {
+   "id": "BROWSER.no_session_while_busy",
+   "pass": true
+  },
+  {
+   "id": "BROWSER.restart_does_not_block",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "BROWSER.independent_sessions",
+   "pass": true,
+   "info": {
+    "first": true,
+    "second": false
+   }
+  },
+  {
+   "id": "BROWSER.cookie_not_readable_by_script",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "BROWSER.no_console_errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "KILL.api_paused",
+   "pass": true,
+   "info": {
+    "error": "The live world is paused by its owner. The Practice Challenge and the recorded season still work.",
+    "paused": true
+   }
+  },
+  {
+   "id": "KILL.no_new_seasons",
+   "pass": true,
+   "info": {
+    "status": 503
+   }
+  },
+  {
+   "id": "KILL.static_still_served",
+   "pass": true
+  },
+  {
+   "id": "KILL.resume",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "CAP.total_seasons",
+   "pass": true,
+   "info": {
+    "first": 200,
+    "second": 503,
+    "limit": true
+   }
+  },
+  {
+   "id": "CAP.sessions_full_while_all_play",
+   "pass": true,
+   "info": {
+    "first": 200,
+    "second": 503
+   }
+  },
+  {
+   "id": "RATELIMIT.season_starts_per_address",
+   "pass": true,
+   "info": {
+    "codes": [
+     200,
+     200,
+     200,
+     200,
+     200,
+     200,
+     429
+    ],
+    "otherAddr": 200
+   }
+  },
+  {
+   "id": "RECLAIM.long_reaches_settlement",
+   "pass": true,
+   "info": {
+    "phase": "settlement"
+   }
+  },
+  {
+   "id": "RECLAIM.settlement_closed_on_chain",
+   "pass": true,
+   "info": {
+    "phase": "reported",
+    "reclaimed": "closed"
+   }
+  },
+  {
+   "id": "RECLAIM.books_balance",
+   "pass": true,
+   "info": {
+    "expected": 0,
+    "available": 0
+   }
+  },
+  {
+   "id": "EXPIRY.gone_and_exits",
+   "pass": true,
+   "info": {
+    "status": "closed",
+    "exit": 0
+   }
+  }
+ ]
+}

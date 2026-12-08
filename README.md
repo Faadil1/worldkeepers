@@ -32,8 +32,12 @@ future cannot be substituted after it is committed.
    - First-time players can open **three untimed practice lessons** (prevention, event protection, price
      protection) before the live season starts. They are calculated in the browser from the published model and
      labelled off-chain. No season clock runs during them.
-3. **Playtest URL:** none yet. A remote playtest is prepared ([runbook](docs/REMOTE_PLAYTEST.md)) but has **not**
-   been validated, so no URL is published.
+3. **Public URLs:** none live yet. FSS-09 prepares a public demo with no account, invite or wallet
+   ([runbook](docs/PUBLIC_DEMO.md)):
+   - a stable static site with Practice, Replay and the lessons, which works with the game machine off;
+   - a temporary Live World URL for real localnet seasons, one player at a time.
+
+   Neither has been published or checked from outside, so no URL is given here.
 4. **What is on-chain:**
    - the world (Merkle root over 8 salted days, public `rules_hash`), each day's reveal with its proof, and the
      event market's resolution by the world's PDA;
@@ -60,12 +64,14 @@ No directly comparable implementation (one committed simulated world driving bot
 and a perpetual's price) was found in the competitor sample we reviewed. Submissions are hidden, so that is
 "not found", not "unique".
 
-> **Release status:** FSS-08 (responsive and accessibility gate) on branch `fss-08-responsive`; FSS-07 stays on
-> `fss-07-polish` as its fallback, FSS-06 on `fss-06-comprehension`, the verified FSS-05 candidate on
+> **Release status:** FSS-09 (public deployment package: public guest mode, static site, quick-tunnel runbook) on
+> branch `fss-09-public`; FSS-08 (`7ebc6cb`, branch `fss-08-responsive`) is its verified fallback, FSS-07 stays on
+> `fss-07-polish`, FSS-06 on `fss-06-comprehension`, the verified FSS-05 candidate on
 > `fss-05-experience`, and v0.4 remains the protocol fallback. Playable on a local Solana test validator.
 > **No public or remote playtest URL is live.** No devnet or mainnet deployment, no real funds.
 > [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
 > Release gates (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
+> [`evidence/fss-09/FSS-09_RECEIPT.md`](evidence/fss-09/FSS-09_RECEIPT.md),
 > [`evidence/fss-08/FSS-08_RECEIPT.md`](evidence/fss-08/FSS-08_RECEIPT.md),
 > [`evidence/fss-07/FSS-07_RECEIPT.md`](evidence/fss-07/FSS-07_RECEIPT.md),
 > [`evidence/fss-06/FSS-06_RECEIPT.md`](evidence/fss-06/FSS-06_RECEIPT.md),
@@ -165,9 +171,23 @@ Automated browser runs covered heat wave, mild, late surge, mobile refund, hoste
 
 These are automated test results, not a security audit, human playtests, trading volume or production adoption.
 
-## Play remotely (planned)
+## Play remotely (prepared, not deployed)
 
-The hosted-mode package includes invite sign-in, isolated seasons, CSRF protection, request validation, rate limits, expiry, and a persistent game server/keeper backed by a local test validator. It was tested over HTTPS on the development machine only.
+**Public demo (FSS-09).** [`docs/PUBLIC_DEMO.md`](docs/PUBLIC_DEMO.md) has two parts.
+
+- **Stable static site** on Cloudflare Pages:
+  - Practice Challenge, Recorded Season Replay, and the three lessons on a frozen copy of the published model;
+  - no server and no chain, so it keeps working when the game machine is off.
+  - Built by `node deploy/build-static.js <dir>` and checked by `node deploy/verify-static.js <dir>`.
+- **Live World** in public guest mode (`WK_PUBLIC_GUEST=1`):
+  - **Access:** anonymous sessions with secure cookies, no account, invite or wallet.
+  - **Protection:** strict Origin/CSRF checks, rate limits, and one live season at a time.
+  - **Recovery:** abandoned seasons are reclaimed; there is a kill switch and an expiry.
+  - **Route:** a Cloudflare quick tunnel from the owner's OptiPlex that reaches only the game on `127.0.0.1:5180`.
+  - **Launch gate:** `deploy/public-up.sh` refuses to start unless `node scripts/guest-check.js <dir>` passed on the
+    same code.
+
+**Invite-only hosted mode (FSS-03).** The hosted-mode package includes invite sign-in, isolated seasons, CSRF protection, request validation, rate limits, expiry, and a persistent game server/keeper backed by a local test validator. It was tested over HTTPS on the development machine only.
 
 A real host must still be selected and authorized. The Caddy, systemd and firewall configuration has not been validated on a public host. Do not expose validator RPC, WebSocket or faucet ports. The proposed temporary host is the owner's Windows 11 OptiPlex under WSL2, reached through Cloudflare Tunnel with Access, or Tailscale Serve. See the [deployment guide](docs/DEPLOYMENT.md) and [human playtest protocol](docs/PLAYTEST_PROTOCOL.md).
 
@@ -200,7 +220,9 @@ through the browser and captures desktop and phone screenshots (`WK_DRIVE=phone`
 phone layout). `node scripts/capture-phases.js <outDir>` captures every phase at five widths
 while a season is played. `WK_HOSTED=1` turns on the invite-only hosted mode described in
 [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md); `node scripts/hosted-check.js <dir>` checks its
-security controls.
+security controls. `WK_PUBLIC_GUEST=1` turns on public guest mode ([`docs/PUBLIC_DEMO.md`](docs/PUBLIC_DEMO.md));
+`node scripts/guest-check.js <dir>` checks it. Neither protected mode can be combined with the testing switches, and
+the plain local mode is never published.
 
 ## Layout
 | Path | What |
@@ -216,7 +238,7 @@ security controls.
 | `proofs/analysis/void-reconcile.py` | void-scenario balance reconciliation from script A evidence |
 | `app/` | local game: `season.js` (world, markets, scripted counterparties and keeper on localnet), `server.js` (localhost API), `public/` (browser UI) |
 | `evidence/` | raw run JSON (every tx signature, error, balance), console logs, binary hashes |
-| `deploy/` | hosted-mode configuration templates, invite generator and validator service |
+| `deploy/` | hosted and public-guest service units, tunnel and firewall templates, launch gate, static-site builder and verifier, external checker |
 | `media/` | current demo, thumbnail and archived recordings |
 
 ## Pinned versions

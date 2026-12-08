@@ -1,0 +1,61 @@
+{
+  "strategy": {
+    "side": "yes",
+    "stake": 25,
+    "hedge": "long",
+    "size": 40,
+    "deposit": 15,
+    "build": 3,
+    "react": true,
+    "trim": 10
+  },
+  "drive": "desktop",
+  "world": "DtAZrupr6Sbxbome6kDesnWBWYD5Yxdvv1iMUQsCi2fe",
+  "actions": [
+    {
+      "at": "2026-12-08T15:03:06.896Z",
+      "what": "start season"
+    },
+    {
+      "at": "2026-12-08T15:03:07.151Z",
+      "what": "guest session created"
+    },
+    {
+      "at": "2026-12-08T15:03:10.959Z",
+      "what": "confirm plan",
+      "duringSetup": true
+    },
+    {
+      "at": "2026-12-08T15:03:23.746Z",
+      "what": "plan landed",
+      "failed": 0
+    },
+    {
+      "at": "2026-12-08T15:05:18.131Z",
+      "what": "build 1 after day 2"
+    },
+    {
+      "at": "2026-12-08T15:05:18.645Z",
+      "what": "build 1 landed",
+      "failed": 0
+    },
+    {
+      "at": "2026-12-08T15:06:38.789Z",
+      "what": "reduce hedge by 10 after day 4"
+    },
+    {
+      "at": "2026-12-08T15:06:39.554Z",
+      "what": "trim hedge landed",
+      "failed": 0
+    },
+    {
+      "at": "2026-12-08T15:10:02.694Z",
+      "what": "settle"
+    },
+    {
+      "at": "2026-12-08T15:10:11.715Z",
+      "what": "settle landed",
+      "failed": 0
+    }
+  ]
+}

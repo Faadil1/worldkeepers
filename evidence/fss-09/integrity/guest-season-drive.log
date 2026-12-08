@@ -1,0 +1,22 @@
+(node:5267) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+start season
+guest session created
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ✓ Your plan: recorded 5 transactions on the local chain · City log
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 1 | card: Day 3 could need more power than you supply
+build 1 after day 2
+  ok   ✓ Building: recorded 1 transaction on the local chain · City log
+build 1 landed
+reduce hedge by 10 after day 4
+  ok   ✓ Price protection: recorded 1 transaction on the local chain · City log
+trim hedge landed
+build refused after season: true
+settle
+  ok   ✓ Closing the season: recorded 4 transactions on the local chain · City log
+settle landed
+{"scenario":"mild","event":{"outcome":"NO","refunded":false,"noMarket":false,"deadlineDay":5},"treasury":{"available":33.310334,"eventStake":25,"eventSide":"YES","eventState":2,"eventProceeds":0,"perpCollateral":15,"perpProceeds":13.025334,"infraSpent":39.715},"units":4,"repairsWithoutUnits":0,"report":{"blackoutTicks":"0","repairCost":"0","repairPaid":"0","survived":true,"available":"33310334"}}
+detached-button retries: 1
+errors: []

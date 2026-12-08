@@ -1,0 +1,28 @@
+[Unit]
+Description=Worldkeepers public demo: Cloudflare quick tunnel to 127.0.0.1:5180 only (a random https://*.trycloudflare.com URL)
+After=network-online.target
+Wants=network-online.target
+# Started first by deploy/public-up.sh (the game needs the tunnel's host name); deploy/public-down.sh stops both.
+# Not enabled at boot: every start makes a NEW random URL, so a reboot never silently republishes the game.
+
+[Service]
+Type=simple
+# A quick tunnel needs no Cloudflare account, no login and no credentials file. It routes ONLY to the one --url below:
+# the validator (8899/8900/9900), SSH and everything else on this host stay unreachable through it.
+ExecStart=cloudflared tunnel --no-autoupdate --metrics 127.0.0.1:20241 --url http://127.0.0.1:5180
+Restart=on-failure
+RestartSec=10
+DynamicUser=true
+# Quick tunnels refuse to start when a config.yml is found; hide any named-tunnel config so it cannot be picked up.
+InaccessiblePaths=-/etc/cloudflared -/usr/local/etc/cloudflared
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+MemoryMax=512M

@@ -1,0 +1,18 @@
+{
+ "record": "run-2026-12-08T15-03-06-897Z.json",
+ "phase": "reported",
+ "start": 100,
+ "infraSpent": 39.715,
+ "eventStake": 25,
+ "perpCollateral": 15,
+ "eventProceeds": 0,
+ "perpProceeds": 13.025334,
+ "repairPaid": 0,
+ "expected": 33.310334,
+ "available": 33.310334,
+ "difference": 0,
+ "reportAvailable": "33310334",
+ "vaultBalance": "33310334",
+ "vaultMatches": true,
+ "pass": true
+}

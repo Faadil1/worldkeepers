@@ -178,6 +178,9 @@ All links point at the `v0.4` branch of the public repository.
 | Polish, narration and deployment receipt (FSS-04) | https://github.com/Faadil1/worldkeepers/blob/v0.4/evidence/v0.4/FSS-04_RECEIPT.md |
 | UX audit | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/UX_AUDIT.md |
 | Hosted playtest package (not deployed) | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEPLOYMENT.md |
+| Public demo runbook (FSS-09, branch `fss-09-public`; not deployed) | https://github.com/Faadil1/worldkeepers/blob/fss-09-public/docs/PUBLIC_DEMO.md |
+| Public demo: stable Practice and Replay site | **fill in after Part A of PUBLIC_DEMO.md** (e.g. `https://worldkeepers.pages.dev`) |
+| Public demo: Live World (temporary) | **fill in after Part B**; the quick-tunnel URL changes on every restart |
 | Demo storyboard and voice-over script | https://github.com/Faadil1/worldkeepers/blob/v0.4/docs/DEMO_STORYBOARD.md |
 
 ## Evidence
@@ -201,7 +204,10 @@ identity on a local validator.
 
 ## Limitations
 - **Localnet only.** Worldkeepers is not deployed to devnet or mainnet, and no hosted playtest is
-  live. Every transaction so far ran on a local test validator. The hosted-playtest package in
+  live. The FSS-09 public demo ([`PUBLIC_DEMO.md`](PUBLIC_DEMO.md)) is prepared, not published.
+  When it runs:
+  - its Live World is one season at a time on the owner's machine, with no uptime guarantee;
+  - its Practice and Replay site is static. Every transaction so far ran on a local test validator. The hosted-playtest package in
   [`DEPLOYMENT.md`](DEPLOYMENT.md) also runs a local validator, on the host; see
   [`DEVNET_PLAN.md`](DEVNET_PLAN.md) for devnet.
 - **Single-player against scripts.** One human per local server. The market maker, underwriter
@@ -274,5 +280,6 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Narrated video from the FSS-03 footage | done: `media/worldkeepers-demo-narrated.mp4` (118.6 s). **Owner to listen** |
 | Choose primary video (narrated or silent) | **owner action** |
 | Hosted playtest (HTTPS, invited testers) | **not deployed**: the OptiPlex plan is ready; the machine was not reachable from the build session ([`DEPLOYMENT.md`](DEPLOYMENT.md)) |
+| Public demo for judges (no account) | **prepared, not deployed** ([`PUBLIC_DEMO.md`](PUBLIC_DEMO.md)). Owner steps, in order: (1) publish the static site (Part A, free Cloudflare account); (2) on the OptiPlex, run the security gate and `public-up.sh` (Part B); (3) run the phone-on-cellular checks (B6); (4) only then put both URLs in the form. If (2) or (3) cannot pass in time, submit the static site URL alone and keep the invite-only hosted mode as a labelled secondary option |
 | Share with outside testers (e.g. Benita) | **owner review first** |
 | Submit on the hackathon platform (form, links, team) | **owner action** |

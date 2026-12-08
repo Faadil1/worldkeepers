@@ -1,0 +1,171 @@
+{
+ "at": "2026-12-08T14:55:15.264Z",
+ "axe": true,
+ "results": [
+  {
+   "id": "START.390x844.practice_card",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "START.390x844.live_world_card",
+   "pass": true,
+   "info": {
+    "live": "https://example-demo.trycloudflare.com/"
+   }
+  },
+  {
+   "id": "START.390x844.labels_distinguish_kinds",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "START.390x844.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.390x844.start",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "LEARN.390x844.uses_frozen_model",
+   "pass": true,
+   "info": {
+    "hottestDay": "1.25"
+   }
+  },
+  {
+   "id": "LEARN.390x844.three_lessons",
+   "pass": true,
+   "info": [
+    "1 of 3 · PreventionAdd supply, light mor",
+    "2 of 3 · Event protectionCover the heat,",
+    "3 of 3 · Price protectionMove the price,"
+   ]
+  },
+  {
+   "id": "PRACTICE.390x844.played_to_result",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "PRACTICE.390x844.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.390x844.practice_result",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "REPLAY.390x844.played_to_end",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "REPLAY.390x844.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.390x844.replay_end",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "START.1366x768.practice_card",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "START.1366x768.live_world_card",
+   "pass": true,
+   "info": {
+    "live": "https://example-demo.trycloudflare.com/"
+   }
+  },
+  {
+   "id": "START.1366x768.labels_distinguish_kinds",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "START.1366x768.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.1366x768.start",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "LEARN.1366x768.uses_frozen_model",
+   "pass": true,
+   "info": {
+    "hottestDay": "1.25"
+   }
+  },
+  {
+   "id": "LEARN.1366x768.three_lessons",
+   "pass": true,
+   "info": [
+    "1 of 3 · PreventionAdd supply, light mor",
+    "2 of 3 · Event protectionCover the heat,",
+    "3 of 3 · Price protectionMove the price,"
+   ]
+  },
+  {
+   "id": "PRACTICE.1366x768.played_to_result",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "PRACTICE.1366x768.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.1366x768.practice_result",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "REPLAY.1366x768.played_to_end",
+   "pass": true,
+   "info": {}
+  },
+  {
+   "id": "REPLAY.1366x768.no_overflow",
+   "pass": true
+  },
+  {
+   "id": "A11Y.1366x768.replay_end",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "OFFLINE.no_game_server_calls",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "OFFLINE.no_other_origins_and_no_missing_assets",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "OFFLINE.no_console_errors",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "PACKAGE.required_files",
+   "pass": true,
+   "info": []
+  },
+  {
+   "id": "PACKAGE.nothing_private",
+   "pass": true,
+   "info": []
+  }
+ ]
+}
