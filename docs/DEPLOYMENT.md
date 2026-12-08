@@ -70,7 +70,7 @@ host controls keep those ports private:
 | Safe error handling | Chain errors are mapped to plain messages. Stack traces and internal errors stay in the server log. A failed season shows a generic message |
 | Session ownership and isolation | One season per invite, keyed by the invite ID. A tester can only read or act on their own season |
 | No concurrent users on one treasury | Each season has its own world, treasury and keys. `WK_MAX_SEASONS` (default 1) caps how many run at once; others get "try again in about 10 minutes" |
-| Testing switches | `WK_SCENARIO` and `WK_TEST_UNLAUNCHABLE` are refused: hosted seasons are always random |
+| Testing switches | `WK_SCENARIO`, `WK_SEASON_SEED` and `WK_TEST_UNLAUNCHABLE` are refused: hosted seasons are always freshly drawn |
 | Health checks | `GET /healthz` (public) returns only `ok`, validator `ok`/`unreachable`, the mode and the expiry time |
 | Expiry / shutdown | `WK_EXPIRES_AT` is required. After it, every request gets `410` and the process exits with code 0, so systemd does not restart it. To stop early: `systemctl stop worldkeepers-game worldkeepers-validator` |
 | Security headers | CSP `default-src 'self'` (no inline script or style), `frame-ancestors 'none'`, `nosniff`, `no-referrer` |

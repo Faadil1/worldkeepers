@@ -1,0 +1,4 @@
+2026-12-08T02:39:11.148Z Worldkeepers local server on http://127.0.0.1:5180
+2026-12-08T02:39:16.945Z season started: local
+2026-12-08T02:39:32.275Z action perp by local refused: Trade refused by the perp engine: {"InstructionError":[2,{"Custom":14}]} | Program Perco1ator111111111111111111111111111111111 failed: custom program error: 0xe | Program 2n68r4p2UG5bLw983rSWdYd
+evidence: /home/user/worldkeepers/worldkeepers/evidence/fss-05/playtest/run-2026-12-08T02-39-16-942Z.json

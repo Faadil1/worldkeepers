@@ -1,0 +1,3 @@
+refund exit=0 leak=0 verify=0 wall=392s record=evidence/fss-05/playtest/run-2026-12-08T02-54-30-802Z.json
+margin-loss exit=0 leak=0 verify=0 wall=392s record=evidence/fss-05/playtest/run-2026-12-08T03-01-06-934Z.json
+ALLDONE

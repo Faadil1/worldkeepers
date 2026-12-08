@@ -1,0 +1,9 @@
+{
+  "dir": "/tmp/claude-0/s/108598289117/scratchpad/fss05/a2-rerun/margin-loss",
+  "record": "evidence/fss-05/playtest/run-2026-12-08T03-01-06-934Z.json",
+  "responses": 569,
+  "apiResponses": 534,
+  "failures": [],
+  "failureCount": 0,
+  "pass": true
+}

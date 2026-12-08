@@ -185,9 +185,12 @@ function budgetBar(grid, ins, hedge, total, label, isDraft) {
   return `<div class="budget ${isDraft ? "draft" : ""}"><span class="g" data-css="width:${pct(grid)}"></span><span class="i" data-css="width:${pct(ins)}"></span><span class="h" data-css="width:${pct(hedge)}"></span><span class="r" data-css="width:${pct(rest)}"></span></div>
     <div class="budget-legend"><span><i class="g"></i>Grid ${fmt(grid)}</span><span><i class="i"></i>Insurance ${fmt(ins)}</span><span><i class="h"></i>Hedge lock ${fmt(hedge)}</span><span><i class="r"></i>${label} ${fmt(rest)}</span></div>`;
 }
+// The exchange asks for an initial margin of 20 % of notional; at the reference price 1.000 a lock covers
+// up to 5 × its size. 4.9 × keeps a small safety margin. Exposure moves in steps of 5.
+const maxExposure = (lock, held = 0) => Math.max(0, Math.floor((lock * 4.9 - held) / 5) * 5);
 function hedgeWords(size, lock) {
   const per = size * 0.1, wipe = size ? lock / size : 0;
-  return `Each 0.10 move in the power price changes it by <b>${fmt(per)}</b>. ${lock > 0 ? `The lock of ${fmt(lock)} absorbs a move of about ${fmt(wipe)} against you; the engine liquidates earlier, because it keeps a margin.` : "With no lock, the engine refuses the position."}`;
+  return `Each 0.10 move in the power price changes it by <b>${fmt(per)}</b>. ${lock > 0 ? `The lock of ${fmt(lock)} absorbs a move of about ${fmt(wipe)} against you; the exchange closes it earlier, because it keeps a safety margin.` : "With no lock, the exchange refuses the position."} The exchange needs a lock of at least a fifth of the exposure.`;
 }
 
 // The public outlook as eight columns: revealed days solid, sealed days as the published model's 95 % range.
@@ -219,14 +222,14 @@ function sheetPlan() {
     <p>Pays cash if the heat comes; it does not prevent a blackout. ${draft.insSide === "no" ? "“No heat” pays if <b>no</b> day 1–5 reaches the heat line." : "Pays if any of days 1–5 reaches the heat line."} Published odds of heat by day 5: <b>${Math.round(pYes() * 100)} %</b>. ${draft.insSide ? `A win returns about <b>${fmt(insWin(draft.insSide, draft.insAmt))}</b> for your ${fmt(draft.insAmt)}; otherwise the ${fmt(draft.insAmt)} is lost.` : ""} The scripted underwriter prices its side so neither side is favoured on average. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p></div>
   <div class="row" data-row="hedge"><div class="row-head"><b><small>Price protection</small> Price hedge</b>
       <span class="seg"><button data-hedge="" class="${!draft.hedgeDir ? "on" : ""}">None</button><button data-hedge="long" class="${draft.hedgeDir === "long" ? "on" : ""}">Price rises</button><button data-hedge="short" class="${draft.hedgeDir === "short" ? "on" : ""}">Price falls</button></span></div>
-    ${draft.hedgeDir ? `<div class="row-head sub"><span>Exposure</span>${stepper("hedgeSize", draft.hedgeSize, 5, 200, 5)}</div><div class="row-head sub"><span>Lock</span>${stepper("hedgeLock", draft.hedgeLock, 0, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div><p>${hedgeWords(draft.hedgeSize, draft.hedgeLock)} Grid units cost 10 × the price index, and repairs scale with it too. <i>Risk:</i> the price moves the other way and you lose up to the lock.</p>` : `<p>Offsets rising costs: repairs and new units are priced in the city's power price index. Open it now; once day 1 is revealed you can only reduce or close it.</p>`}</div>
+    ${draft.hedgeDir ? `<div class="row-head sub"><span>Exposure</span>${stepper("hedgeSize", draft.hedgeSize, 5, Math.max(5, Math.min(200, maxExposure(draft.hedgeLock))), 5)}</div><div class="row-head sub"><span>Lock</span>${stepper("hedgeLock", draft.hedgeLock, 2, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div><p>${hedgeWords(draft.hedgeSize, draft.hedgeLock)} Grid units cost 10 × the price index, and repairs scale with it too. <i>Risk:</i> the price moves the other way and you lose up to the lock.</p>` : `<p>Offsets rising costs: repairs and new units are priced in the city's power price index. Open it now; once day 1 is revealed you can only reduce or close it.</p>`}</div>
   <div class="confirm"><button id="confirm" class="primary" ${queued || left < -0.001 ? "disabled" : ""}>${btn}</button>
     <span class="muted">${p === "setup" ? "Halden is being set up on the local chain (about 13 s). Plan meanwhile." : `Reserve after the plan: ${fmt(left)}`}</span></div>`;
 }
 function sheetRun() {
   const r = run, failed = r.steps.filter(s => s.status === "failed");
   const icon = s => ({ waiting: "○", sending: "◐", done: "●", failed: "✕" })[s.status];
-  return `<h2>${esc(r.title)} <span class="tag ${r.done ? (failed.length ? "warn" : "ok") : ""}">${r.done ? (failed.length ? `${r.steps.length - failed.length} of ${r.steps.length} landed` : "on-chain") : "sending"}</span></h2>
+  return `<h2>${esc(r.title)} <span class="tag ${r.done ? (failed.length ? "warn" : "ok") : ""}">${r.done ? (failed.length ? `${r.steps.length - failed.length} of ${r.steps.length} landed` : "recorded") : "sending"}</span></h2>
   <ol class="steps">${r.steps.map((s, i) => `<li class="${s.status}"><span class="ic">${icon(s)}</span><div><b>${esc(s.label)}</b>
     ${s.txs.map(t => `<div class="tx"><code>${short(t.sig)}</code> ${esc(t.text)}</div>`).join("")}
     ${s.status === "failed" ? `<div class="err">${esc(s.error)}</div><button class="small" data-retry="${i}">Retry</button>` : ""}</div></li>`).join("")}</ol>
@@ -255,16 +258,19 @@ function sheetBuild() {
 function sheetHedge() {
   const pp = S.perp || {}, open = !!pp.position_units, planning = phase() === "pre-season" || phase() === "setup";
   const head = open ? `<p>Position: <b>${pp.position_units > 0 ? "gains if the price rises" : "gains if the price falls"}</b>, exposure ${fmt(Math.abs(pp.position_units), 0)}, lock ${fmt(pp.capital)}. Profit and loss now <b>${signed(pp.pnl)}</b> at price ${fmt(pp.price, 3)}.</p>`
-    : pp.capital > 0 || pp.uncreditedClaim > 0 ? `<p>Flat. ${fmt(pp.capital)} of collateral${pp.uncreditedClaim > 0 ? ` and ${fmt(pp.uncreditedClaim)} of profit` : ""} wait in the perp engine.</p>` : `<p>No position. The price index now: ${fmt(pp.price, 3)}.</p>`;
+    : pp.capital > 0 || pp.uncreditedClaim > 0 ? `<p>Flat. ${fmt(pp.capital)} of your lock${pp.uncreditedClaim > 0 ? ` and ${fmt(pp.uncreditedClaim)} of profit` : ""} wait at the exchange.</p>` : `<p>No position. The price index now: ${fmt(pp.price, 3)}.</p>`;
   const rule = `<p class="muted">Game rule of this hosted version (not a protocol limit): hedges are opened during planning; after day 1 is revealed they can only be reduced or closed.</p>`;
   if (planning && now() < S.start) { // before day 1: open, add or reduce freely (new collateral allowed)
     const avail = Math.floor(S.treasury.available); hedgeAdj.lock = clamp(hedgeAdj.lock, 0, Math.min(100, avail));
+    const same = !open || Math.sign(pp.position_units) === (hedgeAdj.dir === "long" ? 1 : -1);
+    const cap = same ? Math.min(200, maxExposure(hedgeAdj.lock + (pp.capital || 0), open ? Math.abs(pp.position_units) : 0)) : Math.abs(pp.position_units) - 1;
+    if (cap >= 5) hedgeAdj.size = clamp(hedgeAdj.size, 5, cap);
     return `<h3>Price hedge</h3>${head}
   <div class="row-head sub"><span>Direction</span><span class="seg"><button data-hadj="long" class="${hedgeAdj.dir === "long" ? "on" : ""}">Price rises</button><button data-hadj="short" class="${hedgeAdj.dir === "short" ? "on" : ""}">Price falls</button></span></div>
-  <div class="row-head sub"><span>Exposure</span>${stepper("hSize", hedgeAdj.size, 5, 200, 5)}</div>
+  <div class="row-head sub"><span>Exposure</span>${stepper("hSize", hedgeAdj.size, 5, Math.max(5, cap), 5)}</div>
   <div class="row-head sub"><span>Add lock</span>${stepper("hLock", hedgeAdj.lock, 0, Math.max(hedgeAdj.lock, Math.min(100, avail)), 1)}</div>
   <p class="muted">${hedgeWords(hedgeAdj.size, hedgeAdj.lock + (pp.capital || 0))} Until day 1 you can open or add; after that, only reduce or close.</p>
-  <div class="confirm"><button class="primary" data-go="hedge">${open ? (Math.sign(pp.position_units) === (hedgeAdj.dir === "long" ? 1 : -1) ? "Add" : "Reduce") : "Open"} ${hedgeAdj.size}</button>${open ? `<button data-go="close">Close the hedge</button>` : ""}</div>`;
+  <div class="confirm"><button class="primary" data-go="hedge" ${cap < 5 ? "disabled" : ""}>${open ? (Math.sign(pp.position_units) === (hedgeAdj.dir === "long" ? 1 : -1) ? "Add" : "Reduce") : "Open"} ${hedgeAdj.size}</button>${open ? `<button data-go="close">Close the hedge</button>` : ""}</div>`;
   }
   if (!open) return `<h3>Price hedge</h3>${head}${planning ? "" : rule}${!open && (pp.capital > 0 || pp.uncreditedClaim > 0) ? `<div class="confirm"><button data-go="collect">Bring it home</button></div>` : ""}`;
   const max = Math.abs(Math.round(pp.position_units)); hedgeAdj.dir = pp.position_units > 0 ? "short" : "long"; hedgeAdj.lock = 0;
@@ -291,7 +297,7 @@ function tools() {
 function sheetSeason() {
   const p = phase(), k = lastDay(), card = currentCard(), t = now();
   let head;
-  if (p === "pre-season") head = `<h2>Plan on-chain <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">This wait is the world’s, not yours: the heat-insurance market has to stay open to every player for at least a minute, and day 1 is revealed by the chain clock, which cannot be hurried. You can still build, and add to your hedge until day 1. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Insurance is still open for ${mmss(S.commitEnd - t)}.` : ""}</p>`;
+  if (p === "pre-season") head = `<h2>Plan recorded <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">This wait is the world’s, not yours: the heat-insurance market has to stay open to every player for at least a minute, and day 1 is revealed by the chain clock, which cannot be hurried. You can still build, and add to your hedge until day 1. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Insurance is still open for ${mmss(S.commitEnd - t)}.` : ""}</p>`;
   else if (card) head = `<div class="card"><h2>${card.title}</h2><p>${card.text}</p><div class="confirm">${card.acts.map(a => `<button class="primary" data-tool="${a}">${a === "build" ? "Build…" : "Hedge…"}</button>`).join("")}<button data-dismiss="${card.key}">Not now</button></div></div>`;
   else {
     const sv = k >= 0 && S.city.service[k];
@@ -373,7 +379,9 @@ function wire(root) {
     const s = b.parentElement, id = s.dataset.id, d = Number(b.dataset.d) * Number(s.dataset.step), min = Number(s.dataset.min), max = Number(s.dataset.max);
     const set = { units: v => draft.units = v, insAmt: v => draft.insAmt = v, hedgeSize: v => draft.hedgeSize = v, hedgeLock: v => draft.hedgeLock = v, buildN: v => buildN = v, hSize: v => hedgeAdj.size = v, hLock: v => hedgeAdj.lock = v };
     const get = { units: draft.units, insAmt: draft.insAmt, hedgeSize: draft.hedgeSize, hedgeLock: draft.hedgeLock, buildN, hSize: hedgeAdj.size, hLock: hedgeAdj.lock };
-    set[id](clamp(get[id] + d, min, max)); render();
+    set[id](clamp(get[id] + d, min, max));
+    if (draft.hedgeSize > maxExposure(draft.hedgeLock)) draft.hedgeSize = Math.max(5, maxExposure(draft.hedgeLock));
+    render();
   });
   root.querySelectorAll("[data-ins]").forEach(b => b.onclick = () => { draft.insSide = b.dataset.ins || null; render(); });
   root.querySelectorAll("[data-hedge]").forEach(b => b.onclick = () => { draft.hedgeDir = b.dataset.hedge || null; render(); });

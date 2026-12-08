@@ -1,0 +1,20 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ● Build 3 grid units 64wjP…MN13 You built 3 grid units (+0.15 GW), in service from tick 1.
+  ok   ● Insurance: 25 on “heat comes” 25yA8…d62u The scripted underwriter staked 19.77 on NO against your 25, priced so neither side is favoured under the published odds (heat by day 5: 56 %). SBHDB…sjuE Yo
+  ok   ● Hedge: gain if the price rises, exposure 40, lock 15 5thmT…Eynp You moved 15 from your treasury into the hedge lock. 2ANtK…3Lzj You went long 40 units of the city index.
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 3 | card: Day 3 could ask up to 1.25 GW
+build 3 after day 2
+  ok   ● Build 3 units 121oC…xj3m You built 3 grid units (+0.15 GW), in service from tick 3.
+build 3 landed
+build refused after season: true
+settle
+  ok   ● Close the hedge 57b9Z…o1ge You closed your hedge (40 units at the exchange price).
+  ok   ● Bring hedge credits home 2asN3…ygcp Converted 20.482487 of released profit into your hedge lock. 5oXuc…ueFN 35.098949 test tokens returned from the exchange to your treasury (measured).
+  ok   ● Pay repairs (95.39) and close the season N5p4B…KKDG Season settled: 3 blackout ticks. The repair bill was 95.39, but your treasury could pay only 60.40. Parts of the city stay dark.
+settle landed
+{"scenario":"heatwave","event":{"outcome":null,"refunded":true,"noMarket":false,"deadlineDay":5},"treasury":{"available":0,"eventStake":25,"eventSide":"YES","eventState":2,"eventProceeds":25,"perpCollateral":15,"perpProceeds":35.098949,"infraSpent":59.7},"units":6,"repairsWithoutUnits":553.0431249999999,"report":{"blackoutTicks":"3","repairCost":"95385625","repairPaid":"60398949","survived":false,"available":"0"}}
+detached-button retries: 0
+errors: []

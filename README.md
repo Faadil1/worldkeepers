@@ -161,20 +161,23 @@ Build once (see "Reproduce" below), then:
 scripts/localnet.sh start          # verifies fixture hashes, loads the four programs
 node app/server.js                 # http://127.0.0.1:5180 (binds to localhost only)
 ```
-Open the page and press **Start a season**. Setup takes about a minute. The card under the city
-always says what to do next, and its button does it (on a phone, the button sits in the bottom
-dock, next to the Build / Insure / Hedge tabs):
+Open the page and press **Start a season** (a season takes about seven minutes). You can draft
+your plan while Halden is set up (about 13 s); nothing is sent until you confirm it.
 
-1. **Plan** (about 4 minutes): insure against the heat wave or bet against it, open a price
-   hedge, and build grid units.
-2. **Season**: one day is revealed every 30 seconds. The forecast rules out seasons that no
-   longer fit. Units you build now protect from the next day.
-3. **Settle**: the world settles the insurance from its own days. Close your hedge, bring its
+1. **Plan** (80 s): build grid units, insure against the heat (or against it not coming) at the
+   published odds, and open a price hedge. Each confirmed action shows its transactions as they land.
+2. **Season**: one day is revealed every 40 seconds. The outlook narrows as days are revealed.
+   Units you build protect from the next day. Hedges can only be reduced or closed once day 1 is
+   revealed (a game rule of this version, not a protocol rule). A card appears only when a day
+   needs a decision.
+3. **Settle**: the world settles the insurance from its own days. Close the hedge, bring its
    credits home, then pay repairs to close the season.
-4. **Report**: the outcome of each tool, the sealed season revealed, and five reference
-   strategies from the integrated test.
+4. **Report**: why it turned out that way, one line per tool, from settled numbers.
 
-The season is random. For testing, `WK_SCENARIO=heatwave|mild|lateSurge` fixes it, and
+`/replay.html` steps through a recorded season without waiting (read-only).
+
+The season is random. For testing only (refused in hosted mode), `WK_SCENARIO=heatwave|mild|lateSurge`
+forces the climate family, `WK_SEASON_SEED=<64 hex>` makes the draw reproducible, and
 `WK_TICK_SECS` changes the day length. `node scripts/playtest.js <outDir>` plays a whole season
 through the browser and captures desktop and phone screenshots (`WK_DRIVE=phone` plays it on the
 phone layout). `node scripts/capture-phases.js <outDir>` captures every phase at five widths

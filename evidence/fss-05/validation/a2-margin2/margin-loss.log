@@ -1,0 +1,15 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 2 actions
+confirm plan
+  ok   ● Build 4 grid units 5gv4v…MAw9 You built 4 grid units (+0.2 GW), in service from tick 1.
+  ok   ● Hedge: gain if the price falls, exposure 95, lock 20 47VRz…6gBS You moved 20 from your treasury into the hedge lock. 58qxD…hSd1 You went short 95 units of the city index.
+plan landed
+build refused after season: true
+settle
+  ok   ● Close the hedge 2iFSY…hRKC You closed your hedge (-46.216344 units at the exchange price).
+  ok   ● Bring hedge credits home 5mDwt…mZ5H Converted 2.043659 of released profit into your hedge lock. 66eKm…bEcj 7.5291 test tokens returned from the exchange to your treasury (measured).
+  ok   ● Pay repairs (19.00) and close the season 2Qwab…DGLH Season settled: 1 blackout tick. Your treasury paid the full repair bill of 19.00.
+settle landed
+{"scenario":"heatwave","event":{"outcome":null,"refunded":false,"noMarket":true,"deadlineDay":5},"treasury":{"available":28.53285,"eventStake":0,"eventSide":null,"eventState":0,"eventProceeds":0,"perpCollateral":20,"perpProceeds":7.5291,"infraSpent":40},"units":4,"repairsWithoutUnits":183.0125,"report":{"blackoutTicks":"1","repairCost":"18996250","repairPaid":"18996250","survived":true,"available":"28532850"}}
+detached-button retries: 0
+errors: []

@@ -1,0 +1,2 @@
+late-phone-no exit=0 leak=0 verify=0 wall=434s record=evidence/fss-05/playtest/run-2026-12-08T03-07-43-523Z.json
+ALLDONE

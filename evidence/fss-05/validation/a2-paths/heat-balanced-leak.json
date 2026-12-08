@@ -1,0 +1,9 @@
+{
+  "dir": "/tmp/claude-0/s/108598289117/scratchpad/fss05/a2-paths/heat-balanced",
+  "record": "evidence/fss-05/playtest/run-2026-12-08T02-15-44-827Z.json",
+  "responses": 632,
+  "apiResponses": 597,
+  "failures": [],
+  "failureCount": 0,
+  "pass": true
+}

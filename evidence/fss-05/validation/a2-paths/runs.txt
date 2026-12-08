@@ -1,0 +1,7 @@
+heat-balanced exit=0 leak=0 verify=0 wall=436s record=evidence/fss-05/playtest/run-2026-12-08T02-15-44-827Z.json
+mild-noins-short exit=0 leak=0 verify=0 wall=392s record=evidence/fss-05/playtest/run-2026-12-08T02-23-04-289Z.json
+late-phone-no exit=0 leak=0 verify=0 wall=435s record=evidence/fss-05/playtest/run-2026-12-08T02-29-40-741Z.json
+refund exit=2 leak=na verify=na wall=133s record=none
+margin-loss exit=1 leak=0 verify=0 wall=389s record=evidence/fss-05/playtest/run-2026-12-08T02-39-16-942Z.json
+random-default exit=0 leak=0 verify=0 wall=435s record=evidence/fss-05/playtest/run-2026-12-08T02-45-49-992Z.json
+ALLDONE

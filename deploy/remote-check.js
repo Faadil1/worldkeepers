@@ -56,6 +56,7 @@ function probe(host, port) {
     r = await req("api/state", { headers: { cookie: COOKIE } }); body = await r.text(); let j = {}; try { j = JSON.parse(body); } catch (e) {}
     check("AUTHED.state_readable", r.status === 200 && !!j.phase, { status: r.status, phase: j.phase });
     if (j.phase && j.phase !== "reported") check("AUTHED.sealed_season_hidden", j.scenarioLabel == null && !/scenarioName/.test(body), { scenarioHidden: j.scenarioHidden });
+    if (j.phase && j.phase !== "reported") check("AUTHED.no_future_path", !("forecast" in j) && j.family == null, { keys: Object.keys(j).length });
     r = await req("api/action", { method: "POST", headers: { cookie: COOKIE, "content-type": "application/json", "x-wk": "1", origin: "https://evil.example" }, body: "{}" });
     check("AUTHED.foreign_origin_refused", r.status === 403, { status: r.status });
   } else console.log("(no WK_REMOTE_COOKIE: signed-in checks skipped)");

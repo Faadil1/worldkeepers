@@ -1,0 +1,102 @@
+[
+ {
+  "tag": "late-phone-no",
+  "exit": "0",
+  "leak": "0",
+  "verify": "0",
+  "wall": "434s",
+  "available": 22.791368,
+  "reconcileDiff": 0,
+  "vaultMatches": true,
+  "survived": true,
+  "family": "lateSurge",
+  "ins": "NO 20 -> 0.00",
+  "underwriter": "25.29 vs model 25.25",
+  "hedge": "15 -> 24.10",
+  "unitsRepairs": "5 units, repairs 16.40",
+  "passive": [
+   {
+    "run": "run-2026-12-08T03-07-43-523Z.json",
+    "scenario": "lateSurge",
+    "strategy": {
+     "side": "no",
+     "stake": 20,
+     "hedge": "long",
+     "size": 40,
+     "deposit": 15,
+     "build": 3,
+     "react": true,
+     "trim": 10
+    },
+    "drive": "phone",
+    "player_actions": [
+     {
+      "t": 17.8,
+      "what": "plan",
+      "failed": 0
+     },
+     {
+      "t": 132,
+      "what": "build 2",
+      "failed": 0
+     },
+     {
+      "t": 213.2,
+      "what": "trim hedge",
+      "failed": 0
+     },
+     {
+      "t": 426,
+      "what": "settle",
+      "failed": 0
+     }
+    ],
+    "day_reveals_s": [
+     89.4,
+     129.7,
+     169.9,
+     210.2,
+     248.4,
+     288.6,
+     328.8,
+     369.1
+    ],
+    "wait_from_plan_to_day1_s": 71.6,
+    "longest_wait_after_an_action_s": 71.6,
+    "final_reveal_s": 369.1,
+    "settlement_available_s": 413,
+    "final_reveal_to_settlement_available_s": 43.9,
+    "settle_clicked_s": 417.1,
+    "report_s": 425.7,
+    "last_in_season_action_s": 213.2,
+    "wait_from_last_in_season_action_to_settlement_s": 199.8,
+    "gaps": [
+     {
+      "after": "plan",
+      "at_s": 17.8,
+      "next": "day 1 revealed",
+      "wait_s": 71.6
+     },
+     {
+      "after": "build 2",
+      "at_s": 132,
+      "next": "day 3 revealed",
+      "wait_s": 37.9
+     },
+     {
+      "after": "trim hedge",
+      "at_s": 213.2,
+      "next": "day 5 revealed",
+      "wait_s": 35.2
+     },
+     {
+      "after": "settle",
+      "at_s": 426,
+      "next": null,
+      "wait_s": null
+     }
+    ]
+   }
+  ]
+ }
+]

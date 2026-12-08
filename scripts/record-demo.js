@@ -3,6 +3,7 @@
 // Waits between shots are cut and replaced by a card stating the real time skipped.
 // Captions and the pointer are overlays added by this recorder, not part of the product.
 // Usage: WK_SCENARIO=heatwave node app/server.js   (the demo scenario is fixed and disclosed)
+// NOTE (FSS-05): this script drives the v0.4 interface (.forecast etc.) and is kept for the archived v0.4 demo only.
 //        node scripts/record-demo.js <outDir>      -> <outDir>/frames, timeline.txt, beats.json
 const { chromium } = require("playwright");
 const fs = require("fs");

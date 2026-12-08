@@ -1,0 +1,22 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ● Build 3 grid units 2JE7c…PKpq You built 3 grid units (+0.15 GW), in service from tick 1.
+  ok   ● Insurance: 25 on “heat comes” 2FYBe…cXos The scripted underwriter staked 19.77 on NO against your 25, priced so neither side is favoured under the published odds (heat by day 5: 56 %). 2F2Aa…Ff1Q Yo
+  ok   ● Hedge: gain if the price rises, exposure 40, lock 15 25Yc4…D3Q1 You moved 15 from your treasury into the hedge lock. 24Mnj…qtDe You went long 40 units of the city index.
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 3 | card: Day 1: 0.67 GW asked, all served
+PLAYTEST FAILED elementHandle.isDisabled: Element is not attached to the DOM
+Call log:
+[2m  - waiting for locator(':scope')[22m
+[2m    - locator resolved to <button data-d="1" aria-label="more">+</button>[22m
+
+    at stepTo (/home/user/worldkeepers/worldkeepers/scripts/playtest.js:53:96)
+    at async /home/user/worldkeepers/worldkeepers/scripts/playtest.js:88:39 {
+  log: [
+    "  - waiting for locator(':scope')",
+    '    - locator resolved to <button data-d="1" aria-label="more">+</button>'
+  ],
+  name: 'Error'
+}
+page errors: []

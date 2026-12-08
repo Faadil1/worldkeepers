@@ -22,7 +22,7 @@ function insuranceAt(s) {
 }
 function hedgeAt(s) { // direction from the recorded "You went long/short" lines before this step
   const until = s === 0 ? revealAt(1) : s <= 8 ? revealAt(s + 1) : Infinity;
-  let dir = "none"; for (const e of R.log) { if (e.t >= until) break; const m = /You went (long|short)/.exec(e.text); if (m) dir = m[1]; if (/closed your perp position/.test(e.text)) dir = "none"; }
+  let dir = "none"; for (const e of R.log) { if (e.t >= until) break; const m = /You went (long|short)/.exec(e.text); if (m) dir = m[1]; if (/closed your (perp position|hedge)/.test(e.text)) dir = "none"; }
   return dir;
 }
 function model(s) {
@@ -56,7 +56,7 @@ function sheet() {
     const t = R.treasury, rep = R.report, ins = insuranceAt(9);
     const rows = [[`Grid units (${R.unitsTotal})`, -t.infraSpent], [`Heat insurance${t.eventState ? ` (${ins})` : ""}`, t.eventState ? t.eventProceeds - t.eventStake : 0], ["Price hedge", t.perpProceeds - t.perpCollateral], ["Repairs paid", -Number(rep.repairPaid) / 1e6]];
     h = `<h2>${rep.survived ? (Number(rep.blackoutTicks) ? "Halden survived, with scars" : "Halden kept its lights on") : "Halden could not pay for its repairs"}</h2>
-    <p class="lead">${Number(rep.blackoutTicks)} blackout day${Number(rep.blackoutTicks) === 1 ? "" : "s"}; repair bill ${fmt(Number(rep.repairCost) / 1e6)}. Without the units built, the same days would have cost ${fmt(R.repairsWithoutUnits)}.</p>
+    <p class="lead">${Number(rep.blackoutTicks)} blackout day${Number(rep.blackoutTicks) === 1 ? "" : "s"}; repair bill ${fmt(Number(rep.repairCost) / 1e6)}.${R.unitsTotal ? ` Without the units built, the same days would have cost ${fmt(R.repairsWithoutUnits)}.` : ""}</p>
     <table class="ledger">${rows.map(([a, b]) => `<tr><td>${a}</td><td>${signed(b)}</td></tr>`).join("")}<tr class="tot"><td>Left of 100</td><td>${fmt(t.available)}</td></tr></table>
     <p class="muted">The sealed season was ${esc({ heatwave: "an early heat wave", mild: "a mild season", lateSurge: "a late surge" }[R.family] || R.family)}. Insurance ${R.event.outcome ? `resolved ${R.event.outcome === "YES" ? "“heat came”" : "“no heat”"} by the world itself` : R.event.refunded ? "was refunded" : "had no market"}.</p>
     ${acts(R.log.filter(e => e.kind !== "tick" && e.t >= revealAt(9)))}`;

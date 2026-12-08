@@ -1,0 +1,14 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 2 actions
+confirm plan
+  ok   ● Build 4 grid units 2LmQP…u3yP You built 4 grid units (+0.2 GW), in service from tick 1.
+  FAIL ✕ Hedge: gain if the price falls, exposure 150, lock 20 Trade refused by the perp engine: {"InstructionError":[2,{"Custom":14}]} | Program Perco1ator111111111111111111111111111111111 failed: custom pr
+plan landed
+build refused after season: true
+settle
+  ok   ● Bring hedge credits home 2And1…hwNH 20 test tokens returned from the exchange to your treasury (measured).
+  ok   ● Pay repairs (42.86) and close the season 66vCo…Nesb Season settled: 2 blackout ticks. Your treasury paid the full repair bill of 42.86.
+settle landed
+{"scenario":"heatwave","event":{"outcome":null,"refunded":false,"noMarket":true,"deadlineDay":5},"treasury":{"available":17.1375,"eventStake":0,"eventSide":null,"eventState":0,"eventProceeds":0,"perpCollateral":20,"perpProceeds":20,"infraSpent":40},"units":4,"repairsWithoutUnits":235.38062499999998,"report":{"blackoutTicks":"2","repairCost":"42862500","repairPaid":"42862500","survived":true,"available":"17137500"}}
+detached-button retries: 0
+errors: ["Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)","plan: 1 step(s) failed"]

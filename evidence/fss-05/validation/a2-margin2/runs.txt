@@ -1,0 +1,2 @@
+margin-loss exit=0 leak=0 verify=0 wall=392s record=evidence/fss-05/playtest/run-2026-12-08T03-15-09-134Z.json
+ALLDONE

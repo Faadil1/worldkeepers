@@ -13,8 +13,9 @@ wave with a pm-AMM prediction market, and hedge energy prices with a Percolator 
 Blackout repairs are then charged to your treasury on-chain.
 
 ## Long description
-**The experience.** Halden needs power for eight days. One of three possible seasons (mild, an
-early heat wave or a late surge) is sealed before you act. You have 100 credits and three tools,
+**The experience.** Halden needs power for eight days. A season drawn from three public climate
+families (mild, an early heat wave or a late surge, each with bounded random variation) is sealed
+before you act. You have 100 credits and three tools,
 and each does a different job:
 - **Grid units** prevent blackouts, but only from the day after you build them.
 - **Insurance** pays out if a heat wave arrives by day 5. It pays after the damage; it cannot
@@ -22,8 +23,9 @@ and each does a different job:
 - **A price hedge** follows the energy and materials index that sets what building and repairs
   cost, heat wave or not.
 
-As the days are revealed, a forecast rules out the seasons that no longer fit. Waiting tells you
-more, but by then building is too late and the insurance window has closed. Every day that needs
+As the days are revealed, a published outlook (likely ranges and the odds of heat, computed from the
+public model, never from the sealed season) narrows. Waiting tells you more, but by then building
+costs more, the insurance window has closed and hedges can only be reduced. Every day that needs
 more power than your grid delivers is a blackout. When the season closes, its repair bill is
 charged to your treasury on-chain. A treasury that cannot pay leaves the city dark. The report
 then shows what each decision did, and which season it really was.
@@ -214,10 +216,14 @@ identity on a local validator.
 - **The hedge is not a matched hedge.** It offsets some or all of what higher prices add,
   depending on its size and timing. In the demo season, prices added about 9.88 to repairs and
   building, and the hedge returned +15.83.
-- **Slow season.** A season takes about 10 minutes, mostly pm-AMM's minimum market duration.
-- **Three fixed season shapes.** The forecast shows all three, so after two or three days a
-  player can usually tell which one it is. This is by design: it teaches that information comes
-  too late to act on.
+- **Season length.** A season takes about seven minutes (FSS-05 timing: 80 s planning, 40 s days,
+  the event market aligned with day 8).
+- **Three recognisable families.** Seasons now vary within three public families (FSS-05). After two
+  days the family is never more than 90 % certain in our measurement; once a peak is seen (usually
+  day 3 to 5) the family is recognisable, but its size and timing still vary. The v0.4 seasons were
+  three fixed paths and could be identified early, even from the on-chain `rules_hash`: see
+  `evidence/fss-05/redteam/REPRODUCTION.md`.
+- **The server draws and knows the season.** There is no VRF and no player-contributed seed.
 
 ## Post-hackathon vision
 1. **Shared worlds.**

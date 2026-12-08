@@ -1,11 +1,11 @@
 {
  "kind": "Recorded Season Replay",
- "source": "evidence/fss-05/playtest/run-2026-12-08T02-08-38-209Z.json",
- "recordedAt": "2026-12-08T02:14:59.406Z",
- "world": "EHuR5VY1NN1ta8EFNjDXVJdzWptkaXR3DFnf3b3GUGXa",
+ "source": "evidence/fss-05/playtest/run-2026-12-08T02-15-44-827Z.json",
+ "recordedAt": "2026-12-08T02:22:51.782Z",
+ "world": "AYLZrpqxSGkA6tP7XyrtVBbk9dfyR2bWCJSvZR55RvM6",
  "generator": "wk-seasons-v1",
  "family": "heatwave",
- "start": 1796695805,
+ "start": 1796696232,
  "tickSecs": 40,
  "nTicks": 8,
  "deadlineDay": 5,
@@ -24,325 +24,349 @@
  "ticks": [
   {
    "tick": 0,
-   "demand": 0.64,
+   "demand": 0.585,
    "index": 1,
-   "sig": "RQwmkSGTLVnL5tXtbdy1GwE6H7kcemFxdwtVWn5jUP7WmXLZtz3SSs94mG94A5EEFDtb41hQMNTc83HArUEWUi2"
+   "sig": "4fsqJ57BeDh5YoH5PzFF4HC8e6Xggug9uyXvEsBYLDUe5Q3gXVLK25tuguefQrJBRAVcKtgxGVjZJvNjMR9ohyzT"
   },
   {
    "tick": 1,
-   "demand": 0.735,
-   "index": 1.001,
-   "sig": "4SAM9qdpnTDLTAw7EtSBXWRpnibgrrZmx3r6uPZwu1uK9rrngudM8ZfhBsWrAutjRAmqkCicDj5ek73CBcQXveGY"
+   "demand": 0.695,
+   "index": 0.973,
+   "sig": "2vbv3oscV3bPannwVoPqmxepuRPsVrGxXzoPuwZjw1y9SWcfzPUgmnrov8FAL3NXWD3XshPieN2vNA1ymAkMJDdk"
   },
   {
    "tick": 2,
-   "demand": 0.955,
-   "index": 1.0425,
-   "sig": "3sYdqJr8LDyZEJ9ntPhRxdsjK7g8zL9QPfQvFnzDnrek34wHQ9hH9pj9maErRNofuVq294qgoPjFQvTzZ1pSuCo6"
+   "demand": 1.09,
+   "index": 1.0675,
+   "sig": "4N9zZTcTZxhQPVPUshCzjmmM8AM6Jcxof33V5tCmH1tkxRUb9fxbC9XJHwzn4js42RHsZQVytj9c4iVwdfiARdeb"
   },
   {
    "tick": 3,
-   "demand": 1.175,
-   "index": 1.178,
-   "sig": "5aYzJxhjPqufnTDwThwSAdcCMU1e7JZ2APqQBWw4vo5jf9jJuFj1rrSPs3ypTqsBAEWKrBz2jyGuuU9sYgeskgnW"
+   "demand": 0.96,
+   "index": 1.118,
+   "sig": "5aaz9VNpxXCoq4qy935aod5dbEDHjtqeen4oYqAxmhPvBtNjJAACK2PiVwagYAJu66xm2K6PKU8Jcybk1zYp4N1L"
   },
   {
    "tick": 4,
-   "demand": 1.055,
-   "index": 1.258,
-   "sig": "42wRuphFrBqUT8X9yUh8BHGVXcp3QCSqVYvvng8vBwdiCxXYwZLnVR2FCEdvVb9veyNYwWzENqxcqn19BtPrt9Qh"
+   "demand": 0.86,
+   "index": 1.11,
+   "sig": "3MqHptbsYqbdg7ffRnghxfrdhn3MB6K7wUtxXSRRfdWwAjLKNA3gGptJNVMjy9HUSyHTTczYaMQzHLre9cnaLoWW"
   },
   {
    "tick": 5,
-   "demand": 0.96,
-   "index": 1.29,
-   "sig": "62izPzU9UnqFF5PT8sfD4ayUKCjhuvXZdn7cKK8aLn5bHuCFJWYCy1mjVL8yL7jVG4EEm8nY9UbpdLmMr3ryVdRG"
+   "demand": 0.77,
+   "index": 1.0945,
+   "sig": "24w6eNkq2cxJTbBPA9HyW7avvTRsT6iZ2weLKnUsaLrpiR22JxKsMvZFi48v7wD1f12WbGhZR4rHGE4RzJwYUSuS"
   },
   {
    "tick": 6,
-   "demand": 0.83,
-   "index": 1.287,
-   "sig": "32Ei9VtfXFkLuULQqhLbMmDNqHD1TE2D1Cz2L5GT7WutPwgzLcfqCxyWGXSAxoR5gs2myDgF88CyHo2bW5d5v45p"
+   "demand": 0.68,
+   "index": 1.0705,
+   "sig": "3oiyDYQGH8Adceh6JE85XoQeQvxpXg7yZ5Khv75BBLiB3axguxbkLskUZnidAyTiecWdxR7YiCdKrkdqsURs5pT5"
   },
   {
    "tick": 7,
-   "demand": 0.69,
-   "index": 1.261,
-   "sig": "5YBhrnDZzU7bUHgsf1wuSBthTewCUDeyB59pPbuJe7zjR1J4ULEWYmLLUgVuCiGkk2pSvRM5FLaLetXSYYwcboJw"
+   "demand": 0.575,
+   "index": 1.0255,
+   "sig": "5Ce2wEAMBRqFXcMfNsFz88un8AN48Yey2hx66x5S8i3cpnNSTEbTa6xeub7iA5d3Lg9GnKohKyFGiFVu4PPPqUW3"
   }
  ],
  "service": [
   {
    "tick": 0,
-   "capacity": 0.8,
-   "demand": 0.64,
+   "capacity": 0.95,
+   "demand": 0.585,
    "shortfall": 0,
    "repair": 0
   },
   {
    "tick": 1,
-   "capacity": 0.8,
-   "demand": 0.735,
+   "capacity": 0.95,
+   "demand": 0.695,
    "shortfall": 0,
    "repair": 0
   },
   {
    "tick": 2,
-   "capacity": 0.8,
-   "demand": 0.955,
-   "shortfall": 0.15499999999999992,
-   "repair": 40.396875
+   "capacity": 1,
+   "demand": 1.09,
+   "shortfall": 0.09000000000000008,
+   "repair": 24.01875
   },
   {
    "tick": 3,
-   "capacity": 0.8,
-   "demand": 1.175,
-   "shortfall": 0.375,
-   "repair": 110.4375
+   "capacity": 1,
+   "demand": 0.96,
+   "shortfall": 0,
+   "repair": 0
   },
   {
    "tick": 4,
-   "capacity": 0.8,
-   "demand": 1.055,
-   "shortfall": 0.2549999999999999,
-   "repair": 80.1975
+   "capacity": 1,
+   "demand": 0.86,
+   "shortfall": 0,
+   "repair": 0
   },
   {
    "tick": 5,
-   "capacity": 0.8,
-   "demand": 0.96,
-   "shortfall": 0.15999999999999992,
-   "repair": 51.6
+   "capacity": 1,
+   "demand": 0.77,
+   "shortfall": 0,
+   "repair": 0
   },
   {
    "tick": 6,
-   "capacity": 0.8,
-   "demand": 0.83,
-   "shortfall": 0.029999999999999916,
-   "repair": 9.6525
+   "capacity": 1,
+   "demand": 0.68,
+   "shortfall": 0,
+   "repair": 0
   },
   {
    "tick": 7,
-   "capacity": 0.8,
-   "demand": 0.69,
+   "capacity": 1,
+   "demand": 0.575,
    "shortfall": 0,
    "repair": 0
   }
  ],
- "unitsTotal": 0,
+ "unitsTotal": 4,
  "treasury": {
-  "available": 0,
-  "eventStake": 0,
-  "eventSide": null,
-  "eventState": 0,
-  "eventProceeds": 0,
-  "perpCollateral": 5,
-  "perpProceeds": 6.364329,
-  "infraSpent": 0
+  "available": 57.52735,
+  "eventStake": 25,
+  "eventSide": "YES",
+  "eventState": 2,
+  "eventProceeds": 44.770773,
+  "perpCollateral": 15,
+  "perpProceeds": 16.505327,
+  "infraSpent": 39.73
  },
  "event": {
-  "outcome": null,
+  "outcome": "YES",
   "refunded": false,
-  "noMarket": true,
+  "noMarket": false,
   "deadlineDay": 5
  },
  "perp": {
   "position_units": 0,
   "capital": 0,
   "pnl": 0,
-  "price": 1.263402,
+  "price": 1.029886,
   "uncreditedClaim": 0,
-  "funding_paid": 0.014745,
-  "funding_received": 0.000704
+  "funding_paid": 0.051998,
+  "funding_received": 0.034335
  },
  "report": {
-  "session": "2az7VzuJY4yMfPYTm9Q12raZuQM76pDvxwnbjsc7MeH3",
-  "peakDemand": "1175000",
-  "capacity": "800000",
+  "session": "VRvsXDB8N1h4VJCeLBaHs1ZTTEBzFzD3Y5pm2EbmS8q",
+  "peakDemand": "1090000",
+  "capacity": "1000000",
   "lightsOn": false,
-  "unservedDemand": "975000",
-  "available": "0",
-  "vaultBalance": "0",
+  "unservedDemand": "90000",
+  "available": "57527350",
+  "vaultBalance": "57527350",
   "unaccountedExternal": "0",
   "liabilityCovered": true,
   "seasonComplete": true,
-  "indexE6": "1261000",
-  "unitCost": "12610000",
-  "eventProceeds": "0",
-  "perpCollateral": "5000000",
-  "perpProceeds": "6364329",
-  "infraUnits": "0",
-  "blackoutTicks": "5",
-  "worstShortfall": "375000",
-  "repairCost": "292284375",
+  "indexE6": "1025500",
+  "unitCost": "10255000",
+  "eventProceeds": "44770773",
+  "perpCollateral": "15000000",
+  "perpProceeds": "16505327",
+  "infraUnits": "4",
+  "blackoutTicks": "1",
+  "worstShortfall": "90000",
+  "repairCost": "24018750",
   "citySettled": true,
-  "repairPaid": "101364329",
-  "sig": "3y3rK3B9d21BLSscfzhYLfHkD5JCCo1T3APZGCnkyBG67bSf3SfCTu7reEb4ABVkmBRqT9MtrUNcaJTScohDztFA",
-  "settleSig": "5RR61QUgTwzUsseEqkZq6uszHBy5K35FeuHbDXkNf8WkZY1Di8YG8YdPvJJ6zokGHF2q2qcTzTUpEW7PBaVkn7yA",
-  "survived": false
+  "repairPaid": "24018750",
+  "sig": "4UZAQPM7PRP1NRC9q2DvUyyc6ixGkWw8ayk5bw8Z8dVfUWw8QjwmVDHC18BGNEwRr5pFqMHLtzEBfGHUd8mq7dDD",
+  "settleSig": "2ai9m59qnE2eLyo5eKdboHvMRrFjwik82Qcdk3KC9vreiAPxfPYdiQg6UaShcXe5N4mQfQXUCe8MiFrQVyoNwk8",
+  "survived": true
  },
- "repairsWithoutUnits": 292.284375,
- "merkleRoot": "2a3009c5dd299ab6a6334a41a7c2467d38bdc646ea0adef8a46a70333165b1c5",
+ "repairsWithoutUnits": 138.76375,
+ "merkleRoot": "5a29cb45a91ddd62e2fe12b59c980a3986ccf46dda449fe7f0963522b13c4542",
  "reveals": [
   {
    "tick": 0,
-   "sig": "RQwmkSGTLVnL5tXtbdy1GwE6H7kcemFxdwtVWn5jUP7WmXLZtz3SSs94mG94A5EEFDtb41hQMNTc83HArUEWUi2"
+   "sig": "4fsqJ57BeDh5YoH5PzFF4HC8e6Xggug9uyXvEsBYLDUe5Q3gXVLK25tuguefQrJBRAVcKtgxGVjZJvNjMR9ohyzT"
   },
   {
    "tick": 1,
-   "sig": "4SAM9qdpnTDLTAw7EtSBXWRpnibgrrZmx3r6uPZwu1uK9rrngudM8ZfhBsWrAutjRAmqkCicDj5ek73CBcQXveGY"
+   "sig": "2vbv3oscV3bPannwVoPqmxepuRPsVrGxXzoPuwZjw1y9SWcfzPUgmnrov8FAL3NXWD3XshPieN2vNA1ymAkMJDdk"
   },
   {
    "tick": 2,
-   "sig": "3sYdqJr8LDyZEJ9ntPhRxdsjK7g8zL9QPfQvFnzDnrek34wHQ9hH9pj9maErRNofuVq294qgoPjFQvTzZ1pSuCo6"
+   "sig": "4N9zZTcTZxhQPVPUshCzjmmM8AM6Jcxof33V5tCmH1tkxRUb9fxbC9XJHwzn4js42RHsZQVytj9c4iVwdfiARdeb"
   },
   {
    "tick": 3,
-   "sig": "5aYzJxhjPqufnTDwThwSAdcCMU1e7JZ2APqQBWw4vo5jf9jJuFj1rrSPs3ypTqsBAEWKrBz2jyGuuU9sYgeskgnW"
+   "sig": "5aaz9VNpxXCoq4qy935aod5dbEDHjtqeen4oYqAxmhPvBtNjJAACK2PiVwagYAJu66xm2K6PKU8Jcybk1zYp4N1L"
   },
   {
    "tick": 4,
-   "sig": "42wRuphFrBqUT8X9yUh8BHGVXcp3QCSqVYvvng8vBwdiCxXYwZLnVR2FCEdvVb9veyNYwWzENqxcqn19BtPrt9Qh"
+   "sig": "3MqHptbsYqbdg7ffRnghxfrdhn3MB6K7wUtxXSRRfdWwAjLKNA3gGptJNVMjy9HUSyHTTczYaMQzHLre9cnaLoWW"
   },
   {
    "tick": 5,
-   "sig": "62izPzU9UnqFF5PT8sfD4ayUKCjhuvXZdn7cKK8aLn5bHuCFJWYCy1mjVL8yL7jVG4EEm8nY9UbpdLmMr3ryVdRG"
+   "sig": "24w6eNkq2cxJTbBPA9HyW7avvTRsT6iZ2weLKnUsaLrpiR22JxKsMvZFi48v7wD1f12WbGhZR4rHGE4RzJwYUSuS"
   },
   {
    "tick": 6,
-   "sig": "32Ei9VtfXFkLuULQqhLbMmDNqHD1TE2D1Cz2L5GT7WutPwgzLcfqCxyWGXSAxoR5gs2myDgF88CyHo2bW5d5v45p"
+   "sig": "3oiyDYQGH8Adceh6JE85XoQeQvxpXg7yZ5Khv75BBLiB3axguxbkLskUZnidAyTiecWdxR7YiCdKrkdqsURs5pT5"
   },
   {
    "tick": 7,
-   "sig": "5YBhrnDZzU7bUHgsf1wuSBthTewCUDeyB59pPbuJe7zjR1J4ULEWYmLLUgVuCiGkk2pSvRM5FLaLetXSYYwcboJw"
+   "sig": "5Ce2wEAMBRqFXcMfNsFz88un8AN48Yey2hx66x5S8i3cpnNSTEbTa6xeub7iA5d3Lg9GnKohKyFGiFVu4PPPqUW3"
   }
  ],
  "log": [
   {
-   "t": 1796695720740,
+   "t": 1796696147251,
    "kind": "info",
    "text": "Local identities created (scripted author, operator, market maker and keeper; your disposable player key).",
    "sig": null
   },
   {
-   "t": 1796695726899,
+   "t": 1796696153360,
    "kind": "world",
-   "text": "World created. The season's 8 ticks are committed under Merkle root 2a3009c5dd299ab6…",
+   "text": "World created. The season's 8 ticks are committed under Merkle root 5a29cb45a91ddd62…",
    "sig": null
   },
   {
-   "t": 1796695728178,
+   "t": 1796696154605,
    "kind": "perp",
    "text": "Perpetual bound to the world: only the world can move its mark; the human oracle and admin roles are burned.",
-   "sig": "5bAcY2noJVVuuGkHJD3Aa5tnZguBPFeZ1uLXAaoBaWug1efoVtAWmjR3GtjseN8yRmgbYoxNA53krp8pPBj2CFj7"
+   "sig": "2JsqRNVnvsfxRYoWDPd9eWqjPNXXnwQ4veWJi3QjvYyz62K3DGbabaKqxm75nFvLg7WMSAbsk7PrU1yZeoHNJcvZ"
   },
   {
-   "t": 1796695730182,
+   "t": 1796696156686,
    "kind": "treasury",
    "text": "Your session treasury opened with 100 test tokens.",
-   "sig": "XtFFu55TYD5p2BGhjYmKPn3yGzf1skXrKXRJCHqYfNwVc4dw6WTz5pSgAcHxMxmzmGfFtwVKkfXKcG8XieUP8eq"
+   "sig": "5gqoJbQFZG1x5KTy5Sr59GeFGE8nwbMei2x3KZFivighg6r3L2YTTfGVWHcbRYSF8mHAoHrfzmPY1GwZy5w1eocZ"
   },
   {
-   "t": 1796695732688,
+   "t": 1796696159102,
    "kind": "you",
-   "text": "You moved 5 from your treasury into perp collateral.",
-   "sig": "7bpwYAM1KZbShsQXVz2Fty3NTdSKQPZTgtVYPrjRibSWciTgK6ELzW89Ps1E7XBaJcSwx6yopS2MgPSLKhbEzDj"
+   "text": "You built 3 grid units (+0.15 GW), in service from tick 1.",
+   "sig": "qxd8rDVfuDLY7ggADtGy1StBvkhsZ1BEfKdt7WXoBGWxVW46EKQEaTmWBkeoLPeMzyNTSx7QgPLKwTxSz4yqfch"
   },
   {
-   "t": 1796695733089,
+   "t": 1796696160394,
+   "kind": "info",
+   "text": "The scripted underwriter staked 19.77 on NO against your 25, priced so neither side is favoured under the published odds (heat by day 5: 56 %).",
+   "sig": "4SjLk6Ne6ryLYFDuDrx4DcstFD2ng8gd75Cu4mKPTH1CaMyQPYe2AmcKLuCb7vEBN7VLuTV88zmwGdfF1BKcwc49"
+  },
+  {
+   "t": 1796696160394,
    "kind": "you",
-   "text": "You went long 20 units of the city index.",
-   "sig": "22DUK4vXyjD7H31cZvVDcrnZ6DLB23TA5F1bju9yFG8mNjexCJz3EVope6T6FAMmDmoeSMSfyqPEWdt9JSKVNoGe"
+   "text": "You committed 25 to YES (protection if the heat-wave comes).",
+   "sig": "5X3Gd73nbTPGQ7ef5FNdPKGe6EbNqVEzkKobZK6FJ3KmVeuvkMSuBRH1N4gvFoaSPamRRDRp8smbVQ9uLMmyxuRr"
   },
   {
-   "t": 1796695807843,
-   "kind": "tick",
-   "text": "Tick 1/8 verified: demand 0.64 GW, index 1.00. The perp mark target moved with it.",
-   "sig": "NaWXXCtcjHewDi9rySKvPmnXyHsxsEU2H2mKxDZq7wF21VwFwcrhF4kMAT9yxDJGVjjPexH3RoeEs6er727Fh1r"
-  },
-  {
-   "t": 1796695847825,
-   "kind": "tick",
-   "text": "Tick 2/8 verified: demand 0.73 GW, index 1.00. The perp mark target moved with it.",
-   "sig": "rAMKdGpt1dTfYZjQxxxF2xargHe2pBse8SFraGXyi42ApDn13yz7tSW2TQkCxYsFebptYMfVa5Az2T2zexXgmWk"
-  },
-  {
-   "t": 1796695849398,
+   "t": 1796696161598,
    "kind": "you",
-   "text": "You went short 12 units of the city index.",
-   "sig": "4VSsmskUcxnBzUpbPipwXFPh3xsgSCofNUqiJWTC2T2hBxVPJohqM8H5HUDCNTbP1iQQP3aDrWVKQaK7uFwWCpMV"
+   "text": "You moved 15 from your treasury into perp collateral.",
+   "sig": "4ZteJEkvhzAsDkZArnuXD6zGBGpWY7m9M9LF7HaEGdvyuyosBpFYEiPnfqzyGVDbVszpS6M1GWAD2Hbd5hKJM5PH"
   },
   {
-   "t": 1796695849830,
+   "t": 1796696162399,
    "kind": "you",
-   "text": "You went short 3 units of the city index.",
-   "sig": "4pgGW4JRdmV1THYRdfwSEFQ5mKNQjLCedUFLHQvEwfFy6GDyaphq4Wa8z8QYh8wHH8c2cCAvyCWnit5Jb1EU4t7w"
+   "text": "You went long 40 units of the city index.",
+   "sig": "SjAz82GXBcBZF8nfPzrDYqtddZEEnkpcxYVv1XR8GkcLG9JuEd5FxadxKce3eXjWqbyEHTQT92JbWoqfnwj2YT1"
   },
   {
-   "t": 1796695887798,
+   "t": 1796696235088,
    "kind": "tick",
-   "text": "Tick 3/8 verified: demand 0.95 GW, index 1.04. The perp mark target moved with it.",
-   "sig": "5hjoeXVVobXeDT5vATiHMJZPFNs7CpkXUi7jcXDYH9pqi8kfoWS7DyKSdYFn4RruYGzC1gXuvPnVtcqS99dundF5"
+   "text": "Tick 1/8 verified: demand 0.58 GW, index 1.00. The perp mark target moved with it.",
+   "sig": "2XaHAPzmRBAuGteDeBCPYgSK6cprNsmS6LfVFpzkCwdssUKkYgjx2hJoLEmEoyE2hTLTjLikyZc9yJegKXdwrTLF"
   },
   {
-   "t": 1796695927890,
+   "t": 1796696275735,
    "kind": "tick",
-   "text": "Tick 4/8 verified: demand 1.18 GW, index 1.18. The perp mark target moved with it.",
-   "sig": "2bVM3CefEGXyzeMxX26CWAN9Ci8YWbxTHc8emJxiR9LcgU1EnU9VHQgXEhx8X5tujw8nK3ver7gLYLHwuxYV5Yd7"
+   "text": "Tick 2/8 verified: demand 0.69 GW, index 0.97. The perp mark target moved with it.",
+   "sig": "5K8qb1AHfwMHae5xm5aRtAq7f7i9Xbn2F2DDmmV4ENYCnt3UmQGAU9aVpfS69Wx5Nn2JN5ugN1fX8s3qMnBZ8CJ7"
   },
   {
-   "t": 1796695967863,
+   "t": 1796696276861,
+   "kind": "you",
+   "text": "You built 1 grid unit (+0.05 GW), in service from tick 3.",
+   "sig": "CzjCKoYXQ4CsBrYkUwfQR3PZNELBWNLkRLPfj1HkneckdiwLaL57ejkaHt4zEtsR5Q2uVJnKFq4wCrYDuApMysa"
+  },
+  {
+   "t": 1796696313897,
    "kind": "tick",
-   "text": "Tick 5/8 verified: demand 1.05 GW, index 1.26. The perp mark target moved with it.",
-   "sig": "2uEWkDEYm9tQNGFMHLwbayZ8KV9UGtmCAVfBvZ8RAwQN7shhfGns1kXbDjhS5zvWRUgznRqSqiNMdnR6mcgwXWyS"
+   "text": "Tick 3/8 verified: demand 1.09 GW, index 1.07. The perp mark target moved with it.",
+   "sig": "336GyRvtwjR8wQHkZVE52A6KSt9MZ5drgsVTKYC9fBuRktP5SPX78FpThnQVj16V6QcJVs1WdgNat4zYoehnedmm"
   },
   {
-   "t": 1796696007874,
+   "t": 1796696354185,
    "kind": "tick",
-   "text": "Tick 6/8 verified: demand 0.96 GW, index 1.29. The perp mark target moved with it.",
-   "sig": "4TuQ3g6ergmZMranktwXBUVfJFMLsTtXdicN3Hd96osyExc94T7fRYLNCRRQR8GhWvDHJMcgqWY8wmCnWa9iJpsS"
+   "text": "Tick 4/8 verified: demand 0.96 GW, index 1.12. The perp mark target moved with it.",
+   "sig": "3boXciaQEcSVST4HYjibNLSsyGpmFUdfgh8HFq1V9x7uQ1WNi63GFTGhNqeiNbfxNGwywi8cf6UvS3fBvW8Eupnh"
   },
   {
-   "t": 1796696047942,
+   "t": 1796696355786,
+   "kind": "you",
+   "text": "You reduced your hedge by 10 units of the city index.",
+   "sig": "35xwdCJUy584DGWpNLMv6BoeuLcbpgCayYB3nZS6U3B8fu6X1t24s2TX9rQSjK1rQ911z1af7wkscxAASN5KpjBg"
+  },
+  {
+   "t": 1796696394357,
    "kind": "tick",
-   "text": "Tick 7/8 verified: demand 0.83 GW, index 1.29. The perp mark target moved with it.",
-   "sig": "3UmmErwY6qJuofBSeZgy4WqFWnVcVeipAyfHwe16fTt8RpSpDBuqio7UqavYDfAx9WktKwe6n79QroAvYVToqpKx"
+   "text": "Tick 5/8 verified: demand 0.86 GW, index 1.11. The perp mark target moved with it.",
+   "sig": "5utjcnYUkfHz7cM7xNX24T1hSVmRQJMCHoA5AT1z5Q3C7Zq4vm2J1npAivztTDSf9NWMXeSrkGe5FZcGLhDhyLYR"
   },
   {
-   "t": 1796696088034,
+   "t": 1796696434733,
    "kind": "tick",
-   "text": "Tick 8/8 verified: demand 0.69 GW, index 1.26. The perp mark target moved with it.",
-   "sig": "5TWdzmavWxvT3c6so1ZUBKtdNRAPuqppo6aroUH2p2EWUjaPvp2oyTN7zwdXnrZKy9qhfLyKYMGbYBD9oLzpTGjE"
+   "text": "Tick 6/8 verified: demand 0.77 GW, index 1.09. The perp mark target moved with it.",
+   "sig": "sNEVStwFqoawRoEYDLpm21DWZAhmGFRpeJAvWV9CyDCVAU4SSB1b1jPvtjxMyobSKfT3jHee3GnencK3dU5pdC5"
   },
   {
-   "t": 1796696089186,
+   "t": 1796696474935,
+   "kind": "tick",
+   "text": "Tick 7/8 verified: demand 0.68 GW, index 1.07. The perp mark target moved with it.",
+   "sig": "4wYv5rsGQWPxt8oeSvDJJMczEpCnYXKFybfGh5REjvAcCHFXfvivZMLtrkZGTyr6rnb1UtvefHxHXSJtVDyPZFHD"
+  },
+  {
+   "t": 1796696515118,
+   "kind": "tick",
+   "text": "Tick 8/8 verified: demand 0.57 GW, index 1.03. The perp mark target moved with it.",
+   "sig": "2MHJ9yzvAEpMR25E3RUfvjU3JuJTR1zdZpTdTw2hH4acb2PetkEpv4MWjY5MAxaLWFCmh659Jmgunr2SqVsCcZmj"
+  },
+  {
+   "t": 1796696516425,
    "kind": "world",
    "text": "All 8 ticks revealed. The event market closes before it can be resolved.",
    "sig": null
   },
   {
-   "t": 1796696092441,
-   "kind": "you",
-   "text": "You closed your perp position (5 units at the engine price).",
-   "sig": "29me1cS3mnpEM1BnF117ABvj5zZzHFB6wCh52jXYDfkuHEavhVtTWPjQMErgJthbwjGsrPNk25Ra7ZCrtPLko49A"
-  },
-  {
-   "t": 1796696098254,
-   "kind": "perp",
-   "text": "Converted 1.364329 of released profit into collateral.",
-   "sig": "3bKyCsRJ4BxPCGkrvs58Q9qW2Z2XdyevNa62MdwAeiUJYoMfx94NXduWHUssX48e552XCXMxAYkjmgUQVTdZ3ZUP"
-  },
-  {
-   "t": 1796696098567,
+   "t": 1796696559517,
    "kind": "treasury",
-   "text": "6.364329 test tokens returned from the perp engine to your treasury (measured).",
-   "sig": "3LRCPMuquhVGu26MpH96jJpDLvTobyu35ca1tGVT3QMtHDtdBFpxNuDZqCUNz1d3eYq195MRUgYfa7CuQukKpADt"
+   "text": "Event leg settled: 44.770773 test tokens credited to your treasury (measured).",
+   "sig": "29eDCmVsSiau4fvRNQp8PwSqctJd8yxHcHw65CNXfWpd3RpGrKRZ4TG9PhfYT9viPMkkczUKSgd2mGdgYUL7KTJu"
   },
   {
-   "t": 1796696099386,
+   "t": 1796696563626,
+   "kind": "you",
+   "text": "You closed your perp position (30 units at the engine price).",
+   "sig": "otjPysQhWSGQ1g2cw9ibYy6MPiRzx4WSGme2MzYZqKPezeaDUziFMedK4Mw9gGbTsUvq3fjuotNZ5CYzRkcrQCV"
+  },
+  {
+   "t": 1796696569737,
+   "kind": "perp",
+   "text": "Converted 2.540268 of released profit into collateral.",
+   "sig": "2a2ksoECbJ1xngx48mr5d6igGyPsMpbxoVRN5gBkfQUqQoy4D9xD9FzjN6acWE3myydw1GFm8F5Q6XkksodofzQ2"
+  },
+  {
+   "t": 1796696570123,
+   "kind": "treasury",
+   "text": "16.505327 test tokens returned from the perp engine to your treasury (measured).",
+   "sig": "4gQytWk2dBgQW7ern21crQZVC1EVXcaq3pyMaaeHAqhKNdj9w2mSm7VjLdAo2acppws4cKv14GqKeepGAAVMUzFY"
+  },
+  {
+   "t": 1796696571761,
    "kind": "world",
-   "text": "Season settled: 5 blackout ticks. The repair bill was 292.28, but your treasury could pay only 101.36. Parts of the city stay dark.",
-   "sig": "5RR61QUgTwzUsseEqkZq6uszHBy5K35FeuHbDXkNf8WkZY1Di8YG8YdPvJJ6zokGHF2q2qcTzTUpEW7PBaVkn7yA"
+   "text": "Season settled: 1 blackout tick. Your treasury paid the full repair bill of 24.02.",
+   "sig": "2ai9m59qnE2eLyo5eKdboHvMRrFjwik82Qcdk3KC9vreiAPxfPYdiQg6UaShcXe5N4mQfQXUCe8MiFrQVyoNwk8"
   }
  ]
 }

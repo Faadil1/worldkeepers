@@ -5,3 +5,8 @@ test-ledger/
 keys/
 *.keypair.json
 .anchor/
+
+# local hosted-mode rehearsal output (throwaway TLS key, invite codes): never commit
+hosted-check/
+*.pem
+*.private.json

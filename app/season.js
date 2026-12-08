@@ -130,7 +130,7 @@ class Season {
     await this.tx("admin role to author", [rot(K.operator, K.author, 0, sq.authority_epoch + 1)], [K.operator, K.author]);
     sq = this.perpState().market.seq;
     const b = await this.tx("bind_perp", [await this.wk.methods.bindPerp(0, new BN(this.marketId), new BN(sq.authority_epoch)).accounts({ author: K.author.publicKey, world: this.world, perpMarket: this.market, perpOracle: this.oraclePda, percolatorProgram: PERC }).instruction()], [K.author]);
-    this.note("perp", "Perpetual bound to the world: only the world can move its mark; the human oracle and admin roles are burned.", b.sig);
+    this.note("perp", "Hedge market bound to the world: only the world moves its price; the human oracle and admin roles are burned.", b.sig);
     this.infraSink = spl.getAssociatedTokenAddressSync(mint, this.infraAuth, true);
     await this.tx("infra sink", [spl.createAssociatedTokenAccountIdempotentInstruction(K.payer.publicKey, this.infraSink, this.infraAuth, mint)], [K.payer]);
 
@@ -216,7 +216,7 @@ class Season {
     this.revealed.push({ tick: i, demand: this.sc.demand[i], index: this.sc.index[i], sig: r.sig });
     const p = await this.tx(`push mark tick${i}`, await this.withCrank(this.mmP, [await this.pushIx()]), [this.K.keeper]);
     if (this.phase === "pre-season") this.phase = "season";
-    this.note("tick", `Tick ${i + 1}/8 verified: demand ${(this.sc.demand[i] / 1e6).toFixed(2)} GW, index ${(this.sc.index[i] / 1e6).toFixed(2)}. The perp mark target moved with it.`, p.sig);
+    this.note("tick", `Tick ${i + 1}/8 verified: demand ${(this.sc.demand[i] / 1e6).toFixed(2)} GW, index ${(this.sc.index[i] / 1e6).toFixed(2)}. The hedge price follows it.`, p.sig);
   }
   async keeperTick() {
     for (const p of [this.mmP, this.portfolio].filter(Boolean)) await this.soft("keeper crank", [await this.crankIx(p)], [this.K.keeper]);
@@ -226,7 +226,12 @@ class Season {
       const before = BigInt(this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()].position_q);
       await this.soft("liquidation keeper", [await this.crankIx(this.portfolio), await this.crankIx(this.portfolio)], [this.K.keeper]);
       const after = BigInt(this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()].position_q);
-      if ((this.playerActs || 0) === acts && abs(after) < abs(before)) this.note("perp", `The keeper liquidated part of your perp position (${Number(before) / 1e6} → ${Number(after) / 1e6} units): your collateral no longer covered the margin.`);
+      if ((this.playerActs || 0) === acts && abs(after) < abs(before)) {
+        // The exchange trims in small steps; fold consecutive trims into one running note instead of dozens.
+        const last = this.log[this.log.length - 1], text = from => `The exchange closed part of your hedge (${from} → ${Number(after) / 1e6} units): your lock no longer covered the safety margin.`;
+        if (last && last === this.liqNote) { last.text = text(this.liqFrom); last.t = Date.now(); }
+        else { this.liqFrom = Number(before) / 1e6; this.liqNote = this.note("perp", text(this.liqFrom)); }
+      }
     }
   }
   async launchEvent(now) {
@@ -318,7 +323,7 @@ class Season {
     if (coll > 0n) {
       const pf = this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()];
       const d = await this.tx("perp_deposit", await this.withCrank(this.portfolio, [await this.wk.methods.perpDeposit(new BN(pf.portfolio_id), new BN(pf.sequence), new BN(coll.toString())).accounts({ inner: this.inner(), perpVault: this.pvault, perpVaultAuthority: this.pvauth, tokenProgram: spl.TOKEN_PROGRAM_ID }).instruction()]), [this.K.player, this.K.keeper]);
-      this.note("you", `You moved ${collateral} from your treasury into perp collateral.`, d.sig);
+      this.note("you", `You moved ${collateral} from your treasury into the hedge lock.`, d.sig);
     }
     const before = this.effQ(this.portfolio);
     const r = await this.trade(q);
@@ -340,7 +345,7 @@ class Season {
     if (e === 0n) throw new Error("Your perp position is already flat.");
     for (const shave of [0n, e > 0n ? 1n : -1n]) {
       const r = await this.trade(-(e - shave));
-      if (r.ok) { this.note("you", `You closed your perp position (${Number(e) / 1e6} units at the engine price).`, r.sig); return; }
+      if (r.ok) { this.note("you", `You closed your hedge (${Number(e) / 1e6} units at the exchange price).`, r.sig); return; }
     }
     throw new Error("The perp engine refused the close; the keeper will retry on the next tick.");
   }
@@ -353,8 +358,8 @@ class Season {
     const b0 = await L.tokenBal(this.c, this.vault);
     if (BigInt(p.pnl) > 0n) {
       const r = await this.tx("perp_convert_pnl", await this.withCrank(this.portfolio, [await this.wk.methods.perpConvertPnl(new BN(p.portfolio_id), new BN(p.position_epoch), new BN(p.pnl)).accounts(this.inner()).instruction()]), [this.K.player, this.K.keeper], { expectErr: "__conv__" });
-      if (!r.ok) this.note("perp", `Profit of ${Number(p.pnl) / 1e6} is still a junior claim in the perp engine (conversion refused: ${(r.errText || "").slice(0, 60)}). Try again after the next tick.`);
-      else this.note("perp", `Converted ${Number(p.pnl) / 1e6} of released profit into collateral.`, r.sig);
+      if (!r.ok) this.note("perp", `Profit of ${Number(p.pnl) / 1e6} is still held by the exchange (release refused: ${(r.errText || "").slice(0, 60)}). Try again after the next tick.`);
+      else this.note("perp", `Converted ${Number(p.pnl) / 1e6} of released profit into your hedge lock.`, r.sig);
       p = this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()];
     }
     const cap = BigInt(p.capital);
@@ -362,7 +367,7 @@ class Season {
       const r = await this.tx("perp_withdraw", await this.withCrank(this.portfolio, [await this.wk.methods.perpWithdraw(new BN(p.portfolio_id), new BN(p.sequence), new BN(cap.toString())).accounts({ inner: this.inner(), perpVault: this.pvault, perpVaultAuthority: this.pvauth, tokenProgram: spl.TOKEN_PROGRAM_ID }).instruction()]), [this.K.player, this.K.keeper]);
       const d = (await L.tokenBal(this.c, this.vault)) - b0;
       this.flows.perp_delta += d;
-      this.note("treasury", `${Number(d) / 1e6} test tokens returned from the perp engine to your treasury (measured).`, r.sig);
+      this.note("treasury", `${Number(d) / 1e6} test tokens returned from the exchange to your treasury (measured).`, r.sig);
     }
   }
   async build(units) {

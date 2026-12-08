@@ -31,7 +31,7 @@ const W = { "x-wk": "1" };
 
 (async () => {
   // 0. refuses unsafe configuration
-  for (const [label, env] of [["scenario_switch_refused", { WK_SCENARIO: "heatwave" }], ["test_mode_refused", { WK_TEST_UNLAUNCHABLE: "1" }], ["nonloopback_rpc_refused", { WK_RPC: "http://10.0.0.5:8899" }], ["expiry_required", { WK_EXPIRES_AT: "" }], ["public_bind_without_tls_refused", { WK_BIND: "0.0.0.0", WK_TLS_CERT: "", WK_TLS_KEY: "" }]]) {
+  for (const [label, env] of [["scenario_switch_refused", { WK_SCENARIO: "heatwave" }], ["season_seed_refused", { WK_SEASON_SEED: "00".repeat(32) }], ["test_mode_refused", { WK_TEST_UNLAUNCHABLE: "1" }], ["nonloopback_rpc_refused", { WK_RPC: "http://10.0.0.5:8899" }], ["expiry_required", { WK_EXPIRES_AT: "" }], ["public_bind_without_tls_refused", { WK_BIND: "0.0.0.0", WK_TLS_CERT: "", WK_TLS_KEY: "" }]]) {
     const p = start(env, "refuse.log"); const code = await new Promise(r => p.on("exit", r)); check(`CONFIG.${label}`, code === 2, { exit: code });
   }
   let srv = start(); check("BOOT.https_up", await up());
@@ -59,6 +59,7 @@ const W = { "x-wk": "1" };
   // 5. wait for alpha's season to be playable, then validation
   let sa; for (let i = 0; i < 120; i++) { sa = await (await req("api/state", { cookie: A.cookie })).json(); if (sa.phase === "pre-season") break; await wait(2000); }
   check("SEASON.alpha_reaches_planning", sa.phase === "pre-season", { phase: sa.phase });
+  check("SECRECY.no_future_path_in_state", !("forecast" in sa) && sa.family === null && !!sa.outlook && (sa.outlook.days || []).every(d => d.observed !== undefined || (d.low !== undefined && d.high !== undefined)), { keys: Object.keys(sa).length });
   check("SECRECY.sealed_season_not_in_state", sa.scenarioHidden === "hidden until the report" && sa.scenarioLabel === null && !JSON.stringify(sa).includes("scenarioName"), { scenarioHidden: sa.scenarioHidden });
   const bad = [["unknown_type", { type: "mint" }], ["stake_too_big", { type: "commit", side: "yes", amount: 1000 }], ["stake_string", { type: "commit", side: "yes", amount: "25" }], ["stake_fraction", { type: "commit", side: "yes", amount: 2.5 }],
     ["bad_side", { type: "commit", side: "maybe", amount: 5 }], ["units_negative", { type: "build", units: -3 }], ["perp_size_too_big", { type: "perp", dir: "long", units: 5000, collateral: 10 }]];

@@ -24,7 +24,9 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
 
 (async () => {
   const b = await chromium.launch();
-  const dctx = await b.newContext({ viewport: { width: 1360, height: 1000 }, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
+  // WK_VIDEO=<dir>: record the desktop browser at 1280x720 (for the product video; waits are cut afterwards and disclosed)
+  const VID = process.env.WK_VIDEO ? { recordVideo: { dir: process.env.WK_VIDEO, size: { width: 1280, height: 720 } } } : {};
+  const dctx = await b.newContext({ viewport: process.env.WK_VIDEO ? { width: 1280, height: 720 } : { width: 1360, height: 1000 }, deviceScaleFactor: 1, ignoreHTTPSErrors: true, ...VID });
   const pctx = await b.newContext({ ...devices["iPhone 13"], ignoreHTTPSErrors: true });
   if (COOKIE) for (const kv of COOKIE.split(/;\s*/).filter(Boolean)) { const i = kv.indexOf("="); for (const c of [dctx, pctx]) await c.addCookies([{ name: kv.slice(0, i), value: kv.slice(i + 1), url: URL }]); }
   const desk = await dctx.newPage(), phone = await pctx.newPage();
@@ -48,8 +50,9 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
   let detachedRetries = 0;
   const stepTo = async (sel, target) => { // click a stepper until its output shows the target
     for (let i = 0; i < 400; i++) { const v = Number(await drv.textContent(`${sel} output`)); if (v === target) return;
-      const btn = await drv.$(`${sel} button[data-d="${v < target ? 1 : -1}"]`); if (await btn.isDisabled()) throw new Error(`stepper ${sel} cannot reach ${target} (at ${v})`);
-      try { await btn.click({ timeout: 3000 }); } catch (e) { if (!/not attached|detached/i.test(String(e))) throw e; detachedRetries++; } }
+      try { const btn = await drv.$(`${sel} button[data-d="${v < target ? 1 : -1}"]`);
+        if (await btn.isDisabled()) throw new Error(`stepper ${sel} cannot reach ${target} (at ${v})`);
+        await btn.click({ timeout: 3000 }); } catch (e) { if (!/not attached|detached/i.test(String(e))) throw e; detachedRetries++; } }
   };
   const runDone = async label => { // wait for the transaction list of an action to finish; report each step
     await drv.waitForSelector("#runOk", { timeout: 240000 });
@@ -69,7 +72,7 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
   const setupWhileDrafting = (await st()).phase === "setup";
   if (ST.build) await stepTo('[data-id="units"]', ST.build);
   if (ST.side) { await drv.click(`[data-ins="${ST.side}"]`); await stepTo('[data-id="insAmt"]', ST.stake); }
-  if (ST.hedge) { await drv.click(`[data-hedge="${ST.hedge}"]`); await stepTo('[data-id="hedgeSize"]', ST.size); await stepTo('[data-id="hedgeLock"]', ST.deposit); }
+  if (ST.hedge) { await drv.click(`[data-hedge="${ST.hedge}"]`); await stepTo('[data-id="hedgeLock"]', ST.deposit); await stepTo('[data-id="hedgeSize"]', ST.size); } // lock first: exposure is capped at 4.9 × lock
   await shot("1-plan"); await audit("plan");
   console.log("drafted during setup:", setupWhileDrafting, "| button:", await drv.textContent("#confirm"));
   await drv.click("#confirm"); act("confirm plan", { duringSetup: setupWhileDrafting });
