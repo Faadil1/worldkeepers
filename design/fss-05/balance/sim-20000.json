@@ -1,0 +1,162 @@
+{
+  "seasons": 20000,
+  "label": "balance-v1",
+  "generator": "wk-seasons-v1",
+  "priorYes": 0.558,
+  "approximations": "hedge P&L = units x (day-8 index - entry), loss capped at lock; no EWMA/funding/fees",
+  "rows": [
+    {
+      "strategy": "passive (do nothing)",
+      "survived_pct": 32.1,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 6.7,
+        "mild": 88.2,
+        "lateSurge": 0.1
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 19,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 83.1,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "reserve-heavy (react only)",
+      "survived_pct": 59,
+      "no_blackout_pct": 32.8,
+      "survived_by_family_pct": {
+        "heatwave": 22,
+        "mild": 100,
+        "lateSurge": 54
+      },
+      "repairs_mean": 57.7,
+      "repairs_p90": 170.8,
+      "final_mean": 27.2,
+      "final_p10": 0,
+      "final_p50": 23.3,
+      "final_p90": 69.8,
+      "worst_family": "heatwave"
+    },
+    {
+      "strategy": "infrastructure-heavy",
+      "survived_pct": 75.3,
+      "no_blackout_pct": 61.8,
+      "survived_by_family_pct": {
+        "heatwave": 46.8,
+        "mild": 100,
+        "lateSurge": 78.4
+      },
+      "repairs_mean": 11.6,
+      "repairs_p90": 43.5,
+      "final_mean": 20.8,
+      "final_p10": 0,
+      "final_p50": 17.8,
+      "final_p90": 40,
+      "worst_family": "heatwave"
+    },
+    {
+      "strategy": "insurance-heavy",
+      "survived_pct": 26.7,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 18.7,
+        "mild": 58.8,
+        "lateSurge": 2
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 8.1,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 38.1,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "hedge-heavy (hold to day 8)",
+      "survived_pct": 32.9,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 6.6,
+        "mild": 90.6,
+        "lateSurge": 0.3
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 18.1,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 77.7,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "hedge-heavy (close after first blackout)",
+      "survived_pct": 32.1,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 7.7,
+        "mild": 87.4,
+        "lateSurge": 0.1
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 18.3,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 80.6,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "balanced",
+      "survived_pct": 61,
+      "no_blackout_pct": 32,
+      "survived_by_family_pct": {
+        "heatwave": 46,
+        "mild": 100,
+        "lateSurge": 36.2
+      },
+      "repairs_mean": 89.4,
+      "repairs_p90": 259,
+      "final_mean": 26.2,
+      "final_p10": 0,
+      "final_p50": 33.7,
+      "final_p90": 52.8,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "late speculative (old rules: bet after day 3)",
+      "survived_pct": 29.3,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 3.1,
+        "mild": 83.6,
+        "lateSurge": 0
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 19.2,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 87.7,
+      "worst_family": "lateSurge"
+    },
+    {
+      "strategy": "late speculative (FSS-05 rules: refused)",
+      "survived_pct": 32.1,
+      "no_blackout_pct": 0.5,
+      "survived_by_family_pct": {
+        "heatwave": 6.7,
+        "mild": 88.2,
+        "lateSurge": 0.1
+      },
+      "repairs_mean": 239.4,
+      "repairs_p90": 529.7,
+      "final_mean": 19,
+      "final_p10": 0,
+      "final_p50": 0,
+      "final_p90": 83.1,
+      "worst_family": "lateSurge"
+    }
+  ]
+}

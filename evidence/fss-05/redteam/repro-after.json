@@ -1,0 +1,427 @@
+{
+  "started": "2026-12-08T02:08:37.899Z",
+  "findings": {
+    "stateCurves": {
+      "revealed": 0,
+      "forecast": null,
+      "outlook": {
+        "model": "wk-seasons-v1",
+        "sampleSize": 20000,
+        "effectiveSample": 20000,
+        "days": [
+          {
+            "day": 1,
+            "low": 0.56,
+            "mid": 0.63,
+            "high": 0.69,
+            "overLine": 0
+          },
+          {
+            "day": 2,
+            "low": 0.59,
+            "mid": 0.7,
+            "high": 0.8,
+            "overLine": 0
+          },
+          {
+            "day": 3,
+            "low": 0.69,
+            "mid": 0.83,
+            "high": 1.25,
+            "overLine": 0.2
+          },
+          {
+            "day": 4,
+            "low": 0.76,
+            "mid": 0.93,
+            "high": 1.25,
+            "overLine": 0.36
+          },
+          {
+            "day": 5,
+            "low": 0.78,
+            "mid": 0.95,
+            "high": 1.22,
+            "overLine": 0.41
+          },
+          {
+            "day": 6,
+            "low": 0.72,
+            "mid": 0.93,
+            "high": 1.2,
+            "overLine": 0.37
+          },
+          {
+            "day": 7,
+            "low": 0.61,
+            "mid": 0.87,
+            "high": 1.19,
+            "overLine": 0.27
+          },
+          {
+            "day": 8,
+            "low": 0.49,
+            "mid": 0.8,
+            "high": 1.11,
+            "overLine": 0.16
+          }
+        ],
+        "heatByDeadline": 0.56
+      },
+      "odds": {
+        "heatByDeadlinePrior": 0.558,
+        "model": "wk-seasons-v1"
+      },
+      "initialPerpPrice": 1,
+      "stateKeys": [
+        "phase",
+        "scenarioHidden",
+        "outlook",
+        "odds",
+        "scenarioLabel",
+        "family",
+        "event",
+        "repairsWithoutUnits",
+        "now",
+        "start",
+        "tickSecs",
+        "nTicks",
+        "deadline",
+        "commitEnd",
+        "marketEnd",
+        "rules",
+        "ticks",
+        "treasury",
+        "city",
+        "perp",
+        "report",
+        "log",
+        "error",
+        "accounts"
+      ]
+    },
+    "planningOpen": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "txs": [
+          {
+            "text": "You moved 5 from your treasury into perp collateral.",
+            "sig": "7bpwYAM1KZbShsQXVz2Fty3NTdSKQPZTgtVYPrjRibSWciTgK6ELzW89Ps1E7XBaJcSwx6yopS2MgPSLKhbEzDj"
+          },
+          {
+            "text": "You went long 20 units of the city index.",
+            "sig": "22DUK4vXyjD7H31cZvVDcrnZ6DLB23TA5F1bju9yFG8mNjexCJz3EVope6T6FAMmDmoeSMSfyqPEWdt9JSKVNoGe"
+          }
+        ]
+      }
+    },
+    "rulesHash": {
+      "onChain": "f2424e2bc2522a74c21b14bfe6edc6f018cfab4872d895fc5398c628cee45089",
+      "candidates": {
+        "heatwave": "987e62dc082e9362be3f3b46f7c68528e8cfa588fc8a471a0e70702941c84f96",
+        "mild": "6949665c558759d77e7f27318834067791481e331b06c2fc57e50b7cce4ad22b",
+        "lateSurge": "b2504cc7bac51c6a7955deb0009f3ac9352ffbd1289508205e2481a5abcb4838"
+      },
+      "identified": [],
+      "revealedAtCheck": 0,
+      "at": "2026-12-08T02:08:53.102Z"
+    },
+    "identification": [
+      {
+        "revealed": 2,
+        "possible": "no forecast curves in state",
+        "outlook": {
+          "model": "wk-seasons-v1",
+          "sampleSize": 20000,
+          "effectiveSample": 11037,
+          "days": [
+            {
+              "day": 1,
+              "observed": 0.64
+            },
+            {
+              "day": 2,
+              "observed": 0.735
+            },
+            {
+              "day": 3,
+              "low": 0.73,
+              "mid": 0.84,
+              "high": 1.25,
+              "overLine": 0.2
+            },
+            {
+              "day": 4,
+              "low": 0.78,
+              "mid": 0.94,
+              "high": 1.25,
+              "overLine": 0.36
+            },
+            {
+              "day": 5,
+              "low": 0.79,
+              "mid": 0.96,
+              "high": 1.22,
+              "overLine": 0.42
+            },
+            {
+              "day": 6,
+              "low": 0.72,
+              "mid": 0.93,
+              "high": 1.2,
+              "overLine": 0.37
+            },
+            {
+              "day": 7,
+              "low": 0.61,
+              "mid": 0.87,
+              "high": 1.19,
+              "overLine": 0.27
+            },
+            {
+              "day": 8,
+              "low": 0.48,
+              "mid": 0.8,
+              "high": 1.11,
+              "overLine": 0.16
+            }
+          ],
+          "heatByDeadline": 0.57
+        }
+      }
+    ],
+    "latePerp": {
+      "afterRevealed": 2,
+      "identified": [],
+      "dir": "long",
+      "units": 200,
+      "collateral": 40,
+      "browserSends": [
+        "type",
+        "dir",
+        "units",
+        "collateral"
+      ],
+      "status": 422,
+      "reply": {
+        "error": "After the season starts you can only reduce or close your hedge; no new deposits."
+      },
+      "priceAtOpen": {
+        "position_units": 20,
+        "capital": 5,
+        "pnl": 0.01934,
+        "price": 1.000967,
+        "uncreditedClaim": 0,
+        "funding_paid": 0,
+        "funding_received": 0
+      },
+      "result": {
+        "treasuryBefore": 95,
+        "perp": {
+          "position_units": 0,
+          "capital": 0,
+          "pnl": 0,
+          "price": 1.263402,
+          "uncreditedClaim": 0,
+          "funding_paid": 0.014745,
+          "funding_received": 0.000704
+        },
+        "treasury": {
+          "available": 0,
+          "eventStake": 0,
+          "eventSide": null,
+          "eventState": 0,
+          "eventProceeds": 0,
+          "perpCollateral": 5,
+          "perpProceeds": 6.364329,
+          "infraSpent": 0
+        },
+        "flows": null,
+        "report": {
+          "session": "2az7VzuJY4yMfPYTm9Q12raZuQM76pDvxwnbjsc7MeH3",
+          "peakDemand": "1175000",
+          "capacity": "800000",
+          "lightsOn": false,
+          "unservedDemand": "975000",
+          "available": "0",
+          "vaultBalance": "0",
+          "unaccountedExternal": "0",
+          "liabilityCovered": true,
+          "seasonComplete": true,
+          "indexE6": "1261000",
+          "unitCost": "12610000",
+          "eventProceeds": "0",
+          "perpCollateral": "5000000",
+          "perpProceeds": "6364329",
+          "infraUnits": "0",
+          "blackoutTicks": "5",
+          "worstShortfall": "375000",
+          "repairCost": "292284375",
+          "citySettled": true,
+          "repairPaid": "101364329",
+          "sig": "3y3rK3B9d21BLSscfzhYLfHkD5JCCo1T3APZGCnkyBG67bSf3SfCTu7reEb4ABVkmBRqT9MtrUNcaJTScohDztFA",
+          "settleSig": "5RR61QUgTwzUsseEqkZq6uszHBy5K35FeuHbDXkNf8WkZY1Di8YG8YdPvJJ6zokGHF2q2qcTzTUpEW7PBaVkn7yA",
+          "survived": false
+        }
+      }
+    },
+    "gate": [
+      {
+        "name": "increase same direction",
+        "body": {
+          "type": "perp",
+          "dir": "long",
+          "units": 5,
+          "collateral": 0
+        },
+        "status": 422,
+        "reply": {
+          "error": "After the season starts you can only reduce or close your hedge, not add to it."
+        }
+      },
+      {
+        "name": "new deposit",
+        "body": {
+          "type": "perp",
+          "dir": "short",
+          "units": 1,
+          "collateral": 5
+        },
+        "status": 422,
+        "reply": {
+          "error": "After the season starts you can only reduce or close your hedge; no new deposits."
+        }
+      },
+      {
+        "name": "reverse (larger opposite trade)",
+        "body": {
+          "type": "perp",
+          "dir": "short",
+          "units": 30,
+          "collateral": 0
+        },
+        "status": 422,
+        "reply": {
+          "error": "That would reverse your hedge. After the season starts you can reduce it at most to zero (use Close)."
+        }
+      },
+      {
+        "name": "concurrent reductions 12 + 12 vs 20",
+        "statuses": [
+          200,
+          422
+        ],
+        "replies": [
+          {
+            "ok": true,
+            "txs": [
+              {
+                "text": "You went short 12 units of the city index.",
+                "sig": "4VSsmskUcxnBzUpbPipwXFPh3xsgSCofNUqiJWTC2T2hBxVPJohqM8H5HUDCNTbP1iQQP3aDrWVKQaK7uFwWCpMV"
+              }
+            ]
+          },
+          {
+            "error": "That would reverse your hedge. After the season starts you can reduce it at most to zero (use Close)."
+          }
+        ],
+        "positionAfter": {
+          "position_units": 8,
+          "capital": 5,
+          "pnl": 0.01934,
+          "price": 1.000967,
+          "uncreditedClaim": 0,
+          "funding_paid": 0,
+          "funding_received": 0
+        }
+      },
+      {
+        "name": "valid reduce by 3",
+        "body": {
+          "type": "perp",
+          "dir": "short",
+          "units": 3,
+          "collateral": 0
+        },
+        "status": 200,
+        "reply": {
+          "ok": true,
+          "txs": [
+            {
+              "text": "You went short 3 units of the city index.",
+              "sig": "4pgGW4JRdmV1THYRdfwSEFQ5mKNQjLCedUFLHQvEwfFy6GDyaphq4Wa8z8QYh8wHH8c2cCAvyCWnit5Jb1EU4t7w"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "world": "EHuR5VY1NN1ta8EFNjDXVJdzWptkaXR3DFnf3b3GUGXa",
+  "tickSecs": 40,
+  "final": {
+    "phase": "reported",
+    "scenario": "heatwave",
+    "ticks": [
+      {
+        "tick": 0,
+        "demand": 0.64,
+        "index": 1,
+        "sig": "RQwmkSGTLVnL5tXtbdy1GwE6H7kcemFxdwtVWn5jUP7WmXLZtz3SSs94mG94A5EEFDtb41hQMNTc83HArUEWUi2"
+      },
+      {
+        "tick": 1,
+        "demand": 0.735,
+        "index": 1.001,
+        "sig": "4SAM9qdpnTDLTAw7EtSBXWRpnibgrrZmx3r6uPZwu1uK9rrngudM8ZfhBsWrAutjRAmqkCicDj5ek73CBcQXveGY"
+      },
+      {
+        "tick": 2,
+        "demand": 0.955,
+        "index": 1.0425,
+        "sig": "3sYdqJr8LDyZEJ9ntPhRxdsjK7g8zL9QPfQvFnzDnrek34wHQ9hH9pj9maErRNofuVq294qgoPjFQvTzZ1pSuCo6"
+      },
+      {
+        "tick": 3,
+        "demand": 1.175,
+        "index": 1.178,
+        "sig": "5aYzJxhjPqufnTDwThwSAdcCMU1e7JZ2APqQBWw4vo5jf9jJuFj1rrSPs3ypTqsBAEWKrBz2jyGuuU9sYgeskgnW"
+      },
+      {
+        "tick": 4,
+        "demand": 1.055,
+        "index": 1.258,
+        "sig": "42wRuphFrBqUT8X9yUh8BHGVXcp3QCSqVYvvng8vBwdiCxXYwZLnVR2FCEdvVb9veyNYwWzENqxcqn19BtPrt9Qh"
+      },
+      {
+        "tick": 5,
+        "demand": 0.96,
+        "index": 1.29,
+        "sig": "62izPzU9UnqFF5PT8sfD4ayUKCjhuvXZdn7cKK8aLn5bHuCFJWYCy1mjVL8yL7jVG4EEm8nY9UbpdLmMr3ryVdRG"
+      },
+      {
+        "tick": 6,
+        "demand": 0.83,
+        "index": 1.287,
+        "sig": "32Ei9VtfXFkLuULQqhLbMmDNqHD1TE2D1Cz2L5GT7WutPwgzLcfqCxyWGXSAxoR5gs2myDgF88CyHo2bW5d5v45p"
+      },
+      {
+        "tick": 7,
+        "demand": 0.69,
+        "index": 1.261,
+        "sig": "5YBhrnDZzU7bUHgsf1wuSBthTewCUDeyB59pPbuJe7zjR1J4ULEWYmLLUgVuCiGkk2pSvRM5FLaLetXSYYwcboJw"
+      }
+    ],
+    "treasury": {
+      "available": 0,
+      "eventStake": 0,
+      "eventSide": null,
+      "eventState": 0,
+      "eventProceeds": 0,
+      "perpCollateral": 5,
+      "perpProceeds": 6.364329,
+      "infraSpent": 0
+    }
+  },
+  "finished": "2026-12-08T02:14:59.429Z"
+}

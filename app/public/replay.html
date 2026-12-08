@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorded Season Replay · Worldkeepers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="replay">
+<div id="app">
+  <header id="hud">
+    <div class="place"><b>Halden</b><span>Recorded Season Replay</span></div>
+    <div class="days" id="days"></div>
+    <div class="clock"><span class="mode world">Recorded</span> <span id="which">read-only: no transaction is sent</span></div>
+    <nav class="menu"><a class="link" href="./">Play a live season</a></nav>
+  </header>
+  <main id="stage"><svg id="city" aria-label="The city of Halden, as recorded"></svg><div id="pins"></div></main>
+  <section id="sheet" aria-live="polite"></section>
+</div>
+<script src="city.js"></script>
+<script src="replay.js"></script>
+</body>
+</html>

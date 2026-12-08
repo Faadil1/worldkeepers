@@ -1,0 +1,228 @@
+{
+  "started": "2026-12-08T02:01:52.356Z",
+  "findings": {
+    "stateCurves": {
+      "revealed": 0,
+      "forecast": [
+        {
+          "key": "heatwave",
+          "demand": [
+            0.6,
+            0.8,
+            1.25,
+            0.9,
+            0.8,
+            0.7,
+            0.6,
+            0.5
+          ],
+          "possible": true
+        },
+        {
+          "key": "mild",
+          "demand": [
+            0.6,
+            0.7,
+            0.85,
+            0.9,
+            0.95,
+            0.9,
+            0.8,
+            0.7
+          ],
+          "possible": true
+        },
+        {
+          "key": "lateSurge",
+          "demand": [
+            0.55,
+            0.65,
+            0.75,
+            0.95,
+            1.15,
+            1.05,
+            0.9,
+            0.8
+          ],
+          "possible": true
+        }
+      ],
+      "initialPerpPrice": 1
+    },
+    "rulesHash": {
+      "onChain": "6949665c558759d77e7f27318834067791481e331b06c2fc57e50b7cce4ad22b",
+      "candidates": {
+        "heatwave": "987e62dc082e9362be3f3b46f7c68528e8cfa588fc8a471a0e70702941c84f96",
+        "mild": "6949665c558759d77e7f27318834067791481e331b06c2fc57e50b7cce4ad22b",
+        "lateSurge": "b2504cc7bac51c6a7955deb0009f3ac9352ffbd1289508205e2481a5abcb4838"
+      },
+      "identified": [
+        "mild"
+      ],
+      "revealedAtCheck": 0,
+      "at": "2026-12-08T02:02:05.182Z"
+    },
+    "identification": [
+      {
+        "revealed": 2,
+        "possible": [
+          "mild"
+        ]
+      }
+    ],
+    "latePerp": {
+      "afterRevealed": 2,
+      "identified": [
+        "mild"
+      ],
+      "dir": "short",
+      "units": 200,
+      "collateral": 40,
+      "browserSends": [
+        "type",
+        "dir",
+        "units",
+        "collateral"
+      ],
+      "status": 200,
+      "reply": {
+        "ok": true,
+        "txs": [
+          {
+            "text": "You moved 40 from your treasury into perp collateral.",
+            "sig": "3g8AqiRZMu1yriDyFJhxma4abZwVQiT3dp2XNUUi6WvhVgKXTLsL2jMuaenmSL9X5dh8um44in7bE9YwWP3KxuyQ"
+          },
+          {
+            "text": "You went short 200 units of the city index.",
+            "sig": "2rMCyiKcqLdpRDDCAuXiYHSfgkT7BKA17SU99FAYD5cYwUGfE75BZ6t5r27oF4F3NfXAqzhnJxEUwqLVeCRhG71N"
+          }
+        ]
+      },
+      "priceAtOpen": {
+        "position_units": -200,
+        "capital": 40,
+        "pnl": 0,
+        "price": 0.98065,
+        "uncreditedClaim": 0,
+        "funding_paid": 0,
+        "funding_received": 0
+      },
+      "result": {
+        "treasuryBefore": 100,
+        "perp": {
+          "position_units": 0,
+          "capital": 0,
+          "pnl": 0,
+          "price": 0.86103,
+          "uncreditedClaim": 0,
+          "funding_paid": 0.219619,
+          "funding_received": 0
+        },
+        "treasury": {
+          "available": 31.758981,
+          "eventStake": 0,
+          "eventSide": null,
+          "eventState": 0,
+          "eventProceeds": 0,
+          "perpCollateral": 40,
+          "perpProceeds": 62.383981,
+          "infraSpent": 0
+        },
+        "flows": null,
+        "report": {
+          "session": "2Am24G9aCSnnwmBiJHR9Y885PUDn3WfAd3HQR2J7DYjb",
+          "peakDemand": "950000",
+          "capacity": "800000",
+          "lightsOn": false,
+          "unservedDemand": "400000",
+          "available": "31758981",
+          "vaultBalance": "31758981",
+          "unaccountedExternal": "0",
+          "liabilityCovered": true,
+          "seasonComplete": true,
+          "indexE6": "860000",
+          "unitCost": "8600000",
+          "eventProceeds": "0",
+          "perpCollateral": "40000000",
+          "perpProceeds": "62383981",
+          "infraUnits": "0",
+          "blackoutTicks": "4",
+          "worstShortfall": "150000",
+          "repairCost": "90625000",
+          "citySettled": true,
+          "repairPaid": "90625000",
+          "sig": "3hCE6Arq3dy1ysNmUd9rxP91nvg2Q7merAWzqwiYu8DaEiAdV8SLEAvn1m7LHVAuCU8WcqRhfTHbZfj19pLzjx3K",
+          "settleSig": "2LG2V5PvFsLVxP8b1Nya7bcky4WRyED3FiGiNR5svV1am1YiEjmAVhJTDv9cpo9edrmbKJA4PmZCfQFr7Lt4rJU7",
+          "survived": true
+        }
+      }
+    }
+  },
+  "world": "3dqSFeQLbQX79u1nCkXJ2NuWmVLPCYTzN45pxmrVjmbD",
+  "tickSecs": 40,
+  "final": {
+    "phase": "reported",
+    "scenario": "mild",
+    "ticks": [
+      {
+        "tick": 0,
+        "demand": 0.6,
+        "index": 1,
+        "sig": "43Fu7eQBarC5jSamk4bNxxmBnCmbFpqFwqQGkaEA4qeocpJWcp5GYyiupTKBkZFhDAuQu4KsoRDro9pE5rFZEsqU"
+      },
+      {
+        "tick": 1,
+        "demand": 0.7,
+        "index": 0.98,
+        "sig": "3h6i5BS4BXf7CEYW17q1d6N2EJevYQdTefC4cNE44eW5yQyJobeEEf6PCgNaJfMHDLi5rmQEDC4rjfnTN5TRpLyS"
+      },
+      {
+        "tick": 2,
+        "demand": 0.85,
+        "index": 0.95,
+        "sig": "2hRYgiLy1Lb8hW8VKQ8gUFjpyXJyKA7zJvk93oHW5aran3FUMHwCRWHMKR52WkWp5GZhJUFmLTMKA2cmfyLbDE2N"
+      },
+      {
+        "tick": 3,
+        "demand": 0.9,
+        "index": 0.92,
+        "sig": "4haz6ph4Q8KYv1tDzyfqdTxDr1X1fK5LhXQNSTSNhGRcSP6Jq1sZF2vW33cYiJRES5WKcH9gCMco1BvphfMqesKa"
+      },
+      {
+        "tick": 4,
+        "demand": 0.95,
+        "index": 0.9,
+        "sig": "5rQAgu3KbFZahr8M6o6F1JqzxZZGVQHxQ8mWKcZGiPFDkaLK4LrsojakLcFyWxycMe26Ahr2kzsg4fArqLX7vsuC"
+      },
+      {
+        "tick": 5,
+        "demand": 0.9,
+        "index": 0.88,
+        "sig": "4H75RyfSC6MhxZFAKoKCqfXyG9SnGq87r4tMHptWqBy1XxyF463o7L8FPgRHrFTkj4mewcfxf99jSxWzXWe1Hiwb"
+      },
+      {
+        "tick": 6,
+        "demand": 0.8,
+        "index": 0.87,
+        "sig": "iaoZCAXyDZiL8hc1fKAVvMwyqPyzzhH94WV4iK22nWpBNq4e9MfvFoFikyTJNnNF3DasKYRd4iS6BnNdyhJAmQf"
+      },
+      {
+        "tick": 7,
+        "demand": 0.7,
+        "index": 0.86,
+        "sig": "2CTggsscKsQvD8wQJ2NizSzoZp28KWfRD1Fh4cgUwFHjQMSvg1NK76avNmff1yPJTWNzC6v3oEEtHmptsFz5Bh37"
+      }
+    ],
+    "treasury": {
+      "available": 31.758981,
+      "eventStake": 0,
+      "eventSide": null,
+      "eventState": 0,
+      "eventProceeds": 0,
+      "perpCollateral": 40,
+      "perpProceeds": 62.383981,
+      "infraSpent": 0
+    }
+  },
+  "finished": "2026-12-08T02:08:10.108Z"
+}

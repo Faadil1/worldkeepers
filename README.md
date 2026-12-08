@@ -14,11 +14,51 @@ Built for the **Solana Perps & Prediction Markets Hackathon** · PREDICT pm-AMM 
 
 ![Worldkeepers — Halden during a blackout in the redesigned FSS-03 interface](evidence/v0.4/fss-03/screens/after/05-blackout-1280-fold.jpg)
 
-> **Release status:** V0.4 / FSS-03 release candidate. Playable on a local Solana test validator. An invite-only hosted mode has been rehearsed over loopback HTTPS, but **no public or remote playtest URL is live**. FSS-04 prepared a deployment to the owner's OptiPlex (WSL2), which has not been carried out. No devnet or mainnet deployment, real funds, or human playtests. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
+## Judge in 3 minutes
+
+**Worldkeepers is a playable laboratory for an uncertain future.** A city. Eight days. One uncertain future.
+You keep Halden's lights on with three different tools: **prevention** (build grid capacity), **event protection**
+(heat insurance on a PREDICT pm-AMM Bet Vault) and **price protection** (a Percolator perpetual on the city's power
+price). The same committed world resolves the event market and drives the perpetual's price observations, and the
+future cannot be substituted after it is committed.
+
+1. **Watch** (2 min): [product demo](media/worldkeepers-demo.mp4). It shows the v0.4 interface; the FSS-05 city is
+   in [`evidence/fss-05/`](evidence/fss-05/).
+2. **Step through a real season, without waiting:** run the game (below) and open `/replay.html`, the
+   **Recorded Season Replay**. It is read-only and sends no transaction.
+3. **Playtest URL:** none yet. A remote playtest is prepared ([runbook](docs/REMOTE_PLAYTEST.md)) but has **not**
+   been validated, so no URL is published.
+4. **What is on-chain:**
+   - the world (Merkle root over 8 salted days, public `rules_hash`), each day's reveal with its proof, and the
+     event market's resolution by the world's PDA;
+   - the perpetual's mark updates from the world's oracle PDA;
+   - the session treasury: build, repairs and settlement;
+   - all on a **local** Solana validator.
+5. **Verify the evidence offline** (seconds, no validator): `node scripts/verify-offline.js`. It checks the binary
+   and IDL checksums and recomputes every recorded season's Merkle leaves and root. This is **evidence-file
+   integrity, not proof that a transaction landed**: replaying the signatures needs a validator
+   ([VERIFICATION](evidence/v0.4/VERIFICATION.md)).
+6. **Honest limits:**
+   - localnet only, with no real users, funds or fees;
+   - the server draws the season and knows it (no VRF);
+   - every counterparty (underwriter, perp market maker, keeper) is a scripted key;
+   - the perp risk gate is an application rule, not a protocol rule;
+   - 0 completed human playtests at the time of writing.
+7. **Red-team response:** an independent review found that the v0.4 season was identifiable early (and even from
+   its on-chain `rules_hash`), that late perp bets were open, and that insurance was mispriced. Each finding was
+   reproduced on chain and then fixed: [`evidence/fss-05/redteam/REPRODUCTION.md`](evidence/fss-05/redteam/REPRODUCTION.md).
+
+No directly comparable implementation (one committed simulated world driving both a prediction-market resolution
+and a perpetual's price) was found in the competitor sample we reviewed. Submissions are hidden, so that is
+"not found", not "unique".
+
+> **Release status:** FSS-05 release candidate on branch `fss-05-experience`; v0.4 remains the fallback. Playable
+> on a local Solana test validator. **No public or remote playtest URL is live.** No devnet or mainnet deployment,
+> no real funds. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
 
 ## The game
 
-One of three possible seasons (mild, early heat wave or late surge) is committed on-chain before you act. Days are revealed in order, with proofs checked against that commitment. The player does not see the selected season in advance; the world author does know it. The commitment is binding, not a guarantee of secrecy from the author.
+Each season is drawn from three public climate families (mild, early heat wave, late surge), with bounded random variation in timing, peak and prices ([`app/worldgen.js`](app/worldgen.js)). The drawn path is committed on-chain under a salted Merkle root before you act. Days are revealed in order, with proofs checked against that commitment. The player sees only the revealed days and a published outlook: likely ranges and the odds of heat, computed from the public model, never from the drawn season. The server that draws the season does know it. The commitment is binding, not a guarantee of secrecy from the author.
 
 | Tool | Your decision | What happens on-chain |
 |---|---|---|

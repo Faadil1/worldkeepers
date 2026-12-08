@@ -20,6 +20,7 @@ const anchor = preq("@anchor-lang/core");
 const sdk = preq("@pm-amm/sdk");
 const BN = preq("bn.js");
 const L = require("../proofs/lib/common");
+const G = require("./worldgen");
 const { web3, spl } = L;
 
 const PM_AMM = new web3.PublicKey("GV1FMGHRYBjQLaghE5fnGuYCuCcpdt3GD5xEX3TwN16y");
@@ -41,8 +42,8 @@ const W = (pubkey, isSigner = false) => ({ pubkey, isSigner, isWritable: true })
 const R = (pubkey, isSigner = false) => ({ pubkey, isSigner, isWritable: false });
 const S = x => (typeof x === "bigint" ? x.toString() : x);
 
-// Season scenarios. The author commits the path under a Merkle root before anyone acts; the player
-// sees only the public rules and each tick as it is revealed. A random scenario is drawn per season.
+// LEGACY (v0.4 and FSS-05 M1): three fixed public paths. Kept only so the red-team reproduction can show the old
+// leak; seasons are now drawn by app/worldgen.js (bounded procedural paths from three public families).
 const SCENARIOS = {
   heatwave: { demand: [600_000, 800_000, 1_250_000, 900_000, 800_000, 700_000, 600_000, 500_000], index: [1_000_000, 1_050_000, 1_150_000, 1_250_000, 1_350_000, 1_400_000, 1_400_000, 1_400_000] },
   mild: { demand: [600_000, 700_000, 850_000, 900_000, 950_000, 900_000, 800_000, 700_000], index: [1_000_000, 980_000, 950_000, 920_000, 900_000, 880_000, 870_000, 860_000] },
@@ -61,10 +62,15 @@ class Season {
     // pm-AMM itself requires >= 300 s of market life at launch; launchSlackSecs is the margin for the keeper to launch it.
     this.alignMarket = !!opts.alignMarket;
     this.launchSlackSecs = opts.launchSlackSecs ?? 60;
-    this.scenarioName = opts.scenario || Object.keys(SCENARIOS)[crypto.randomInt(Object.keys(SCENARIOS).length)];
-    this.sc = SCENARIOS[this.scenarioName];
+    // The season is drawn from 32 fresh random bytes before the world exists, independently of the player.
+    // opts.family and opts.seed are testing switches (local mode only; the hosted server refuses them).
+    const drawn = G.generate(opts.seed || crypto.randomBytes(32), opts.family);
+    this.scenarioName = drawn.family;
+    this.sc = { demand: drawn.demand.map(d => Math.round(d * 1e6)), index: drawn.index.map(x => Math.round(x * 1e6)) };
+    this.priorYes = G.priorYes(); // public: chance the heat line is reached by the deadline under the published model
+    this.actLock = new Mutex(); // serialises player actions so risk checks and the transactions they guard cannot interleave
     this.log = []; this.lock = new Mutex(); this.phase = "setup"; this.error = null;
-    this.rec = new L.Recorder("v0.4/playtest");
+    this.rec = new L.Recorder("fss-05/playtest");
     this.revealed = []; this.city = null; this.flows = { event_delta: 0n, perp_delta: 0n };
   }
 
@@ -97,7 +103,7 @@ class Season {
     const opFile = path.join(L.REPO, "keys", `play-operator-${Date.now()}.json`);
     fs.mkdirSync(path.dirname(opFile), { recursive: true });
     fs.writeFileSync(opFile, JSON.stringify([...K.operator.secretKey]), { mode: 0o600 });
-    const setup = JSON.parse(execFileSync(TOOL, ["setup", L.RPC, opFile, mint.toBase58(), String(this.sc.index[0]), String(100n * DEC), String(100n * DEC)]).toString());
+    const setup = JSON.parse(execFileSync(TOOL, ["setup", L.RPC, opFile, mint.toBase58(), String(1_000_000) /* public reference price 1.000: never the drawn path */, String(100n * DEC), String(100n * DEC)]).toString());
     fs.unlinkSync(opFile);
     this.market = new web3.PublicKey(setup.market); this.pvault = new web3.PublicKey(setup.vault); this.pvauth = new web3.PublicKey(setup.vault_authority);
     this.marketId = setup.market_id;
@@ -112,7 +118,7 @@ class Season {
     [this.infraAuth] = web3.PublicKey.findProgramAddressSync([Buffer.from("infra"), this.world.toBuffer()], WK);
     this.P = L.commitPath(this.world, this.sc.demand.map((d, i) => ({ demand: d, indexE6: this.sc.index[i] })));
     this.deadline = this.start + this.deadlineTicks * this.tickSecs - 1;
-    const rules = { merkleRoot: [...this.P.root], rulesHash: [...crypto.createHash("sha256").update(JSON.stringify({ ...this.sc, tick: this.tickSecs })).digest()],
+    const rules = { merkleRoot: [...this.P.root], rulesHash: [...G.rulesHash({ tickSecs: this.tickSecs, preSeasonSecs: this.preSeasonSecs, deadlineTicks: this.deadlineTicks })], // public rules only: the same for every season
       startTs: new BN(this.start), tickIntervalSecs: new BN(this.tickSecs), tickCount: this.nTicks, eventDeadlineTs: new BN(this.deadline),
       demandThreshold: new BN(THRESHOLD.toString()), demandMax: new BN(2_000_000), indexMinE6: new BN(500_000), indexMaxE6: new BN(5_000_000), livenessGraceSecs: new BN(120) };
     await this.tx("create_world", [await this.wk.methods.createWorld(worldId, rules).accounts({ author: K.author.publicKey, world: this.world, collateralMint: mint }).instruction()], [K.author]);
@@ -264,22 +270,42 @@ class Season {
     const amt = BigInt(Math.round(Number(amount) * 1e6));
     if (await L.chainTime(this.c) >= this.commitEnd) throw new Error("The commit window has closed.");
     const ix = await this.wk.methods.commitEvent(!!yes, new BN(amt.toString())).accounts({ player: this.K.player.publicKey, world: this.world, session: this.session, sessionSigner: this.signer, sessionVault: this.vault, betVault: this.betVault, betVaultCollateral: this.bvColl, betPosition: this.position, pmAmmProgram: PM_AMM }).instruction();
+    if (this.eventSide !== undefined && this.eventSide !== !!yes) throw new Error("You already insured the other outcome this season: one side per season.");
     const r = await this.tx("player commit_event", [ix], [this.K.player]);
-    // The bet vault needs both sides to launch. The scripted market maker takes the other side with 1 unit.
+    this.eventSide = !!yes;
     await this.mmTakesOtherSide(!yes, amt);
     this.note("you", `You committed ${amount} to ${yes ? "YES (protection if the heat-wave comes)" : "NO (paid if it does not)"}.`, r.sig);
   }
-  // The event market pays winners from the losing side's stake, so a one-player season needs a
-  // counterparty: the scripted underwriter (the market maker key) matches the player's stake on the
-  // other side. It is a scripted account, not a user.
+  // The event market pays winners from the losing side's stake (pm-AMM Bet Vault: payout_pool x stake / winning_total,
+  // no commit fee), so a one-player season needs a counterparty: the scripted underwriter (the market maker key).
+  // FSS-05: it stakes so that the player's expected return is about zero under the PUBLISHED model:
+  //   player YES S -> underwriter NO  S x (1 - p) / p;   player NO S -> underwriter YES  S x p / (1 - p),
+  // with p = the model's chance the heat line is reached by the deadline (G.priorYes()). It matches every commit.
+  // This is an illustrative actuarially neutral price, not a payout guarantee: the realised split depends on the
+  // vault's settlement (rounding, LP residuals) and on which future was drawn. It is a scripted account, not a user.
   async mmTakesOtherSide(yes, amt) {
-    if (this.mmSeeded) return;
-    const ix = await sdk.buildBetCommit(this.ctx, { signer: this.K.mm.publicKey, betVault: this.betVault, side: yes ? "yes" : "no", amount: amt });
+    const p = this.priorYes, ratio = yes ? p / (1 - p) : (1 - p) / p; // `yes` is the UNDERWRITER's side
+    const m = BigInt(Math.max(1_000_000, Math.round(Number(amt) * ratio))); // pm-AMM minimum commit is 1 token
+    const ix = await sdk.buildBetCommit(this.ctx, { signer: this.K.mm.publicKey, betVault: this.betVault, side: yes ? "yes" : "no", amount: m });
     const r = await this.soft("underwriter takes the other side", [ix], [this.K.mm]);
-    if (r.ok) { this.mmSeeded = true; this.note("info", `The scripted underwriter staked ${Number(amt) / 1e6} on ${yes ? "YES" : "NO"} so the event market has two sides.`, r.sig); }
+    if (r.ok) { this.mmSeeded = true; this.mmStake = (this.mmStake || 0n) + m; this.note("info", `The scripted underwriter staked ${(Number(m) / 1e6).toFixed(2)} on ${yes ? "YES" : "NO"} against your ${Number(amt) / 1e6}, priced so neither side is favoured under the published odds (heat by day ${this.deadlineTicks}: ${Math.round(p * 100)} %).`, r.sig); }
     else this.note("error", `The underwriter could not take the other side: ${(r.errText || "").slice(0, 120)}`);
   }
+  // FSS-05 hosted game rule (application level, NOT a protocol restriction; the perp program is unchanged):
+  // risk may be opened or increased only during planning, before day 1 is revealed. Afterwards the hedge can only
+  // be reduced or closed: a trade must point against the current position and be no larger than it, and no new
+  // collateral is accepted. Checked against the validator clock and the on-chain position, under the action lock.
+  async perpRiskGate(dir, units, collateral) {
+    const now = await L.chainTime(this.c);
+    if (now < this.start && this.revealed.length === 0) return;
+    if (Number(collateral) > 0) throw new Error("After the season starts you can only reduce or close your hedge; no new deposits.");
+    const pos = this.portfolio ? this.effQ(this.portfolio) : 0n, q = BigInt(Math.round(Number(units))) * POS * (dir === "short" ? -1n : 1n);
+    if (pos === 0n) throw new Error("After the season starts you can only reduce or close a hedge you opened during planning.");
+    if ((pos > 0n) === (q > 0n)) throw new Error("After the season starts you can only reduce or close your hedge, not add to it.");
+    if ((q < 0n ? -q : q) > (pos < 0n ? -pos : pos)) throw new Error("That would reverse your hedge. After the season starts you can reduce it at most to zero (use Close).");
+  }
   async openPerp(dir, units, collateral) {
+    await this.perpRiskGate(dir, units, collateral);
     this.playerActs = (this.playerActs || 0) + 1;
     const q = BigInt(Math.round(Number(units))) * POS * (dir === "short" ? -1n : 1n);
     const coll = BigInt(Math.round(Number(collateral) * 1e6));
@@ -294,9 +320,11 @@ class Season {
       const d = await this.tx("perp_deposit", await this.withCrank(this.portfolio, [await this.wk.methods.perpDeposit(new BN(pf.portfolio_id), new BN(pf.sequence), new BN(coll.toString())).accounts({ inner: this.inner(), perpVault: this.pvault, perpVaultAuthority: this.pvauth, tokenProgram: spl.TOKEN_PROGRAM_ID }).instruction()]), [this.K.player, this.K.keeper]);
       this.note("you", `You moved ${collateral} from your treasury into perp collateral.`, d.sig);
     }
+    const before = this.effQ(this.portfolio);
     const r = await this.trade(q);
     if (!r.ok) throw new Error(`Trade refused by the perp engine: ${(r.errText || "").slice(0, 160)}`);
-    this.note("you", `You went ${dir} ${units} units of the city index.`, r.sig);
+    const reducing = before !== 0n && (before > 0n) !== (q > 0n);
+    this.note("you", reducing ? `You reduced your hedge by ${units} units of the city index.` : `You went ${dir} ${units} units of the city index.`, r.sig);
   }
   async trade(q) {
     const st = this.perpState(this.portfolio, this.mmP);
@@ -365,10 +393,15 @@ class Season {
     this.note("world", bt === 0 ? "Season settled: your grid served every tick. No repairs were needed."
       : settled.survived ? `Season settled: ${bt} blackout tick${bt > 1 ? "s" : ""}. Your treasury paid the full repair bill of ${rc.toFixed(2)}.`
       : `Season settled: ${bt} blackout tick${bt > 1 ? "s" : ""}. The repair bill was ${rc.toFixed(2)}, but your treasury could pay only ${rp.toFixed(2)}. Parts of the city stay dark.`, st.sig);
-    this.rec.save({ genesis: this.genesis, scenario: this.scenarioName, world: this.world.toBase58(), city: this.city, flows: this.flows, log: this.log });
+    // Saved only after all eight ticks are revealed on-chain (their salts are public in the reveal transactions by then),
+    // so an offline verifier can recompute every leaf and the Merkle root without a validator.
+    const commitment = { leafDomain: "WK-LEAF-v1", nodeDomain: "WK-NODE-v1", merkleRoot: this.P.root.toString("hex"),
+      ticks: this.P.ticks.map((t, i) => ({ tick: i, demand: t.demand, indexE6: t.indexE6, salt: t.salt.toString("hex"), revealSig: (this.revealed[i] || {}).sig || null })) };
+    this.rec.save({ genesis: this.genesis, scenario: this.scenarioName, generator: G.VERSION, world: this.world.toBase58(), commitment, city: this.city, flows: this.flows, log: this.log, finalView: await this.view().catch(() => null) });
   }
 
   // ---------------------------------------------------------------- read model for the UI
+  outlookFor(obs) { const k = obs.join(","); if (!this._ol || this._ol.k !== k) this._ol = { k, v: G.outlook(obs) }; return this._ol.v; }
   async view() {
     const now = await L.chainTime(this.c);
     const s = await this.wk.account.session.fetch(this.session);
@@ -399,10 +432,12 @@ class Season {
     const repairSoFar = service.reduce((a, x) => a + (x.repair || 0), 0);
     return {
       phase: this.phase, scenarioHidden: this.phase !== "reported" ? "hidden until the report" : this.scenarioName,
-      // the three possible seasons are public (they are in this source); which one is sealed is not
-      forecast: Object.entries(SCENARIOS).map(([k, v]) => ({ key: k, label: ({ heatwave: "Early heat wave", mild: "Mild season", lateSurge: "Late surge" })[k], demand: v.demand.map(d => d / 1e6),
-        possible: this.revealed.every((t, i) => v.demand[i] === t.demand && v.index[i] === t.index) })),
+      // FSS-05: no future path leaves the server. The outlook is the PUBLISHED model's distribution (app/worldgen.js,
+      // fixed public Monte Carlo seed) conditioned only on days already revealed on-chain.
+      outlook: this.outlookFor(this.revealed.map(t => t.demand / 1e6)),
+      odds: { heatByDeadlinePrior: +this.priorYes.toFixed(3), model: G.VERSION },
       scenarioLabel: this.phase !== "reported" ? null : ({ heatwave: "an early heat wave", mild: "a mild season", lateSurge: "a late surge" })[this.scenarioName],
+      family: this.phase !== "reported" ? null : this.scenarioName,
       event: { outcome: w.eventStatus === 2 ? "YES" : w.eventStatus === 3 ? "NO" : null, refunded: !!this.eventRefunded, noMarket: !!this.eventVoidable && !this.eventRefunded, deadlineDay: this.deadlineTicks },
       // computed comparison for the report (not an on-chain value): the same ticks with only the base grid
       repairsWithoutUnits: this.revealed.reduce((a, t) => a + Number(BigInt(Math.max(0, t.demand - Number(BASE_CAPACITY))) * REPAIR * BigInt(t.index) / 1_000_000n) / 1e6, 0),

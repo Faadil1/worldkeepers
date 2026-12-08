@@ -39,23 +39,41 @@ code, output { font-family: "Plex Mono", monospace; font-size: .86em; }
 
 /* the city */
 #stage { position: relative; overflow: hidden; min-height: 0; }
-#city { position: absolute; inset: 0; width: 100%; height: 100%; }
-.c-ground { fill: var(--ground); } .c-river { stroke: var(--water); stroke-width: 30; fill: none; } .c-park { fill: var(--park); }
-.c-road { stroke: var(--road); stroke-width: 10; stroke-linecap: round; }
-.c-feeder { stroke: var(--ink); transition: stroke-width .4s; }
-.c-bld { fill: var(--paper); stroke: #c6bca6; stroke-width: 1.2; transition: fill .6s; } .c-bld.civic { fill: #efe6cf; }
-.c-bld.dark { fill: var(--dark); stroke: #3a3c42; }
-.c-bld.repaired { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 2; }
-.c-lamp { fill: var(--lamp); transition: fill .6s; } .c-lamp.off { fill: #5c5f67; }
-.c-works { fill: var(--ink); }
-.c-pad { fill: var(--paper); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1 4; opacity: .7; }
-.c-pad.built { fill: var(--ink); stroke-dasharray: none; opacity: 1; } .c-pad.draft { stroke-dasharray: 4 3; opacity: 1; }
-.c-padcore { fill: transparent; } .c-padcore.on { fill: var(--lamp); }
-.c-mast { stroke: var(--ins); stroke-width: 3; }
-.c-flag { stroke: var(--ins); stroke-width: 2; fill: var(--paper); }
-.c-flag.none { opacity: .35; } .c-flag.draft { stroke-dasharray: 3 2; } .c-flag.committed { fill: var(--ins); }
-.c-flag.paid { fill: var(--lamp); stroke: var(--ink); } .c-flag.lost { fill: var(--dark); stroke: var(--dark); } .c-flag.refunded { fill: var(--paper); stroke: var(--ink); }
-.c-exchange { fill: var(--hedge); } .c-arrow { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; } .c-arrow.idle { opacity: .5; } .c-arrow.draft { stroke-dasharray: 3 3; }
+#city { position: absolute; inset: 0; width: 100%; height: 100%; background: #dfe6d5; }
+#city.pannable { touch-action: none; cursor: grab; }
+/* ground: a limited, warm-earth palette; one stroke weight; no gradients */
+.t { stroke: rgba(60,55,40,.10); stroke-width: .8; }
+.t-water { fill: #9fbfc6; stroke: #9fbfc6; } .t-road { fill: #f3eee2; stroke: #e4dccb; } .t-lot { fill: #cdc6af; }
+.t-green { fill: #b9c79a; } .t-green2 { fill: #aebd8d; } .t-field { fill: #d9cf9c; } .t-field2 { fill: #cfc58d; }
+.t-yard { fill: #cbc4b2; } .t-hill { fill: #a9b98a; }
+.t-furrow { stroke: rgba(90,80,40,.18); stroke-width: .8; }
+.o-bridge { fill: #b89c78; stroke: #6f5a43; stroke-width: .8; } .o-rail { stroke: #6f5a43; stroke-width: 1.2; fill: none; }
+.o-face { stroke: rgba(40,35,30,.35); stroke-width: .6; transition: fill .8s; }
+.o-top { stroke: rgba(40,35,30,.35); stroke-width: .6; } .o-roof { stroke: rgba(40,35,30,.4); stroke-width: .6; }
+.o-parapet { stroke: rgba(40,35,30,.45); stroke-width: 1; fill: none; } .o-tank { fill: #8a7a68; }
+.o-win { fill: #f2c457; transition: fill .8s; } .o-win.off { fill: #3a3d45; }
+#city.day .o-win { fill: #6d7d86; } #city.day .o-win.off { fill: #33363d; }
+.o-scaffold line { stroke: #8b5e34; stroke-width: 1; }
+.o-trunk { stroke: #6d5843; stroke-width: 1.6; } .o-canopy { fill: #6f9160; } .o-canopy-hi { fill: #86a874; }
+.o-works-l { fill: #8d8577; } .o-works-r { fill: #736c60; } .o-works-top { fill: #9c9384; } .o-works-roof { fill: #5d6770; } .o-works-saw { fill: #c9d6d8; }
+.o-works-band { fill: #e3a52a; } .o-chimney { fill: #a2553f; } .o-chimney-r { fill: #85432f; } .o-chimney-band { fill: #efe3c8; }
+.o-pole { stroke: #4b4f55; stroke-width: 1.8; } .o-wire { stroke: #2b2e33; fill: none; transition: stroke-width .6s; }
+.o-pad { fill: #b7ad93; }
+.o-tower { stroke: #f4f1ea; stroke-width: 2.6; stroke-linecap: round; } .o-blade { stroke: #f4f1ea; stroke-width: 2; stroke-linecap: round; } .o-hub { fill: #e3a52a; }
+.turbine.off .o-tower, .turbine.off .o-blade, .turbine.off .o-hub { display: none; }
+.turbine.off .o-pad { fill: none; stroke: #8f866e; stroke-dasharray: 2 2; }
+.turbine.draft .o-tower, .turbine.draft .o-blade { stroke: #1f2227; stroke-dasharray: 3 2; stroke-width: 1.4; } .turbine.draft .o-hub { fill: #1f2227; }
+.turbine.draft animateTransform { display: none; }
+.o-hill { fill: #a3b484; } .o-lattice { stroke: #3c4148; stroke-width: 1.4; fill: none; }
+.o-flag { stroke: #2f6f8f; stroke-width: 1.6; fill: #fbf8f1; transition: fill .6s; }
+.o-flag.none { opacity: 0; } .o-flag.draft { stroke-dasharray: 3 2; } .o-flag.committed { fill: #2f6f8f; }
+.o-flag.paid { fill: #e3a52a; stroke: #1f2227; } .o-flag.lost { fill: #4a4d55; stroke: #4a4d55; } .o-flag.refunded { fill: #fbf8f1; stroke: #1f2227; }
+.o-ex-l { fill: #e8dcc0; stroke: rgba(40,35,30,.35); stroke-width: .6; } .o-ex-r { fill: #cdbf9f; stroke: rgba(40,35,30,.35); stroke-width: .6; }
+.o-ex-top { fill: #7a4fa0; } .o-ex-cap { fill: #7a4fa0; } .o-column { stroke: #b6a782; stroke-width: 1.4; } .o-clock { fill: #fbf8f1; stroke: #1f2227; stroke-width: 1; }
+.o-board { fill: #d9cfb6; stroke: #7a4fa0; stroke-width: 1.2; } .o-board.long, .o-board.short { fill: #7a4fa0; } .o-board.draft { fill: #fbf8f1; stroke-dasharray: 3 2; }
+.o-board-arrow { stroke: #fbf8f1; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.o-board.none + .o-board-arrow { stroke: #a99d80; } .o-board.draft + .o-board-arrow { stroke: #7a4fa0; }
+#city.heat { background: #e6dcc4; } #city.heat .t-green, #city.heat .t-green2, #city.heat .t-hill { fill: #c4c48e; }
 
 #pins { position: absolute; inset: 0; pointer-events: none; }
 body[data-pins="off"] #pins { display: none; }
@@ -138,3 +156,25 @@ body.offline #hud::after { content: "Reconnecting…"; color: var(--red); font-s
   #sheet { padding: 12px 14px 18px; }
   .pin { font-size: 12px; padding: 2px 6px; } .pin span { font-size: 11px; }
 }
+
+/* the public outlook strip */
+.outlook { margin: 10px 0 14px; }
+.ol-plot { position: relative; height: 92px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; border-bottom: 1.5px solid var(--ink); }
+.ol-plot > s { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--red); z-index: 1; pointer-events: none; }
+.ol-plot > s.grid { border-top: 1px solid var(--ink); opacity: .55; }
+.ol-day { position: relative; display: block; }
+.ol-day b { position: absolute; left: 22%; right: 22%; background: #d9cfb6; border: 1px solid #a99d80; }
+.ol-day u { position: absolute; left: 14%; right: 14%; border-top: 2px solid var(--ink); }
+.ol-day i { position: absolute; left: 22%; right: 22%; bottom: 0; background: var(--ink); }
+.ol-day.hot i { background: var(--red); }
+.ol-day em { position: absolute; top: 0; left: 2px; font: 10px "Plex Mono", monospace; font-style: normal; color: var(--muted); }
+.outlook figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+.row-head b small { display: block; font: 600 10px "Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+
+/* recorded season replay */
+.rlog { margin: 6px 0 10px; padding-left: 18px; font-size: 14px; } .rlog li { margin: 3px 0; } .rlog code { color: var(--muted); }
+.ledger { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 15px; } .ledger td { padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.ledger td:last-child { text-align: right; font-family: "Plex Mono", monospace; } .ledger tr.tot td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 700; }
+body.replay .days .day { cursor: pointer; padding: 0; }
+.why { padding-left: 18px; margin: 6px 0 12px; } .why li { margin: 6px 0; line-height: 1.45; }
+.three { list-style: none; padding: 0; margin: 8px 0 14px; display: grid; gap: 6px; } .three li { border-left: 3px solid var(--ink); padding-left: 10px; }

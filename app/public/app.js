@@ -98,11 +98,12 @@ function confirmPlan() {
 // ---------------------------------------------------------------- derived state
 function lastDay() { return S && S.ticks ? S.ticks.length - 1 : -1; }
 function servedShare(i) { const sv = S.city.service[i]; return sv && sv.demand ? 1 - sv.shortfall / sv.demand : 1; }
-// Highest demand the NEXT day can still have, from the three public seasons consistent with what was revealed.
-function nextMax() {
-  const k = lastDay() + 1; if (!S.forecast || k >= S.nTicks) return null;
-  const v = S.forecast.filter(f => f.possible).map(f => f.demand[k]); return v.length ? Math.max(...v) : null;
-}
+// The public outlook (published model, conditioned on revealed days only): the next day's 95 % high.
+function nextDayOutlook() { const k = lastDay() + 1; return S && S.outlook && k < S.nTicks ? S.outlook.days[k] : null; }
+function nextMax() { const d = nextDayOutlook(); return d && d.high !== undefined ? d.high : null; }
+const pYes = () => (S && S.odds ? S.odds.heatByDeadlinePrior : 0.56);
+// expected payout on a win under the neutral underwriter: stake / p (heat) or stake / (1 - p) (no heat)
+const insWin = (side, amt) => side === "no" ? amt / (1 - pYes()) : amt / pYes();
 function unitsBuiltBefore(i) { const sv = S.city.service; const prev = i ? sv[i - 1].capacity : R().baseCapacity; return Math.round((sv[i].capacity - prev) / R().unitCapacity); }
 function insuranceState() {
   const t = S && S.treasury; if (!t || t.eventState === 0) return draft.insSide && !planSent ? "draft" : "none";
@@ -121,6 +122,7 @@ function cityModel() {
     const worst = Math.max(0, ...S.city.service.map((_, i) => 1 - servedShare(i)));
     if (S.report.survived) { m.litShare = 1; m.repairedShare = worst; } else m.litShare = 1 - worst;
   } else if (k >= 0) m.litShare = servedShare(k);
+  if (k >= 0 && S.city.service[k] && S.city.service[k].demand !== null) m.heat = S.city.service[k].demand >= R().threshold;
   m.insurance = insuranceState();
   const h = hedgeState(); m.hedge = h.dir;
   if (!planSent && draft.hedgeDir) { m.hedge = draft.hedgeDir; m.hedgeDraft = true; }
@@ -129,6 +131,7 @@ function cityModel() {
 
 // ---------------------------------------------------------------- the city and its pins
 const city = City.mount($("city"));
+$("city").addEventListener("pan", () => placePins());
 function placePins() {
   const svg = $("city"), ctm = svg.getScreenCTM(), box = $("stage").getBoundingClientRect(); if (!ctm) return;
   const pt = svg.createSVGPoint(), p = phase();
@@ -138,7 +141,8 @@ function placePins() {
     { id: "exchange", label: "Hedge", sub: S && S.perp && S.perp.position_units ? signed(S.perp.pnl) : !planSent && draft.hedgeDir ? "draft" : "none", tool: "hedge" },
   ];
   $("pins").innerHTML = pins.map(q => { const a = city.anchors[q.id]; pt.x = a.x; pt.y = a.y; const s = pt.matrixTransform(ctm);
-    return `<button class="pin pin-${q.id}" data-tool="${q.tool}" data-css="left:${s.x - box.left}px;top:${s.y - box.top}px"><b>${q.label}</b><span>${esc(q.sub)}</span></button>`; }).join("");
+    const x = Math.min(box.width - 56, Math.max(56, s.x - box.left)), y = Math.min(box.height - 8, Math.max(44, s.y - box.top));
+    return `<button class="pin pin-${q.id}" data-tool="${q.tool}" data-css="left:${x}px;top:${y}px"><b>${q.label}</b><span>${esc(q.sub)}</span></button>`; }).join("");
   applyCss($("pins"));
   $("pins").querySelectorAll(".pin").forEach(b => b.onclick = () => openTool(b.dataset.tool));
   document.body.dataset.pins = ["none", "unreachable"].includes(p) ? "off" : "on";
@@ -186,6 +190,16 @@ function hedgeWords(size, lock) {
   return `Each 0.10 move in the power price changes it by <b>${fmt(per)}</b>. ${lock > 0 ? `The lock of ${fmt(lock)} absorbs a move of about ${fmt(wipe)} against you; the engine liquidates earlier, because it keeps a margin.` : "With no lock, the engine refuses the position."}`;
 }
 
+// The public outlook as eight columns: revealed days solid, sealed days as the published model's 95 % range.
+function outlookStrip() {
+  if (!S || !S.outlook) return "";
+  const top = 1.4, y = v => (v / top * 100).toFixed(1), r = R();
+  const cols = S.outlook.days.map(d => d.observed !== undefined
+    ? `<span class="ol-day seen${d.observed >= r.threshold ? " hot" : ""}" title="Day ${d.day}: ${fmt(d.observed)} GW"><i data-css="height:${y(d.observed)}%"></i><em>${d.day}</em></span>`
+    : `<span class="ol-day" title="Day ${d.day}: likely ${fmt(d.low)}–${fmt(d.high)} GW, ${Math.round(d.overLine * 100)} % chance over the heat line"><b data-css="bottom:${y(d.low)}%;height:${y(d.high - d.low)}%"></b><u data-css="bottom:${y(d.mid)}%"></u><em>${d.day}</em></span>`).join("");
+  return `<figure class="outlook"><div class="ol-plot"><s data-css="bottom:${y(r.threshold)}%"></s><s class="grid" data-css="bottom:${y(r.baseCapacity)}%"></s>${cols}</div>
+  <figcaption>What the weather could do, from the published season model: bars are likely ranges (95 %), the dashed line is the heat line, the thin line today's grid. Heat by day 5: <b>${Math.round(pYes() * 100)} %</b> before day 1${S.outlook.days[0].observed !== undefined ? `, <b>${Math.round(S.outlook.heatByDeadline * 100)} %</b> given the days so far` : ""}. Nobody shown here knows the sealed season.</figcaption></figure>`;
+}
 function sheetPlan() {
   const r = R(), cap = r.baseCapacity + draft.units * r.unitCapacity, cost = planCost(), left = reserve(), p = phase();
   const maxUnits = Math.floor((r.budget - (draft.insSide ? draft.insAmt : 0) - (draft.hedgeDir ? draft.hedgeLock : 0)) / r.unitCostAtIndex1);
@@ -193,18 +207,19 @@ function sheetPlan() {
   const btn = p === "setup" ? (queued ? "Queued: sends when Halden is ready" : `Confirm when Halden is ready · ${planSteps().length || "no"} action${planSteps().length === 1 ? "" : "s"}`)
     : `Confirm plan · ${planSteps().length || "no"} action${planSteps().length === 1 ? "" : "s"}`;
   return `<h2>Plan the season <span class="tag draft">draft · nothing sent yet</span></h2>
-  <p class="lead">Eight days of weather are sealed on-chain. Halden's grid serves ${fmt(r.baseCapacity)} GW; any demand above it is a blackout, and the repairs are paid from what you keep in reserve.</p>
+  <p class="lead"><b>Keep Halden's lights on for eight days.</b> The weather is already sealed on-chain; you see one day at a time. The grid serves ${fmt(r.baseCapacity)} GW. Demand above that is a blackout, and repairs come out of what you keep.</p>
+  ${outlookStrip()}
   ${budgetBar(draft.units * r.unitCostAtIndex1, draft.insSide ? draft.insAmt : 0, draft.hedgeDir ? draft.hedgeLock : 0, r.budget, "Reserve", true)}
-  <div class="row" data-row="build"><div class="row-head"><b>Grid units</b> ${stepper("units", draft.units, 0, Math.max(draft.units, maxUnits))}</div>
-    <p>Each unit adds ${fmt(r.unitCapacity)} GW for ${fmt(r.unitCostAtIndex1)} (price index 1.00 before day 1). Grid: <b>${fmt(r.baseCapacity)} → ${fmt(cap)} GW</b>; the heat line is ${fmt(r.threshold)} GW.</p>
+  <div class="row" data-row="build"><div class="row-head"><b><small>Prevention</small> Grid units</b> ${stepper("units", draft.units, 0, Math.max(draft.units, maxUnits))}</div>
+    <p>Stops blackouts before they happen. Each unit adds ${fmt(r.unitCapacity)} GW for ${fmt(r.unitCostAtIndex1)} now (later, 10 × that day's price). Grid: <b>${fmt(r.baseCapacity)} → ${fmt(cap)} GW</b>; the heat line is ${fmt(r.threshold)} GW. <i>Risk:</i> money spent on days that never needed it.</p>
     <div class="meter"><span data-css="width:${cap / 1.4 * 100}%"></span><s data-css="left:${r.threshold / 1.4 * 100}%"></s></div></div>
-  <div class="row" data-row="insurance"><div class="row-head"><b>Heat insurance</b>
+  <div class="row" data-row="insurance"><div class="row-head"><b><small>Event protection</small> Heat insurance</b>
       <span class="seg"><button data-ins="" class="${!draft.insSide ? "on" : ""}">None</button><button data-ins="yes" class="${draft.insSide === "yes" ? "on" : ""}">Heat comes</button><button data-ins="no" class="${draft.insSide === "no" ? "on" : ""}">No heat</button></span></div>
     ${draft.insSide ? `<div class="row-head sub"><span>Amount</span>${stepper("insAmt", draft.insAmt, 1, Math.max(draft.insAmt, Math.min(100, draft.insAmt + left)), 1)}</div>` : ""}
-    <p>${draft.insSide === "no" ? "Pays if <b>no</b> day 1–5 reaches the heat line; lost if one does." : "Pays if any of days 1–5 reaches the heat line; lost if none does."} The scripted underwriter takes the other side, so a win returns about twice the stake. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p></div>
-  <div class="row" data-row="hedge"><div class="row-head"><b>Price hedge</b>
+    <p>Pays cash if the heat comes; it does not prevent a blackout. ${draft.insSide === "no" ? "“No heat” pays if <b>no</b> day 1–5 reaches the heat line." : "Pays if any of days 1–5 reaches the heat line."} Published odds of heat by day 5: <b>${Math.round(pYes() * 100)} %</b>. ${draft.insSide ? `A win returns about <b>${fmt(insWin(draft.insSide, draft.insAmt))}</b> for your ${fmt(draft.insAmt)}; otherwise the ${fmt(draft.insAmt)} is lost.` : ""} The scripted underwriter prices its side so neither side is favoured on average. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p></div>
+  <div class="row" data-row="hedge"><div class="row-head"><b><small>Price protection</small> Price hedge</b>
       <span class="seg"><button data-hedge="" class="${!draft.hedgeDir ? "on" : ""}">None</button><button data-hedge="long" class="${draft.hedgeDir === "long" ? "on" : ""}">Price rises</button><button data-hedge="short" class="${draft.hedgeDir === "short" ? "on" : ""}">Price falls</button></span></div>
-    ${draft.hedgeDir ? `<div class="row-head sub"><span>Exposure</span>${stepper("hedgeSize", draft.hedgeSize, 5, 200, 5)}</div><div class="row-head sub"><span>Lock</span>${stepper("hedgeLock", draft.hedgeLock, 0, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div><p>${hedgeWords(draft.hedgeSize, draft.hedgeLock)} Grid units cost 10 × the price index, and repairs scale with it too.</p>` : `<p>A position on the city's power price index. You can open, change or close it at any time during the season.</p>`}</div>
+    ${draft.hedgeDir ? `<div class="row-head sub"><span>Exposure</span>${stepper("hedgeSize", draft.hedgeSize, 5, 200, 5)}</div><div class="row-head sub"><span>Lock</span>${stepper("hedgeLock", draft.hedgeLock, 0, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div><p>${hedgeWords(draft.hedgeSize, draft.hedgeLock)} Grid units cost 10 × the price index, and repairs scale with it too. <i>Risk:</i> the price moves the other way and you lose up to the lock.</p>` : `<p>Offsets rising costs: repairs and new units are priced in the city's power price index. Open it now; once day 1 is revealed you can only reduce or close it.</p>`}</div>
   <div class="confirm"><button id="confirm" class="primary" ${queued || left < -0.001 ? "disabled" : ""}>${btn}</button>
     <span class="muted">${p === "setup" ? "Halden is being set up on the local chain (about 13 s). Plan meanwhile." : `Reserve after the plan: ${fmt(left)}`}</span></div>`;
 }
@@ -222,8 +237,8 @@ function currentCard() {
   const k = lastDay(), r = R(); if (k < 0) return null;
   const key = "d" + k; if (dismissed[key]) return null;
   const sv = S.city.service[k], nm = nextMax(), cap = S.city.capacity, over = !S.city.seasonOver;
-  if (sv.shortfall > 0) return { key, title: `Day ${k + 1}: ${fmt(sv.demand)} GW asked, ${fmt(sv.capacity)} served`, text: `${Math.round((1 - servedShare(k)) * 100)} % of the load went unserved. Repairs so far: <b>${fmt(S.city.repairSoFar)}</b>, paid at settlement.${over && nm !== null ? ` Day ${k + 2} could ask up to ${fmt(nm)} GW.` : ""}`, acts: over ? ["build", "hedge"] : ["hedge"] };
-  if (over && nm !== null && nm > cap + 1e-9) return { key, title: `Day ${k + 2} could ask up to ${fmt(nm)} GW`, text: `Your grid serves ${fmt(cap)} GW. Units built now serve from day ${k + 2} and cost ${fmt(S.city.unitCost)} each at today's price. The seasons still possible: ${S.forecast.filter(f => f.possible).map(f => f.label.toLowerCase()).join(", ")}.`, acts: ["build"] };
+  if (sv.shortfall > 0) return { key, title: `Day ${k + 1}: ${fmt(sv.demand)} GW asked, ${fmt(sv.capacity)} served`, text: `${Math.round((1 - servedShare(k)) * 100)} % of the load went unserved. Repairs so far: <b>${fmt(S.city.repairSoFar)}</b>, paid at settlement.${over && nm !== null ? ` Day ${k + 2} could ask up to ${fmt(nm)} GW.` : ""}`, acts: over ? ["build"].concat(S.perp && S.perp.position_units ? ["hedge"] : []) : (S.perp && S.perp.position_units ? ["hedge"] : []) };
+  if (over && nm !== null && nm > cap + 1e-9) return { key, title: `Day ${k + 2} could ask up to ${fmt(nm)} GW`, text: `Your grid serves ${fmt(cap)} GW. Units built now serve from day ${k + 2} and cost ${fmt(S.city.unitCost)} each at today's price. The public outlook gives day ${k + 2} a range of ${fmt(nextDayOutlook().low)}–${fmt(nm)} GW, with a ${Math.round(nextDayOutlook().overLine * 100)} % chance of crossing the heat line.`, acts: ["build"] };
   const pp = S.perp; if (pp && pp.position_units && S.treasury.perpCollateral && Math.abs(pp.pnl) >= 0.25 * S.treasury.perpCollateral)
     return { key, title: `Your hedge is ${pp.pnl > 0 ? "up" : "down"} ${fmt(Math.abs(pp.pnl))}`, text: `The price index is ${fmt(S.ticks[k].index)}. Keep it, change it or close it.`, acts: ["hedge"] };
   return null;
@@ -238,42 +253,52 @@ function sheetBuild() {
   <div class="confirm"><button class="primary" data-go="build" ${max < 1 ? "disabled" : ""}>Build ${buildN} · ${fmt(buildN * uc)}</button></div>`;
 }
 function sheetHedge() {
-  const pp = S.perp || {}, open = !!pp.position_units, t = S.treasury, avail = Math.floor(t.available);
+  const pp = S.perp || {}, open = !!pp.position_units, planning = phase() === "pre-season" || phase() === "setup";
   const head = open ? `<p>Position: <b>${pp.position_units > 0 ? "gains if the price rises" : "gains if the price falls"}</b>, exposure ${fmt(Math.abs(pp.position_units), 0)}, lock ${fmt(pp.capital)}. Profit and loss now <b>${signed(pp.pnl)}</b> at price ${fmt(pp.price, 3)}.</p>`
     : pp.capital > 0 || pp.uncreditedClaim > 0 ? `<p>Flat. ${fmt(pp.capital)} of collateral${pp.uncreditedClaim > 0 ? ` and ${fmt(pp.uncreditedClaim)} of profit` : ""} wait in the perp engine.</p>` : `<p>No position. The price index now: ${fmt(pp.price, 3)}.</p>`;
-  hedgeAdj.lock = clamp(hedgeAdj.lock, 0, Math.min(100, avail));
-  return `<h3>Price hedge</h3>${head}
+  const rule = `<p class="muted">Game rule of this hosted version (not a protocol limit): hedges are opened during planning; after day 1 is revealed they can only be reduced or closed.</p>`;
+  if (planning && now() < S.start) { // before day 1: open, add or reduce freely (new collateral allowed)
+    const avail = Math.floor(S.treasury.available); hedgeAdj.lock = clamp(hedgeAdj.lock, 0, Math.min(100, avail));
+    return `<h3>Price hedge</h3>${head}
   <div class="row-head sub"><span>Direction</span><span class="seg"><button data-hadj="long" class="${hedgeAdj.dir === "long" ? "on" : ""}">Price rises</button><button data-hadj="short" class="${hedgeAdj.dir === "short" ? "on" : ""}">Price falls</button></span></div>
   <div class="row-head sub"><span>Exposure</span>${stepper("hSize", hedgeAdj.size, 5, 200, 5)}</div>
   <div class="row-head sub"><span>Add lock</span>${stepper("hLock", hedgeAdj.lock, 0, Math.max(hedgeAdj.lock, Math.min(100, avail)), 1)}</div>
-  <p class="muted">${hedgeWords(hedgeAdj.size, hedgeAdj.lock + (pp.capital || 0))} A trade against your current direction reduces the position.</p>
-  <div class="confirm"><button class="primary" data-go="hedge">${open ? (Math.sign(pp.position_units) === (hedgeAdj.dir === "long" ? 1 : -1) ? "Add" : "Reduce") : "Open"} ${hedgeAdj.size}</button>
-  ${open ? `<button data-go="close">Close the hedge</button>` : ""}${!open && (pp.capital > 0 || pp.uncreditedClaim > 0) ? `<button data-go="collect">Bring it home</button>` : ""}</div>`;
+  <p class="muted">${hedgeWords(hedgeAdj.size, hedgeAdj.lock + (pp.capital || 0))} Until day 1 you can open or add; after that, only reduce or close.</p>
+  <div class="confirm"><button class="primary" data-go="hedge">${open ? (Math.sign(pp.position_units) === (hedgeAdj.dir === "long" ? 1 : -1) ? "Add" : "Reduce") : "Open"} ${hedgeAdj.size}</button>${open ? `<button data-go="close">Close the hedge</button>` : ""}</div>`;
+  }
+  if (!open) return `<h3>Price hedge</h3>${head}${planning ? "" : rule}${!open && (pp.capital > 0 || pp.uncreditedClaim > 0) ? `<div class="confirm"><button data-go="collect">Bring it home</button></div>` : ""}`;
+  const max = Math.abs(Math.round(pp.position_units)); hedgeAdj.dir = pp.position_units > 0 ? "short" : "long"; hedgeAdj.lock = 0;
+  hedgeAdj.size = clamp(hedgeAdj.size, 1, Math.max(1, max - 1));
+  return `<h3>Price hedge</h3>${head}
+  ${max > 1 ? `<div class="row-head sub"><span>Reduce by</span>${stepper("hSize", hedgeAdj.size, 1, Math.max(1, max - 1), max > 20 ? 5 : 1)}</div>
+  <p class="muted">Exposure ${max} → ${max - hedgeAdj.size}. ${hedgeWords(max - hedgeAdj.size, pp.capital || 0)}</p>` : ""}${rule}
+  <div class="confirm">${max > 1 ? `<button class="primary" data-go="hedge">Reduce by ${hedgeAdj.size}</button>` : ""}<button data-go="close">Close the hedge</button></div>`;
 }
 function sheetInsurance() {
   const t = S.treasury, open = now() < S.commitEnd && t.eventState === 0;
   if (!open) return `<h3>Heat insurance</h3><p>${t.eventState ? `${fmt(t.eventStake)} on “${t.eventSide === "YES" ? "heat comes" : "no heat"}”: ${({ committed: "committed; the world settles it after day 8", paid: `paid out ${fmt(t.eventProceeds)}`, lost: "lost", refunded: `refunded ${fmt(t.eventProceeds)}` })[insuranceState()]}.` : "None this season."} The window ${t.eventState ? "" : "has "}closed 10 s before day 1.</p>`;
-  return `<h3>Heat insurance</h3><div class="row-head sub"><span>Side</span><span class="seg"><button data-ins="yes" class="${draft.insSide !== "no" ? "on" : ""}">Heat comes</button><button data-ins="no" class="${draft.insSide === "no" ? "on" : ""}">No heat</button></span></div>
+  if (t.eventState) draft.insSide = t.eventSide === "YES" ? "yes" : "no";
+  return `<h3>Heat insurance</h3>${t.eventState ? `<p>You hold ${fmt(t.eventStake)} on “${t.eventSide === "YES" ? "heat comes" : "no heat"}”. You can add to that side.</p>` : `<div class="row-head sub"><span>Side</span><span class="seg"><button data-ins="yes" class="${draft.insSide !== "no" ? "on" : ""}">Heat comes</button><button data-ins="no" class="${draft.insSide === "no" ? "on" : ""}">No heat</button></span></div>`}
   <div class="row-head sub"><span>Amount</span>${stepper("insAmt", draft.insAmt, 1, Math.max(1, Math.min(100, Math.floor(t.available))))}</div>
-  <p>Closes in ${mmss(S.commitEnd - now())}.</p><div class="confirm"><button class="primary" data-go="commit">Insure ${draft.insAmt}</button></div>`;
+  <p>A win returns about ${fmt(insWin(draft.insSide || "yes", draft.insAmt))}. Closes in ${mmss(S.commitEnd - now())}.</p><div class="confirm"><button class="primary" data-go="commit">Insure ${draft.insAmt}</button></div>`;
 }
 function tools() {
   const p = phase(), over = S.city.seasonOver, insOpen = now() < S.commitEnd && S.treasury.eventState === 0;
   const b = (t, label, dis) => `<button class="tool ${panel === t ? "on" : ""}" data-tool="${t}" ${dis ? "disabled" : ""}>${label}</button>`;
-  return `<div class="tools">${b("build", "Build", over || p === "settlement")}${b("hedge", "Hedge")}${b("insurance", insOpen ? "Insurance" : S.treasury.eventState ? "Insurance · in" : "Insurance · closed", false)}</div>
+  return `<div class="tools">${b("build", "Build", over || p === "settlement")}${b("hedge", "Hedge")}${b("insurance", insOpen ? "Insurance" : S.treasury.eventState ? `Insurance · ${insuranceState()}` : "Insurance · closed", false)}</div>
   ${panel === "build" ? sheetBuild() : panel === "hedge" ? sheetHedge() : panel === "insurance" ? sheetInsurance() : ""}`;
 }
 function sheetSeason() {
   const p = phase(), k = lastDay(), card = currentCard(), t = now();
   let head;
-  if (p === "pre-season") head = `<h2>Plan on-chain <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">Day 1 is revealed by the chain clock and cannot be hurried. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Insurance is still open for ${mmss(S.commitEnd - t)}.` : ""}</p>`;
+  if (p === "pre-season") head = `<h2>Plan on-chain <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">This wait is the world’s, not yours: the heat-insurance market has to stay open to every player for at least a minute, and day 1 is revealed by the chain clock, which cannot be hurried. You can still build, and add to your hedge until day 1. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Insurance is still open for ${mmss(S.commitEnd - t)}.` : ""}</p>`;
   else if (card) head = `<div class="card"><h2>${card.title}</h2><p>${card.text}</p><div class="confirm">${card.acts.map(a => `<button class="primary" data-tool="${a}">${a === "build" ? "Build…" : "Hedge…"}</button>`).join("")}<button data-dismiss="${card.key}">Not now</button></div></div>`;
   else {
     const sv = k >= 0 && S.city.service[k];
     head = `<h2>${k < 0 ? "Day 1 is coming" : `Day ${k + 1}: ${sv.shortfall > 0 ? `${fmt(sv.demand)} GW asked, ${fmt(sv.capacity)} served` : `${fmt(sv.demand)} GW asked, all served`}`}</h2>
-      <p class="lead">${S.city.seasonOver ? "All eight days are in." : `Nothing needs you right now. Day ${k + 2} is revealed in ${mmss(S.start + (k + 1) * S.tickSecs - t)} by the chain clock.`} Build and hedge stay open.</p>`;
+      <p class="lead">${S.city.seasonOver ? "All eight days are in." : `Nothing needs you right now. Day ${k + 2} is revealed in ${mmss(S.start + (k + 1) * S.tickSecs - t)} by the chain clock.`} You can still build, or reduce your hedge.</p>`;
   }
-  return head + tools();
+  return head + (p === "season" && !card && !S.city.seasonOver ? outlookStrip() : "") + tools();
 }
 function sheetSettle() {
   const p = phase(), t = S.treasury, ev = S.event, pp = S.perp || {};
@@ -298,7 +323,17 @@ function sheetReport() {
   if (t.perpCollateral) rows.push([`Hedge · ${fmt(t.perpCollateral)} in, ${fmt(t.perpProceeds)} back`, t.perpProceeds - t.perpCollateral]);
   rows.push([`Repairs · ${bt} blackout day${bt === 1 ? "" : "s"}`, -paid]);
   const days = S.city.service.map((sv, i) => `<li class="${sv.shortfall > 0 ? "out" : ""}"><b>Day ${i + 1}</b> ${fmt(sv.demand)} GW asked, grid ${fmt(sv.capacity)}${unitsBuiltBefore(i) ? ` <span class="mark">+${unitsBuiltBefore(i)} unit${unitsBuiltBefore(i) > 1 ? "s" : ""} before this day</span>` : ""}${sv.shortfall > 0 ? ` · ${fmt(sv.shortfall)} GW unserved · repairs ${fmt(sv.repair)}` : ""}</li>`).join("");
+  // why: one line per kind of protection, each from settled numbers
+  const sv = S.city.service, peakI = sv.reduce((b, x, i) => (x.demand > sv[b].demand ? i : b), 0), heatDay = sv.findIndex((x, i) => i < S.event.deadlineDay && x.demand >= r.threshold);
+  const idx = S.ticks.map(x => x.index), idx8 = idx[idx.length - 1], idxMax = Math.max(...idx);
+  const why = [
+    S.city.units ? `<b>Prevention.</b> ${S.city.units} unit${S.city.units === 1 ? "" : "s"} cost ${fmt(t.infraSpent)} and cut the repair bill from ${fmt(S.repairsWithoutUnits)} to ${fmt(cost)}${S.repairsWithoutUnits - cost > t.infraSpent ? ": worth more than they cost" : S.repairsWithoutUnits - cost > 0 ? ": they saved less than they cost this time" : ": this season never needed them"}.`
+      : `<b>Prevention.</b> No units: every GW above ${fmt(r.baseCapacity)} became repairs (${fmt(cost)}).`,
+    `<b>Event protection.</b> ${heatDay >= 0 ? `The heat line was crossed on day ${heatDay + 1}` : `No day 1–${S.event.deadlineDay} reached the heat line`} (peak ${fmt(sv[peakI].demand)} GW on day ${peakI + 1}). ${t.eventState ? (S.event.refunded ? `Your ${fmt(t.eventStake)} was refunded: the market never opened.` : `Your ${fmt(t.eventStake)} on “${t.eventSide === "YES" ? "heat comes" : "no heat"}” returned ${fmt(t.eventProceeds)}.`) : "You had no insurance."}${S.odds ? ` Before day 1 the published odds of heat were ${Math.round(S.odds.heatByDeadlinePrior * 100)} %.` : ""}`,
+    `<b>Price protection.</b> The price index went from 1.000 to ${fmt(idx8, 3)} (high ${fmt(idxMax, 3)}), making repairs and units ${idx8 >= 1 ? `${Math.round((idx8 - 1) * 100)} % dearer` : `${Math.round((1 - idx8) * 100)} % cheaper`} by the end. ${t.perpCollateral ? `Your hedge returned ${fmt(t.perpProceeds)} for a lock of ${fmt(t.perpCollateral)}.` : "You had no hedge."}`,
+  ];
   return `<h2>${head}</h2><p class="lead">The sealed season was <b>${esc(S.scenarioLabel || "")}</b>. Every day was checked against its seal when it was revealed.</p>
+  <h3>Why it turned out this way</h3><ul class="why">${why.map(w => `<li>${w}</li>`).join("")}</ul>
   <table class="ledger">${rows.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${signed(v)}</td></tr>`).join("")}<tr class="t"><td>Credits left, of ${fmt(r.budget, 0)}</td><td>${fmt(left)}</td></tr></table>
   ${S.city.units ? `<p class="muted">Without your units the repairs would have been ${fmt(S.repairsWithoutUnits)}.</p>` : ""}
   <h3>Every decision left a mark</h3><ol class="daylist">${days}</ol>
@@ -311,14 +346,26 @@ function renderSheet() {
   let html;
   if (p === "unreachable") html = `<h2>The game server is not answering</h2><p class="lead">Check that the local validator and <code>node app/server.js</code> are running.</p>`;
   else if (p === "failed") html = `<h2>The season stopped</h2><p class="lead">${esc(S.error || "A keeper round failed repeatedly.")}</p><div class="confirm"><button class="primary" id="again">Start a new season</button></div>`;
-  else if (p === "none") html = `<h2>Keep Halden's lights on</h2><p class="lead">Eight days of weather are sealed on the chain. You get 100 credits to spend on grid, insurance and a price hedge, then watch the days arrive. Blackouts are repaired from what you kept. A season takes about seven minutes.</p>${S && S.interrupted ? `<p class="muted">Your previous season was interrupted by a server restart.</p>` : ""}<div class="confirm"><button class="primary" id="again">Start a season</button></div>`;
+  else if (p === "none") html = `<h2>Keep Halden's lights on</h2><p class="lead">Eight days of weather are sealed on the chain. You get 100 credits and three tools, then watch the days arrive. Blackouts are repaired from what you kept. A season takes about seven minutes.</p>
+  <ul class="three"><li><b>Build grid</b> prevents blackouts.</li><li><b>Heat insurance</b> pays cash if the heat comes.</li><li><b>Price hedge</b> offsets rising costs.</li></ul>${S && S.interrupted ? `<p class="muted">Your previous season was interrupted by a server restart.</p>` : ""}<div class="confirm"><button class="primary" id="again">Start a season</button><a class="link" href="replay.html">Watch a recorded season</a></div>`;
   else if (run && (!run.done || run.steps.some(s => s.status === "failed") || !run.ack)) html = sheetRun();
   else if (!planSent && ["setup", "pre-season"].includes(p)) html = sheetPlan();
   else if (["pre-season", "season"].includes(p)) html = sheetSeason();
   else if (["awaiting-resolution", "settlement"].includes(p)) html = sheetSettle();
   else if (p === "reported" && S.report) html = sheetReport();
   else html = `<h2>Reading Halden…</h2>`;
-  if (sh.dataset.html !== html) { sh.innerHTML = html; sh.dataset.html = html; wire(sh); }
+  if (sh.dataset.html === html) return;
+  // When only text changed (a countdown, a figure), patch the text in place: replacing the buttons every second
+  // would drop a tap that starts on the old button and ends on the new one.
+  const skel = h => h.replace(/>[^<]*</g, "><");
+  if (sh.dataset.skel === skel(html) && patchText(sh, html)) { sh.dataset.html = html; return; }
+  sh.innerHTML = html; sh.dataset.html = html; sh.dataset.skel = skel(html); wire(sh);
+}
+function textNodes(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) a.push(w.currentNode); return a; }
+function patchText(root, html) {
+  const t = document.createElement("template"); t.innerHTML = html;
+  const now = textNodes(root), next = textNodes(t.content); if (now.length !== next.length) return false;
+  now.forEach((n, i) => { if (n.nodeValue !== next[i].nodeValue) n.nodeValue = next[i].nodeValue; }); return true;
 }
 function wire(root) {
   applyCss(root);
@@ -343,7 +390,7 @@ function wire(root) {
     const g = b.dataset.go, pp = S.perp || {};
     if (g === "build") runSteps("Building", [{ label: `Build ${buildN} unit${buildN > 1 ? "s" : ""}`, type: "build", body: { units: buildN } }], () => { panel = null; });
     if (g === "commit") runSteps("Insurance", [{ label: `Insure ${draft.insAmt} on “${draft.insSide === "no" ? "no heat" : "heat comes"}”`, type: "commit", body: { side: draft.insSide === "no" ? "no" : "yes", amount: draft.insAmt } }], () => { panel = null; });
-    if (g === "hedge") runSteps("Hedge", [{ label: `${pp.position_units ? "Trade" : "Open"} ${hedgeAdj.size} (${hedgeAdj.dir === "long" ? "price rises" : "price falls"})${hedgeAdj.lock ? `, lock +${hedgeAdj.lock}` : ""}`, type: "perp", body: { dir: hedgeAdj.dir, units: hedgeAdj.size, collateral: hedgeAdj.lock } }], () => { panel = null; });
+    if (g === "hedge") runSteps("Hedge", [{ label: pp.position_units && now() >= S.start ? `Reduce the hedge by ${hedgeAdj.size}` : `${pp.position_units ? "Trade" : "Open"} ${hedgeAdj.size} (${hedgeAdj.dir === "long" ? "price rises" : "price falls"})${hedgeAdj.lock ? `, lock +${hedgeAdj.lock}` : ""}`, type: "perp", body: { dir: hedgeAdj.dir, units: hedgeAdj.size, collateral: hedgeAdj.lock } }], () => { panel = null; });
     if (g === "close") runSteps("Hedge", [{ label: "Close the hedge", type: "close", body: {} }]);
     if (g === "collect") runSteps("Hedge", [{ label: "Bring hedge credits home", type: "collect", body: {} }], () => { panel = null; });
   });

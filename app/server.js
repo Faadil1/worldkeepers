@@ -2,14 +2,15 @@
 //
 // LOCAL MODE (default): one player on this machine. Binds to 127.0.0.1, no sign-in.
 //   node app/server.js                         -> http://127.0.0.1:5180
-//   Testing only: WK_SCENARIO=heatwave|mild|lateSurge, WK_TEST_UNLAUNCHABLE=1, WK_TICK_SECS.
+//   Testing only: WK_SCENARIO=heatwave|mild|lateSurge (forces the climate family), WK_SEASON_SEED=<64 hex> (reproducible
+//   draw), WK_TEST_UNLAUNCHABLE=1, WK_TICK_SECS.
 //
 // HOSTED PLAYTEST MODE (WK_HOSTED=1): for invited testers behind HTTPS. See docs/DEPLOYMENT.md.
 //   - sign-in with an invite code (codes stored only as SHA-256 hashes in WK_INVITES_FILE);
 //   - one season per invite, owned by it; nobody else can read or act on it;
 //   - at most WK_MAX_SEASONS seasons running at once (default 1), so testers never share a treasury;
 //   - request validation, rate limits, generic error messages, security headers, CSRF checks;
-//   - testing switches (WK_SCENARIO, WK_TEST_UNLAUNCHABLE) are refused;
+//   - testing switches (WK_SCENARIO, WK_SEASON_SEED, WK_TEST_UNLAUNCHABLE) are refused;
 //   - WK_EXPIRES_AT: after this time every request gets 410 and the process exits;
 //   - GET /healthz (no sign-in) reports only whether the server and its validator answer;
 //   - a server restart never resumes a season: the tester is told it was interrupted.
@@ -40,6 +41,7 @@ let INVITES = [];
 if (HOSTED) {
   const bad = [];
   if (process.env.WK_SCENARIO) bad.push("WK_SCENARIO is a testing switch and is refused in hosted mode");
+  if (process.env.WK_SEASON_SEED) bad.push("WK_SEASON_SEED is a testing switch and is refused in hosted mode");
   if (process.env.WK_TEST_UNLAUNCHABLE) bad.push("WK_TEST_UNLAUNCHABLE is a testing switch and is refused in hosted mode");
   if (!process.env.WK_INVITES_FILE) bad.push("WK_INVITES_FILE is required");
   if (!EXPIRES || !(EXPIRES > now())) bad.push("WK_EXPIRES_AT must be a future ISO time");
@@ -73,7 +75,10 @@ function newSeason(owner) {
   // the event market ends with day 8, 30 s launch slack. Environment overrides are for testing.
   const opts = { tickSecs: Number(process.env.WK_TICK_SECS || 40), preSeasonSecs: Number(process.env.WK_PRESEASON_SECS || 80),
     alignMarket: process.env.WK_ALIGN_MARKET !== "0", launchSlackSecs: Number(process.env.WK_LAUNCH_SLACK_SECS || 30) };
-  if (!HOSTED) opts.scenario = process.env.WK_SCENARIO || undefined; // testing only, local mode
+  if (!HOSTED) { // testing only, local mode: force a climate family and/or a reproducible seed (64 hex chars)
+    opts.family = process.env.WK_SCENARIO || undefined;
+    if (process.env.WK_SEASON_SEED) opts.seed = Buffer.from(process.env.WK_SEASON_SEED, "hex");
+  }
   const s = new Season(opts); s.startedAt = new Date().toISOString(); seasons.set(owner, s); delete interrupted[owner];
   s.setup().then(() => { saveRegistry(); s.run(); }).catch(e => { s.error = String(e.stack || e); s.phase = "failed"; log(`season ${owner} setup failed:`, s.error.split("\n")[0]); saveRegistry(); });
   saveRegistry(); return s;
@@ -179,7 +184,7 @@ async function handler(req, res) {
         const ok = a.v(b); if (ok !== true) return send(400, { error: ok });
         // The reply lists the transactions this action landed, so the player sees each one with its signature.
         const t0 = Date.now();
-        try { await a.run(season, b); saveRegistry(); return send(200, { ok: true, txs: season.log.filter(e => e.t >= t0 && e.sig).map(e => ({ text: e.text, sig: e.sig })) }); } catch (e) { log(`action ${b.type} by ${owner} refused:`, String(e.message || e).split("\n")[0].slice(0, 300)); return send(422, { error: safeError(e) }); }
+        try { await season.actLock.run(() => a.run(season, b)); saveRegistry(); return send(200, { ok: true, txs: season.log.filter(e => e.t >= t0 && e.sig).map(e => ({ text: e.text, sig: e.sig })) }); } catch (e) { log(`action ${b.type} by ${owner} refused:`, String(e.message || e).split("\n")[0].slice(0, 300)); return send(422, { error: safeError(e) }); }
       }
       return send(404, { error: "Not found." });
     }

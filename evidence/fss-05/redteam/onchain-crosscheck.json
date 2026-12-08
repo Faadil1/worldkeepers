@@ -1,0 +1,13 @@
+{
+ "world": "EHuR5VY1NN1ta8EFNjDXVJdzWptkaXR3DFnf3b3GUGXa",
+ "checkedAt": "2026-12-08T02:15:24.736Z",
+ "onChainRoot": "2a3009c5dd299ab6a6334a41a7c2467d38bdc646ea0adef8a46a70333165b1c5",
+ "recordRoot": "2a3009c5dd299ab6a6334a41a7c2467d38bdc646ea0adef8a46a70333165b1c5",
+ "rootMatch": true,
+ "onChainRulesHash": "f2424e2bc2522a74c21b14bfe6edc6f018cfab4872d895fc5398c628cee45089",
+ "publicRulesHash": "f2424e2bc2522a74c21b14bfe6edc6f018cfab4872d895fc5398c628cee45089",
+ "revealedCount": 8,
+ "demandsMatch": true,
+ "indicesMatch": true,
+ "rulesHashIsPublic": true
+}
