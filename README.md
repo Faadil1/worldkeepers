@@ -10,9 +10,11 @@ Worldkeepers is a strategy game that turns prediction markets and perpetuals int
 
 Built for the **Solana Perps & Prediction Markets Hackathon** · PREDICT pm-AMM × Percolator.
 
-[Watch the product demo](media/worldkeepers-demo.mp4) · [Submission pack](docs/SUBMISSION.md) · [Architecture](docs/ARCHITECTURE.md) · [Verification](evidence/v0.4/FSS-03_RECEIPT.md) · [PREDICT bounty](docs/PREDICT_BOUNTY.md)
+**[Play Worldkeepers now — no account or wallet](https://worldkeepers.pages.dev/)**
 
-![Worldkeepers — Halden during a blackout in the redesigned FSS-03 interface](evidence/v0.4/fss-03/screens/after/05-blackout-1280-fold.jpg)
+[Practice Challenge](https://worldkeepers.pages.dev/practice.html) · [Recorded Season Replay](https://worldkeepers.pages.dev/replay.html) · [Submission pack](docs/SUBMISSION.md) · [Architecture](docs/ARCHITECTURE.md) · [FSS-09 verification](evidence/fss-09/FSS-09_RECEIPT.md) · [PREDICT bounty](docs/PREDICT_BOUNTY.md)
+
+![Worldkeepers FSS-09 — public demo landing screen, captured in the development rehearsal](evidence/fss-09/static/with-live-link/static-start-1366x768.png)
 
 ## Judge in 3 minutes
 
@@ -22,22 +24,10 @@ You keep Halden's lights on with three different tools: **prevention** (build gr
 price). The same committed world resolves the event market and drives the perpetual's price observations, and the
 future cannot be substituted after it is committed.
 
-1. **Watch** (2 min): [product demo](media/worldkeepers-demo.mp4). It shows the v0.4 interface; the FSS-05 city is
-   in [`evidence/fss-05/`](evidence/fss-05/).
-2. **Step through a real season, without waiting:** run the game (below) and open `/replay.html`, the
-   **Recorded Season Replay**. It is read-only and sends no transaction.
-   - **Try the decisions in 2 minutes:** `/practice.html`, the **Practice Challenge**: three decisions on a
-     recorded season's demand and prices, with consequences shown at once. It is an **off-chain simulation**:
-     nothing is sent and nothing in it is verified on-chain.
-   - First-time players can open **three untimed practice lessons** (prevention, event protection, price
-     protection) before the live season starts. They are calculated in the browser from the published model and
-     labelled off-chain. No season clock runs during them.
-3. **Public URLs:** none live yet. FSS-09 prepares a public demo with no account, invite or wallet
-   ([runbook](docs/PUBLIC_DEMO.md)):
-   - a stable static site with Practice, Replay and the lessons, which works with the game machine off;
-   - a temporary Live World URL for real localnet seasons, one player at a time.
+1. **[Play the Practice Challenge](https://worldkeepers.pages.dev/practice.html)** (~1 min): three decisions, immediate consequences, off-chain simulation; no transactions.
+2. **[Watch a recorded season](https://worldkeepers.pages.dev/replay.html)** at your own pace: historical localnet evidence, read-only. The [home page](https://worldkeepers.pages.dev/) also offers three untimed interactive lessons, calculated from the frozen public model.
+3. **[Play Live World](https://worldkeepers.pages.dev/)** (~7–9 min when available): choose Live World from the home page. No account, invitation, email or wallet. Real transactions on the team's private Solana localnet with test tokens; one live player at a time. If busy or offline, Practice, Learn and Replay remain available. The [older video](media/worldkeepers-demo.mp4) shows FSS-03, not the deployed interface.
 
-   Neither has been published or checked from outside, so no URL is given here.
 4. **What is on-chain:**
    - the world (Merkle root over 8 salted days, public `rules_hash`), each day's reveal with its proof, and the
      event market's resolution by the world's PDA;
@@ -49,7 +39,7 @@ future cannot be substituted after it is committed.
    integrity, not proof that a transaction landed**: replaying the signatures needs a validator
    ([VERIFICATION](evidence/v0.4/VERIFICATION.md)).
 6. **Honest limits:**
-   - localnet only, with no real users, funds or fees;
+   - localnet only, with no real funds or fees and no independently validated adoption;
    - the server draws the season and knows it (no VRF);
    - every counterparty (underwriter, perp market maker, keeper) is a scripted key;
    - the perp risk gate is an application rule, not a protocol rule;
@@ -68,7 +58,8 @@ and a perpetual's price) was found in the competitor sample we reviewed. Submiss
 > branch `fss-09-public`; FSS-08 (`7ebc6cb`, branch `fss-08-responsive`) is its verified fallback, FSS-07 stays on
 > `fss-07-polish`, FSS-06 on `fss-06-comprehension`, the verified FSS-05 candidate on
 > `fss-05-experience`, and v0.4 remains the protocol fallback. Playable on a local Solana test validator.
-> **No public or remote playtest URL is live.** No devnet or mainnet deployment, no real funds.
+> **Public demo: [worldkeepers.pages.dev](https://worldkeepers.pages.dev/).** Published on December 8, 2026: Cloudflare Pages is public at https://worldkeepers.pages.dev/. The owner launched the anonymous Live World on an OptiPlex through Cloudflare Quick Tunnel after the host gate passed (76/76 guest checks, 43/43 invite-only checks; browser checks performed separately in development). The owner's screenshot confirms the Live World link is enabled on Pages. A full independent external-network season and real-device validation remain pending. The initial live window expires December 11, 2026 at 15:53 UTC; the tunnel can change or go offline. Use the stable Pages URL, not the temporary tunnel, as the submission link.
+> No devnet or mainnet deployment, no real funds.
 > [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
 > Release gates (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
 > [`evidence/fss-09/FSS-09_RECEIPT.md`](evidence/fss-09/FSS-09_RECEIPT.md),
@@ -94,9 +85,9 @@ If demand exceeds grid capacity, the city suffers a blackout. At the end of the 
 
 ### A complete season, not just a trading interface
 
-| Plan | Settlement and outcome |
+| Live season | Settlement and outcome |
 |---|---|
-| ![Planning on mobile with persistent treasury and action dock](evidence/v0.4/fss-03/screens/after/03-pre-season-390-fold.jpg) | ![Season report on mobile](evidence/v0.4/fss-03/screens/after/09-reported-390-fold.jpg) |
+| ![FSS-09 live season on mobile](evidence/fss-09/guest-season/3-season-phone.png) | ![FSS-09 guest season report on mobile](evidence/fss-09/guest-season/5-report-phone.png) |
 
 The redesigned experience includes a mission introduction, reactive city skyline, sealed day tiles, evolving forecast, persistent treasury and city status, action cost previews, mobile action dock, guided settlement, and a dedicated final report. It also handles loading, failed seasons and lost connections without inventing balances.
 
@@ -136,7 +127,7 @@ Only the combined strategy covered the entire bill **in this particular test**. 
 
 [**Watch Worldkeepers in action**](media/worldkeepers-demo.mp4)
 
-The latest demo uses the redesigned interface. It lasts approximately 121 seconds in the original recording, with captions and no audio. It shows a real localnet season driven by an automated browser recorder, with the heat-wave scenario selected in advance. Waiting periods are cut and disclosed. The original FSS-02 videos are [archived](media/archive/fss-02/).
+The available video is an older FSS-03 recording; it does not show the current FSS-09 interface. It lasts approximately 121 seconds in the original recording, with captions and no audio. It shows a real localnet season driven by an automated browser recorder, with the heat-wave scenario selected in advance. Waiting periods are cut and disclosed. The original FSS-02 videos are [archived](media/archive/fss-02/).
 
 A **narrated version** (118.6 s, English, synthesized voice disclosed on the end card, not yet reviewed by ear) is made from the same frames: [`media/worldkeepers-demo-narrated.mp4`](media/worldkeepers-demo-narrated.mp4).
 
@@ -171,25 +162,23 @@ Automated browser runs covered heat wave, mild, late surge, mobile refund, hoste
 
 These are automated test results, not a security audit, human playtests, trading volume or production adoption.
 
-## Play remotely (prepared, not deployed)
+## Public deployment — December 8, 2026
 
-**Public demo (FSS-09).** [`docs/PUBLIC_DEMO.md`](docs/PUBLIC_DEMO.md) has two parts.
+Published on December 8, 2026: Cloudflare Pages is public at https://worldkeepers.pages.dev/. The owner launched the anonymous Live World on an OptiPlex through Cloudflare Quick Tunnel after the host gate passed (76/76 guest checks, 43/43 invite-only checks; browser checks performed separately in development). The owner's screenshot confirms the Live World link is enabled on Pages. A full independent external-network season and real-device validation remain pending. The initial live window expires December 11, 2026 at 15:53 UTC; the tunnel can change or go offline. Use the stable Pages URL, not the temporary tunnel, as the submission link.
 
-- **Stable static site** on Cloudflare Pages:
-  - Practice Challenge, Recorded Season Replay, and the three lessons on a frozen copy of the published model;
-  - no server and no chain, so it keeps working when the game machine is off.
-  - Built by `node deploy/build-static.js <dir>` and checked by `node deploy/verify-static.js <dir>`.
-- **Live World** in public guest mode (`WK_PUBLIC_GUEST=1`):
-  - **Access:** anonymous sessions with secure cookies, no account, invite or wallet.
-  - **Protection:** strict Origin/CSRF checks, rate limits, and one live season at a time.
-  - **Recovery:** abandoned seasons are reclaimed; there is a kill switch and an expiry.
-  - **Route:** a Cloudflare quick tunnel from the owner's OptiPlex that reaches only the game on `127.0.0.1:5180`.
-  - **Launch gate:** `deploy/public-up.sh` refuses to start unless `node scripts/guest-check.js <dir>` passed on the
-    same code.
+| Validation | Result |
+|---|---|
+| FSS-09 development guest gate (including abandoned-settlement test) | 86/86 |
+| FSS-09 development static checks (with and without live link) | 31/31 each |
+| FSS-09 development guest browser season | Exact vault reconciliation; 0 hidden-state audit findings |
+| OptiPlex guest gate | 76/76; browser section skipped locally |
+| OptiPlex invite-only regression | 43/43 |
+| Host configuration | WSL NAT; systemd loopback restrictions configured; local validator healthy |
+| Independent external season / real device checks | Pending |
 
-**Invite-only hosted mode (FSS-03).** The hosted-mode package includes invite sign-in, isolated seasons, CSRF protection, request validation, rate limits, expiry, and a persistent game server/keeper backed by a local test validator. It was tested over HTTPS on the development machine only.
+[Deployment runbook](docs/PUBLIC_DEMO.md) · [Development receipt](evidence/fss-09/FSS-09_RECEIPT.md).
 
-A real host must still be selected and authorized. The Caddy, systemd and firewall configuration has not been validated on a public host. Do not expose validator RPC, WebSocket or faucet ports. The proposed temporary host is the owner's Windows 11 OptiPlex under WSL2, reached through Cloudflare Tunnel with Access, or Tailscale Serve. See the [deployment guide](docs/DEPLOYMENT.md) and [human playtest protocol](docs/PLAYTEST_PROTOCOL.md).
+Only the guest HTTP application is routed through the temporary tunnel; the validator is not published. The public static experience is independent of the host. These checks are not a security audit or evidence of user traction.
 
 ## Play a season (local)
 Build once (see "Reproduce" below), then:
@@ -268,7 +257,7 @@ Run the integrated Script I alone on a freshly reset validator to reduce timing-
 Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
 
 ## Known limits
-- Localnet only. The devnet cluster itself is untested; no public deployment or external URL exists. See [devnet readiness](docs/DEVNET_PLAN.md).
+- Localnet only. The devnet cluster itself is untested; a public web demo is published, not a public-chain deployment. See [devnet readiness](docs/DEVNET_PLAN.md).
 - The perp counterparty is a scripted market maker. The PREDICT counterparties are scripted
   accounts. This is not traction.
 - Percolator needs a keeper (double-crank liquidation, crank before any action) and per-side
@@ -281,9 +270,9 @@ Every script refuses non-local RPC and the devnet and mainnet genesis hashes.
   `evidence/predict-script-a/void-reconciliation.json`.
 - pm-AMM refuses to launch a bet vault with less than 5 minutes of market left. A world must
   launch promptly after the commit window. Otherwise its stakes go through `refund_event_leg`.
-- Single-player seasons against scripted counterparties; hosted mode isolates testers but is not multiplayer. No wallet integration or in-game live prediction-market trading. Human playtests completed: 0.
+- Single-player seasons against scripted counterparties; hosted mode isolates testers but is not multiplayer. No wallet integration or in-game live prediction-market trading. Two owner playtests on FSS-05/FSS-06; independent FSS-09 human playtest pending.
 - The world author knows the selected season. A binding commitment does not guarantee secrecy from the author.
-- The hosted validator and app restart with a fresh chain; in-progress seasons cannot resume. Host-level network isolation still needs verification.
+- The hosted validator and app restart with a fresh chain; in-progress seasons cannot resume. Host loopback restrictions are configured; independent external network validation remains pending.
 - Worldkeepers and the experimental Percolator engine are unaudited and must not be used with real funds.
 - V0.3 evidence (`evidence/*` before V0.4) was produced by binary `v0.3c-83e3cd5d`. That version
   priced the season against the final peak only, which let a player build capacity after the
