@@ -183,6 +183,7 @@ const City = (() => {
       boardTxt = el("path", { d: "", class: "o-board-arrow" }, g); boardTxt.dataset.cx = m[0]; boardTxt.dataset.cy = m[1];
     }
 
+    let built = null;
     function draw(m) {
       svg.classList.toggle("heat", !!m.heat);
       const n = bld.length, dark = Math.round(n * (1 - m.litShare)), repaired = Math.round(n * (m.repairedShare || 0));
@@ -194,7 +195,10 @@ const City = (() => {
         o.parts.wins.forEach(w => w.setAttribute("class", isDark ? "o-win off" : "o-win"));
         o.parts.sc.setAttribute("visibility", isRep ? "visible" : "hidden");
       });
-      turbines.forEach((t, u) => { if (t.g) t.g.setAttribute("class", "turbine " + (u < m.units ? "on" : u < m.units + m.draftUnits ? "draft" : "off")); });
+      // units that just came online (a real build landed) rise once; the first draw marks nothing
+      const fresh = (u) => built !== null && u >= built && u < m.units;
+      turbines.forEach((t, u) => { if (t.g) t.g.setAttribute("class", "turbine " + (u < m.units ? "on" : u < m.units + m.draftUnits ? "draft" : "off") + (fresh(u) || (t.fresh && u < m.units) ? " fresh" : "")); if (fresh(u)) { t.fresh = true; setTimeout(() => { t.fresh = false; if (t.g) t.g.classList.remove("fresh"); }, 2400); } });
+      if (built === null || m.units !== built) built = m.units;
       if (wire) wire.setAttribute("stroke-width", (0.9 + 0.3 * (m.units + m.draftUnits)).toFixed(1));
       if (flag) flag.setAttribute("class", "o-flag " + m.insurance);
       if (board) {

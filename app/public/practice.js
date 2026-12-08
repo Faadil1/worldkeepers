@@ -87,7 +87,7 @@ function render() {
     <table class="ledger"><tr><td>Grid units</td><td>${signed(-r.infra)}</td></tr><tr><td>Heat cover · ${fmt(c.cover)} in, ${fmt(r.coverBack)} back</td><td>${signed(r.coverBack - c.cover)}</td></tr>
     <tr><td>Price protection${c.prot ? ` · closed after day ${r.closedAt + 1}` : ""}</td><td>${signed(c.prot ? r.hedge : 0)}</td></tr><tr><td>Repairs paid</td><td>${signed(-r.paid)}</td></tr><tr class="t"><td>Credits left, of 100</td><td>${fmt(r.left)}</td></tr></table>
     <p class="fine">Simplified against the live game: heat cover pays stake ÷ 0.558 (the live market pays from its actual pool); price protection gains 40 × (price − 1), loses at most the 15 reserved, with no fees or early closing. Same season every time: try other choices and compare.</p>
-    <div class="confirm"><button class="primary" id="again">Try other choices</button><a class="link" href="./">Play a live season (on the local chain)</a></div>`;
+    <div class="next"><button id="again">Try other choices</button><a class="btn primary" href="./">Play the Live World · real transactions on localnet</a><a class="btn" href="replay.html">Watch a recorded season</a></div>`;
   }
   $("sheet").innerHTML = html; applyCss($("sheet")); wire();
 }

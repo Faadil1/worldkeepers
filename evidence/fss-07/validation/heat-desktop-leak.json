@@ -1,0 +1,9 @@
+{
+  "dir": "/tmp/claude-0/s/108598289117/scratchpad/fss07/v1/heat-desktop",
+  "record": "evidence/fss-05/playtest/run-2026-12-08T10-00-50-703Z.json",
+  "responses": 635,
+  "apiResponses": 600,
+  "failures": [],
+  "failureCount": 0,
+  "pass": true
+}

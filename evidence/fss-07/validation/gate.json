@@ -1,0 +1,102 @@
+[
+ {
+  "tag": "heat-desktop",
+  "exit": "0",
+  "leak": "0",
+  "verify": "0",
+  "wall": "433s",
+  "available": 71.102673,
+  "reconcileDiff": 0,
+  "vaultMatches": true,
+  "survived": true,
+  "family": "heatwave",
+  "ins": "YES 25 -> 44.77",
+  "underwriter": "19.77 vs model 19.80",
+  "hedge": "15 -> 18.44",
+  "unitsRepairs": "4 units, repairs 12.29",
+  "passive": [
+   {
+    "run": "run-2026-12-08T10-00-50-703Z.json",
+    "scenario": "heatwave",
+    "strategy": {
+     "side": "yes",
+     "stake": 25,
+     "hedge": "long",
+     "size": 40,
+     "deposit": 15,
+     "build": 3,
+     "react": true,
+     "trim": 10
+    },
+    "drive": "desktop",
+    "player_actions": [
+     {
+      "t": 17.1,
+      "what": "plan",
+      "failed": 0
+     },
+     {
+      "t": 132.1,
+      "what": "build 1",
+      "failed": 0
+     },
+     {
+      "t": 213.8,
+      "what": "trim hedge",
+      "failed": 0
+     },
+     {
+      "t": 424.5,
+      "what": "settle",
+      "failed": 0
+     }
+    ],
+    "day_reveals_s": [
+     88.8,
+     130.1,
+     169.5,
+     211,
+     250,
+     289.2,
+     330.7,
+     369.7
+    ],
+    "wait_from_plan_to_day1_s": 71.7,
+    "longest_wait_after_an_action_s": 71.7,
+    "final_reveal_s": 369.7,
+    "settlement_available_s": 412.8,
+    "final_reveal_to_settlement_available_s": 43.1,
+    "settle_clicked_s": 416.9,
+    "report_s": 424.4,
+    "last_in_season_action_s": 213.8,
+    "wait_from_last_in_season_action_to_settlement_s": 199,
+    "gaps": [
+     {
+      "after": "plan",
+      "at_s": 17.1,
+      "next": "day 1 revealed",
+      "wait_s": 71.7
+     },
+     {
+      "after": "build 1",
+      "at_s": 132.1,
+      "next": "day 3 revealed",
+      "wait_s": 37.4
+     },
+     {
+      "after": "trim hedge",
+      "at_s": 213.8,
+      "next": "day 5 revealed",
+      "wait_s": 36.2
+     },
+     {
+      "after": "settle",
+      "at_s": 424.5,
+      "next": null,
+      "wait_s": null
+     }
+    ]
+   }
+  ]
+ }
+]

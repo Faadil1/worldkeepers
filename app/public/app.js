@@ -21,6 +21,7 @@ let draft = { units: 0, insSide: null, insAmt: 20, hedgeDir: null, hedgeSize: 30
 let run = null;           // { title, steps:[{label,type,body,status,txs,error}], done }
 let panel = null;         // "build" | "hedge" | "insurance" | null (season tools)
 let queued = false;       // the player confirmed during setup: send as soon as Halden is ready
+let landSeq = 0, openDet = new Set(); // landSeq: count of actions that landed (the chip on the map); openDet: expanded details
 let planSent = false, dismissed = {}, buildN = 1, hedgeAdj = { dir: "long", size: 20, lock: 10 }, world = null;
 
 const R = () => (S && S.rules) || RULES0;
@@ -63,11 +64,26 @@ function remember() { if (world) sessionStorage.setItem("wk:" + world, JSON.stri
 // Sequential transactions with per-step progress. A failed step does not stop the independent steps after it;
 // the player then sees exactly what landed (with signatures) and can retry or drop what failed.
 async function runSteps(title, steps, after) {
+  if (run && !run.done) return; // one action at a time: a second tap while sending does nothing
   run = { title, steps: steps.map(s => ({ ...s, status: "waiting", txs: [], error: null })), done: false, after };
   render();
   for (const st of run.steps) await doStep(st);
-  run.done = true; render(); poll();
-  if (run.steps.every(s => s.status === "done") && after) after();
+  run.done = true; finishRun();
+}
+// Success: no receipt screen to dismiss. A small chip on the map says what landed (signatures stay in the City log)
+// and the sheet goes straight back to the city's next decision. Failure: the step list stays, with Retry.
+function finishRun() {
+  const r = run; if (!r || !r.done) return;
+  if (r.steps.every(s => s.status === "done")) {
+    const n = r.steps.reduce((a, s) => a + (s.txs.length || 1), 0);
+    landed(`${r.title}: recorded`, `${n} transaction${n === 1 ? "" : "s"} on the local chain · City log`);
+    run = null; if (r.after) r.after();
+  }
+  render(); poll();
+}
+function landed(h, sub) {
+  const L = $("landed"); L.dataset.seq = String(++landSeq); L.innerHTML = `<b>✓ ${esc(h)}</b><span>${esc(sub)}</span>`; L.hidden = false;
+  L.classList.remove("in"); void L.offsetWidth; L.classList.add("in"); clearTimeout(landed.h); landed.h = setTimeout(() => (L.hidden = true), 6000);
 }
 async function doStep(st) {
   st.status = "sending"; st.error = null; render();
@@ -77,7 +93,7 @@ async function doStep(st) {
   } catch (e) { st.status = "failed"; st.error = String(e.message || e); }
   render();
 }
-async function retryStep(i) { const st = run.steps[i]; await doStep(st); poll(); if (run.steps.every(s => s.status === "done") && run.after) run.after(); }
+async function retryStep(i) { const st = run.steps[i]; if (st.status === "sending") return; await doStep(st); finishRun(); }
 async function newSeason() {
   const { ok, j } = await api("api/new", { method: "POST" }).catch(e => ({ ok: false, j: { error: String(e) } }));
   if (!ok) return toast(j.error || "Could not start a season.");
@@ -162,15 +178,27 @@ function problemText(cap) {
 }
 const owedNow = () => (S && S.city ? S.city.repairSoFar || 0 : 0);
 // The money panel every action shows: what is left, what is owed, and whether that could fall short.
+// A collapsible block whose open state survives re-rendering.
+const det = (k, summary, body) => `<details class="more" data-k="${k}" ${openDet.has(k) ? "open" : ""}><summary>${summary}</summary>${body}</details>`;
+// Credits left for emergencies against the repairs that could still come (typical and bad season), as one bar.
+function reserveBar(free, ra) {
+  const top = Math.max(free, ra.bad, 1) * 1.08, pc = v => clamp(v / top * 100, 0, 100).toFixed(1);
+  return `<div class="rbar"><span class="free ${free < ra.typ ? "short" : ""}" data-css="width:${pc(Math.max(0, free))}%"></span><u data-css="left:${pc(ra.typ)}%"></u><s data-css="left:${pc(ra.bad)}%"></s></div>
+  <div class="rleg"><span><i class="f"></i>Yours ${fmt(free)}</span><span><i class="t"></i>Typical repairs ahead ${fmt(ra.typ)}</span><span><i class="b"></i>Bad season ${fmt(ra.bad)}</span></div>`;
+}
+// What every action shows by default: what it does, what it costs, what happens if things go wrong, what is left
+// for emergencies. Timing, the problem statement and the estimate's method sit behind "Details".
 function impact(o) {
   const owed = owedNow(), ra = repairsAhead(o.capAfter), free = o.after - owed;
   const shortBad = ra.bad - free, shortTyp = ra.typ - free;
-  const warn = shortTyp > 0.005 ? `<p class="warn"><b>Funding warning.</b> After this you would have ${fmt(free)} free after repairs already owed. Even a typical season (the model's middle) could add about ${fmt(ra.typ)} of repairs: short by about ${fmt(shortTyp)}. Unpaid repairs leave part of the city dark. Credits reserved for protection come back only with the protection's result. You can still go ahead.</p>`
-    : shortBad > 0.005 ? `<p class="caution"><b>Watch your reserve.</b> In a bad season (one in ten in the published model), repairs ahead could reach about ${fmt(ra.bad)}; you would have ${fmt(free)} free, short by about ${fmt(shortBad)}. You can still go ahead.</p>` : "";
-  const rows = [["Problem now", o.problem], ["Cost", o.cost], ["Starts", o.starts], ["Helps", o.benefit], ["Risk", o.risk]].filter(x => x[1]);
-  return `<dl class="impact">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-  <div class="after"><span>Treasury after <b>${fmt(o.after)}</b></span><span>Repairs owed <b class="${owed > 0 ? "bad" : ""}">${fmt(owed)}</b></span><span>Repairs that could still come <b>${fmt(ra.typ)}</b> typical · <b>${fmt(ra.bad)}</b> in a bad season</span></div>${warn}
-  <p class="fine">Estimates over 2,000 seasons drawn from the published model, matched to the days revealed so far, at today's price ${fmt(priceNow(), 3)}; never from the sealed season. Typical: half of those seasons cost more. Bad season: one in ten cost more, so it is not a maximum.</p>`;
+  const warn = shortTyp > 0.005 ? `<p class="warn"><b>Funding warning.</b> A typical season could still bring about ${fmt(ra.typ)} of repairs; you would keep ${fmt(free)}. Short by about ${fmt(shortTyp)}: unpaid repairs leave part of the city dark. You can still go ahead.</p>`
+    : shortBad > 0.005 ? `<p class="caution"><b>Watch your reserve.</b> A bad season could bring about ${fmt(ra.bad)} of repairs; you would keep ${fmt(free)}. You can still go ahead.</p>` : "";
+  const q = [["Does", o.benefit], ["Costs", o.cost], ["If it goes wrong", o.risk]].filter(x => x[1]);
+  const more = [["Problem now", o.problem], ["Starts", o.starts]].filter(x => x[1]);
+  return `<div class="quad">${q.map(([k, v]) => `<div><small>${k}</small><p>${v}</p></div>`).join("")}<div class="em"><small>Left for emergencies</small><b class="${free < 0 ? "bad" : ""}">${fmt(free)}</b>${owed > 0 ? `<em>after ${fmt(owed)} of repairs owed</em>` : ""}</div></div>
+  ${reserveBar(free, ra)}${warn}
+  ${det("impact", "Details", `<dl class="impact">${more.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}${o.more ? `<div><dt>How it works</dt><dd>${o.more}</dd></div>` : ""}<div><dt>Treasury after</dt><dd>${fmt(o.after)}</dd></div><div><dt>Repairs owed</dt><dd>${fmt(owed)}</dd></div></dl>
+  <p class="fine">Repairs ahead: estimated over 2,000 seasons drawn from the published model, matched to the days revealed so far, at today's price ${fmt(priceNow(), 3)}; never from the sealed season. Typical: half of those seasons cost more. Bad season: one in ten cost more, so it is not a maximum.</p>`)}`;
 }
 // Always-visible status: power supply against demand, and where the credits are.
 function statusModel() {
@@ -198,20 +226,26 @@ function renderStatus() {
 }
 // The map says what happened, from real state only.
 function renderBanner() {
-  const b = $("banner"), p = phase(), st = $("stage"); let cls = "", h = "", sub = "";
+  const b = $("banner"), p = phase(), st = $("stage"); let cls = "", h = "", sub = "", state = "day", unserved = 0;
   const k = lastDay();
   if (p === "reported" && S.report) {
     const unpaid = (Number(S.report.repairCost) - Number(S.report.repairPaid)) / 1e6;
-    if (unpaid > 0.005) { cls = "bad"; h = "Still dark"; sub = `${fmt(unpaid)} of repairs unpaid`; }
-    else if (Number(S.report.blackoutTicks) > 0) { cls = "ok"; h = "Repaired: lights back on"; sub = `${fmt(Number(S.report.repairPaid) / 1e6)} paid for repairs`; }
+    if (unpaid > 0.005) { cls = "bad"; h = "Still dark"; sub = `${fmt(unpaid)} of repairs unpaid`; state = "dark"; unserved = Math.max(...S.city.service.map((_, i) => 1 - servedShare(i))); }
+    else if (Number(S.report.blackoutTicks) > 0) { cls = "ok"; h = "Repaired: lights back on"; sub = `${fmt(Number(S.report.repairPaid) / 1e6)} paid for repairs`; state = "recovered"; }
     else { cls = "ok"; h = "Never went dark"; }
   } else if (S && S.city && k >= 0 && ["season", "awaiting-resolution", "settlement"].includes(p)) {
     const sv = S.city.service[k];
-    if (sv.shortfall > 0) { cls = "bad"; h = `Blackout on day ${k + 1}`; sub = `${Math.round((sv.shortfall / sv.demand) * 100)} % of demand unserved · repairs owed ${fmt(S.city.repairSoFar)}`; }
+    if (sv.shortfall > 0) { cls = "bad"; h = `Blackout on day ${k + 1}`; sub = `${Math.round((sv.shortfall / sv.demand) * 100)} % of demand unserved · repairs owed ${fmt(S.city.repairSoFar)}`; state = "blackout"; unserved = sv.shortfall / sv.demand; }
+    else if (k > 0 && S.city.service[k - 1].shortfall > 0) { cls = "ok"; h = `Day ${k + 1}: lights back on`; sub = `every home powered · repairs owed ${fmt(S.city.repairSoFar)}, paid at the end`; state = "recovery"; }
     else { h = `Day ${k + 1}: every home powered`; sub = S.city.repairSoFar > 0 ? `repairs owed ${fmt(S.city.repairSoFar)}` : ""; }
   } else if (p === "pre-season" && planSent) { h = `Day 1 in ${mmss(S.start - now())}`; sub = "the world reveals each day on its own clock"; }
-  b.hidden = !h; b.className = cls; b.innerHTML = h ? `<b>${esc(h)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}` : "";
+  const html = h ? `<b>${esc(h)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}` : "";
+  if (b.dataset.h !== h) { b.classList.remove("in"); void b.offsetWidth; b.dataset.h = h; if (h) b.classList.add("in"); } // a new message slides in once; countdowns do not
+  b.hidden = !h; b.className = cls + (b.classList.contains("in") ? " in" : ""); if (b.innerHTML !== html) b.innerHTML = html;
   st.classList.toggle("blackout", cls === "bad");
+  // The stage's light follows the real served share: daylight, a darkened town in a blackout (darker the larger
+  // the unserved share), warm light on recovery. No other source.
+  st.dataset.state = state; st.style.setProperty("--u", unserved.toFixed(3));
 }
 
 // ---------------------------------------------------------------- the city and its pins
@@ -286,38 +320,42 @@ function outlookStrip() {
     ? `<span class="ol-day seen${d.observed >= r.threshold ? " hot" : ""}" title="Day ${d.day}: ${fmt(d.observed)} GW"><i data-css="height:${y(d.observed)}%"></i><em>${d.day}</em></span>`
     : `<span class="ol-day" title="Day ${d.day}: likely ${fmt(d.low)}–${fmt(d.high)} GW, ${Math.round(d.overLine * 100)} % chance over the heat line"><b data-css="bottom:${y(d.low)}%;height:${y(d.high - d.low)}%"></b><u data-css="bottom:${y(d.mid)}%"></u><em>${d.day}</em></span>`).join("");
   return `<figure class="outlook"><div class="ol-plot"><s data-css="bottom:${y(r.threshold)}%"></s><s class="grid" data-css="bottom:${y(r.baseCapacity)}%"></s>${cols}</div>
-  <figcaption>How much power each day could ask for, from the published season model. Bars: the likely range (95 %), which is not a guaranteed maximum. Dashed red: the heat line. Thin line: the base supply. Heat by day 5: <b>${Math.round(pYes() * 100)} %</b> before day 1${S.outlook.days[0].observed !== undefined ? `, <b>${Math.round(S.outlook.heatByDeadline * 100)} %</b> given the days so far` : ""}. Nobody shown here knows the sealed season.</figcaption></figure>`;
+  <figcaption>Power each day could ask for. Bars: likely range (95 %, not a guaranteed maximum). Red dashes: heat line. Heat by day 5: <b>${Math.round(pYes() * 100)} %</b> before day 1${S.outlook.days[0].observed !== undefined ? `, <b>${Math.round(S.outlook.heatByDeadline * 100)} %</b> now` : ""}. From the published model; nobody shown here knows the sealed season.</figcaption></figure>`;
 }
+// Two outcomes side by side: the visual form of "what happens if".
+const cmp = (a, b) => `<div class="cmp2"><div class="${a[2] || ""}"><small>${a[0]}</small><b>${a[1]}</b></div><div class="${b[2] || ""}"><small>${b[0]}</small><b>${b[1]}</b></div></div>`;
 function sheetPlan() {
   const r = R(), cap = r.baseCapacity + draft.units * r.unitCapacity, left = reserve(), p = phase();
   const maxUnits = Math.floor((r.budget - (draft.insSide ? draft.insAmt : 0) - (draft.hedgeDir ? draft.hedgeLock : 0)) / r.unitCostAtIndex1);
   const commitLeft = S && S.commitEnd ? S.commitEnd - now() : null, ol = outlookNow(), peak = ol ? Math.max(...ol.days.map(d => d.high)) : null;
   const btn = p === "setup" ? (queued ? "Queued: sends when Halden is ready" : `Confirm when Halden is ready · ${planSteps().length || "no"} action${planSteps().length === 1 ? "" : "s"}`)
     : `Confirm plan · ${planSteps().length || "no"} action${planSteps().length === 1 ? "" : "s"}`;
-  const ins = draft.insSide === "no"
-    ? `<p class="note"><b>This is a bet, not protection.</b> It pays only if no day 1–5 crosses the heat line, when you need money least, and loses when heat brings repairs.</p>`
-    : `<p>Pays cash toward repairs if any day 1–5 crosses the heat line. It does not stop a blackout.</p>`;
-  const hed = draft.hedgeDir === "short"
-    ? `<p class="note"><b>This is a bet, not protection.</b> It gains when prices fall, when your costs are already lower, and loses when prices rise and repairs get dearer.</p>`
-    : `<p>When the power price rises, new units and repairs get dearer. This gains when prices rise, to offset that.</p>`;
+  const pc = v => clamp(v / 1.4 * 100, 0, 100).toFixed(1);
+  const insC = draft.insSide === "no" ? cmp(["No heat by day 5", `+${fmt(insWin("no", draft.insAmt) - draft.insAmt)}`, "good"], ["Heat comes", `−${fmt(draft.insAmt)}`, "bad"])
+    : draft.insSide === "yes" ? cmp(["Heat comes", `+${fmt(insWin("yes", draft.insAmt) - draft.insAmt)} toward repairs`, "good"], ["No heat by day 5", `−${fmt(draft.insAmt)}`, "bad"]) : "";
+  const per = draft.hedgeSize * 0.1, up = draft.hedgeDir === "long";
+  const hedC = draft.hedgeDir ? cmp(["Price up 0.10", `${up ? "+" : "−"}${fmt(per)}`, up ? "good" : "bad"], ["Price down 0.10", `${up ? "−" : "+"}${fmt(per)}`, up ? "bad" : "good"]) : "";
   return `<h2>Plan the season <span class="tag draft">draft · nothing sent yet</span></h2>
-  <p class="lead mission"><b>Keep Halden's lights on for eight days.</b> When demand is higher than supply, part of the city goes dark and repairs are owed. Pay them at the end from what you kept.</p>
-  ${outlookStrip()}
+  <div class="problem"><small>Your problem</small><b>${peak ? `The hottest likely day could need ${fmt(peak)} GW. You supply ${fmt(cap)} GW.` : `You supply ${fmt(cap)} GW.`}</b>
+    <div class="vs"><div><small>Demand</small><span class="b dem" data-css="width:${pc(peak || 1)}%"></span><em>${fmt(peak || 1)} GW</em></div><div><small>Supply</small><span class="b sup" data-css="width:${pc(cap)}%"></span><em>${fmt(cap)} GW</em></div></div>
+    <p class="fine">Short days go partly dark and cost repairs, paid at the end from what you kept.</p>
+    ${det("outlook", "The eight days ahead", outlookStrip() || `<p class="fine">The forecast appears when Halden is ready.</p>`)}</div>
   <div class="row" data-row="build"><div class="row-head"><b><small>Prevention</small> Grid units</b> ${stepper("units", draft.units, 0, Math.max(draft.units, maxUnits))}</div>
-    <p>More supply, so fewer homes go dark. <b>${fmt(r.unitCostAtIndex1)} credits each</b> now (later: 10 × that day's price). Works from day 1, every day. <i>Risk:</i> credits spent on days that never needed them.</p>
-    <div class="meter" title="Supply against the likely peak demand"><span data-css="width:${cap / 1.4 * 100}%"></span><s data-css="left:${r.threshold / 1.4 * 100}%"></s>${peak ? `<u data-css="left:${peak / 1.4 * 100}%"></u>` : ""}</div>
-    <p class="fine">Supply ${fmt(r.baseCapacity)} → <b>${fmt(cap)} GW</b>. ${peak ? `The hottest likely day could ask up to ${fmt(peak)} GW (dashed).` : ""}</p></div>
+    <div class="quad q3"><div><small>Does</small><p>${draft.units ? `+${fmt(draft.units * r.unitCapacity)} GW, every day` : "More supply, every day"}</p></div><div><small>Costs</small><p>${fmt(draft.units * r.unitCostAtIndex1)}${draft.units ? "" : ` (${fmt(r.unitCostAtIndex1)} each)`}</p></div><div><small>If it goes wrong</small><p>Spent even if no day needs it</p></div></div>
+    ${det("u", "Details", `<p class="fine">${fmt(r.unitCostAtIndex1)} credits per unit now; later 10 × that day's power price. Each unit adds ${fmt(r.unitCapacity)} GW from day 1. Supply ${fmt(r.baseCapacity)} → ${fmt(cap)} GW.</p>`)}</div>
   <div class="row" data-row="insurance"><div class="row-head"><b><small>Event protection</small> Heat cover</b>
       <span class="seg"><button data-ins="" class="${!draft.insSide ? "on" : ""}">None</button><button data-ins="yes" class="${draft.insSide === "yes" ? "on" : ""}">Cover me if heat comes</button><button data-ins="no" class="${draft.insSide === "no" ? "on" : ""}">Bet on no heat</button></span></div>
-    ${draft.insSide ? `<div class="row-head sub"><span>Credits</span>${stepper("insAmt", draft.insAmt, 1, Math.max(draft.insAmt, Math.min(100, draft.insAmt + left)), 1)}</div>` : ""}
-    ${ins}<p>Published chance of heat by day 5: <b>${Math.round(pYes() * 100)} %</b>. ${draft.insSide ? `If it pays: about <b>${fmt(insWin(draft.insSide, draft.insAmt))}</b> back for ${fmt(draft.insAmt)}. If not: the ${fmt(draft.insAmt)} is lost.` : ""} The other side is a scripted underwriter priced so neither side is favoured on average. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p></div>
+    ${draft.insSide ? `<div class="row-head sub"><span>Credits</span>${stepper("insAmt", draft.insAmt, 1, Math.max(draft.insAmt, Math.min(100, draft.insAmt + left)), 1)}</div>${insC}` : `<p class="fine">Cash toward repairs if a day 1–5 crosses the heat line. It does not stop a blackout.</p>`}
+    ${draft.insSide === "no" ? `<p class="note"><b>A bet, not protection:</b> it loses exactly when heat brings repairs.</p>` : ""}
+    ${det("i", "Details", `<p class="fine">Published chance of heat by day 5: <b>${Math.round(pYes() * 100)} %</b>. ${draft.insSide ? `If it pays: about ${fmt(insWin(draft.insSide, draft.insAmt))} back for ${fmt(draft.insAmt)} (your stake included). ` : ""}The other side is a scripted underwriter priced so neither side is favoured on average. Settles after day 8. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p>`)}</div>
   <div class="row" data-row="hedge"><div class="row-head"><b><small>Price protection</small> Power price</b>
       <span class="seg"><button data-hedge="" class="${!draft.hedgeDir ? "on" : ""}">None</button><button data-hedge="long" class="${draft.hedgeDir === "long" ? "on" : ""}">Protect against rising prices</button><button data-hedge="short" class="${draft.hedgeDir === "short" ? "on" : ""}">Bet on falling prices</button></span></div>
-    ${draft.hedgeDir ? `<div class="row-head sub"><span>Size</span>${stepper("hedgeSize", draft.hedgeSize, 5, Math.max(5, Math.min(200, maxExposure(draft.hedgeLock))), 5)}</div><div class="row-head sub"><span>Credits reserved for protection</span>${stepper("hedgeLock", draft.hedgeLock, 2, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div>` : ""}
-    ${hed}${draft.hedgeDir ? `<p>${hedgeWords(draft.hedgeSize, draft.hedgeLock)} <i>Risk:</i> if the price moves the other way you lose up to the reserved credits.</p>` : ""}<p class="fine">Open it now; once day 1 is revealed you can only reduce or close it (a rule of this game, not of the exchange).</p></div>
-  <h3>What this plan means for your credits</h3>
+    ${draft.hedgeDir ? `<div class="row-head sub"><span>Credits reserved for protection</span>${stepper("hedgeLock", draft.hedgeLock, 2, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div>${hedC}<p class="fine">Most you can lose: the ${fmt(draft.hedgeLock)} reserved.</p>` : `<p class="fine">Rising prices make new units and repairs dearer; this gains when they rise.</p>`}
+    ${draft.hedgeDir === "short" ? `<p class="note"><b>A bet, not protection:</b> it loses when prices rise and repairs get dearer.</p>` : ""}
+    ${det("h", "Details: size, margin, rules", `${draft.hedgeDir ? `<div class="row-head sub"><span>Size</span>${stepper("hedgeSize", draft.hedgeSize, 5, Math.max(5, Math.min(200, maxExposure(draft.hedgeLock))), 5)}</div><p class="fine">${hedgeWords(draft.hedgeSize, draft.hedgeLock)}</p>` : ""}<p class="fine">Open it now; once day 1 is revealed you can only reduce or close it (a rule of this game, not of the exchange).</p>`)}</div>
+  <h3>Your plan</h3>
   ${budgetBar(draft.units * r.unitCostAtIndex1, draft.insSide ? draft.insAmt : 0, draft.hedgeDir ? draft.hedgeLock : 0, r.budget, "Kept for repairs", true)}
-  ${impact({ problem: problemText(r.baseCapacity), cost: `${fmt(planCost())} of ${fmt(r.budget, 0)} credits`, starts: "Units serve from day 1; heat cover settles after day 8; price protection runs until you close it.", after: left, capAfter: cap })}
+  ${impact({ benefit: `Supply ${fmt(cap)} GW from day 1${draft.insSide ? `; ${draft.insSide === "yes" ? "heat cover" : "bet on no heat"} ${fmt(draft.insAmt)}` : ""}${draft.hedgeDir ? `; ${up ? "price protection" : "bet on falling prices"}` : ""}.`, cost: `${fmt(planCost())} of ${fmt(r.budget, 0)} credits`, risk: draft.insSide || draft.hedgeDir ? "Credits in protection come back only with its result." : "Days above your supply cost repairs.", problem: problemText(r.baseCapacity), starts: "Units serve from day 1; heat cover settles after day 8; price protection runs until you close it.", after: left, capAfter: cap })}
   <div class="confirm"><button id="confirm" class="primary" ${queued || left < -0.001 ? "disabled" : ""}>${btn}</button>
     <span class="muted">${p === "setup" ? "Halden is being set up on the local chain (about 13 s). Plan meanwhile." : `Kept for repairs: ${fmt(left)}`}</span></div>`;
 }
@@ -331,13 +369,14 @@ function sheetRun() {
     ${s.status === "failed" ? `<div class="err">${esc(s.error)}</div><button class="small" data-retry="${i}">Retry</button>` : ""}</div></li>`).join("")}</ol>
   ${r.done ? `<div class="confirm"><button id="runOk" class="${failed.length ? "" : "primary"}">${failed.length ? "Continue without it" : "Done"}</button></div>` : ""}`;
 }
+const vsBars = (dem, cap, dl = "Demand") => { const pc = v => clamp(v / 1.4 * 100, 0, 100).toFixed(1); return `<div class="vs"><div><small>${dl}</small><span class="b dem" data-css="width:${pc(dem)}%"></span><em>${fmt(dem)} GW</em></div><div><small>Supply</small><span class="b sup" data-css="width:${pc(cap)}%"></span><em>${fmt(cap)} GW</em></div></div>`; };
 function currentCard() {
   if (!S || phase() !== "season") return null;
   const k = lastDay(), r = R(); if (k < 0) return null;
   const key = "d" + k; if (dismissed[key]) return null;
   const sv = S.city.service[k], nm = nextMax(), cap = S.city.capacity, over = !S.city.seasonOver;
-  if (sv.shortfall > 0) return { key, title: `Day ${k + 1}: part of Halden went dark`, text: `Demand (${fmt(sv.demand)} GW) was above your supply (${fmt(sv.capacity)} GW): ${Math.round((1 - servedShare(k)) * 100)} % of the power needed went unserved. Repairs owed so far: <b>${fmt(S.city.repairSoFar)}</b>, paid at the end from your treasury (now ${fmt(S.treasury.available)}).${over && nm !== null ? ` Tomorrow could need up to ${fmt(nm)} GW.` : ""}`, acts: over ? ["build"].concat(S.perp && S.perp.position_units ? ["hedge"] : []) : (S.perp && S.perp.position_units ? ["hedge"] : []) };
-  if (over && nm !== null && nm > cap + 1e-9) return { key, title: `Day ${k + 2} could need more power than you supply`, text: `Supply: ${fmt(cap)} GW. The published model gives day ${k + 2} a likely range of ${fmt(nextDayOutlook().low)}–${fmt(nm)} GW (likely, not a guaranteed maximum). Units built now work from day ${k + 2} and cost ${fmt(S.city.unitCost)} each at today's price. Treasury ${fmt(S.treasury.available)}, repairs owed ${fmt(S.city.repairSoFar)}.`, acts: ["build"] };
+  if (sv.shortfall > 0) return { key, title: `Day ${k + 1}: part of Halden went dark`, text: `${vsBars(sv.demand, sv.capacity)}<p>${Math.round((1 - servedShare(k)) * 100)} % of the power needed went unserved. Repairs owed so far: <b>${fmt(S.city.repairSoFar)}</b>.${over && nm !== null ? ` Tomorrow could need up to ${fmt(nm)} GW.` : ""}</p>`, acts: over ? ["build"].concat(S.perp && S.perp.position_units ? ["hedge"] : []) : (S.perp && S.perp.position_units ? ["hedge"] : []) };
+  if (over && nm !== null && nm > cap + 1e-9) return { key, title: `Day ${k + 2} could need more power than you supply`, text: `${vsBars(nm, cap, "Could need")}<p>Likely range ${fmt(nextDayOutlook().low)}–${fmt(nm)} GW (likely, not a guaranteed maximum). Units built now work from day ${k + 2}, ${fmt(S.city.unitCost)} each.</p>`, acts: ["build"] };
   const pp = S.perp; if (pp && pp.position_units && S.treasury.perpCollateral && Math.abs(pp.pnl) >= 0.25 * S.treasury.perpCollateral)
     return { key, title: `Your price protection is ${pp.pnl > 0 ? "up" : "down"} ${fmt(Math.abs(pp.pnl))}`, text: `The power price is ${fmt(S.ticks[k].index, 3)}. Keep it, reduce it or close it; closing turns the result into credits you can return to your city.`, acts: ["hedge"] };
   return null;
@@ -370,7 +409,7 @@ function sheetHedge() {
   <div class="row-head sub"><span>Direction</span><span class="seg"><button data-hadj="long" class="${hedgeAdj.dir === "long" ? "on" : ""}">Protect against rising prices</button><button data-hadj="short" class="${hedgeAdj.dir === "short" ? "on" : ""}">Bet on falling prices</button></span></div>
   <div class="row-head sub"><span>Size</span>${stepper("hSize", hedgeAdj.size, 5, Math.max(5, mx), 5)}</div>
   <div class="row-head sub"><span>Add reserved credits</span>${stepper("hLock", hedgeAdj.lock, 0, Math.max(hedgeAdj.lock, Math.min(100, avail)), 1)}</div>
-  ${impact({ problem: "Units and repairs are priced in the power price, which moves every day.", cost: `${fmt(hedgeAdj.lock)} credits reserved (returned with the result)`, starts: "Now. After day 1: reduce or close only.", benefit: hedgeWords(hedgeAdj.size, hedgeAdj.lock + (pp.capital || 0)), risk: hedgeAdj.dir === "short" ? "A bet, not protection: it loses when prices rise and repairs get dearer." : "If the price falls you lose up to the reserved credits.", after: S.treasury.available - hedgeAdj.lock, capAfter: cap })}
+  ${impact({ problem: "Units and repairs are priced in the power price, which moves every day.", cost: `${fmt(hedgeAdj.lock)} credits reserved (returned with the result)`, starts: "Now. After day 1: reduce or close only.", benefit: `Each 0.10 rise in the power price: ${hedgeAdj.dir === "long" ? "+" : "−"}${fmt(hedgeAdj.size * 0.1)}.`, more: hedgeWords(hedgeAdj.size, hedgeAdj.lock + (pp.capital || 0)), risk: hedgeAdj.dir === "short" ? "A bet, not protection: it loses when prices rise and repairs get dearer." : "If the price falls you lose up to the reserved credits.", after: S.treasury.available - hedgeAdj.lock, capAfter: cap })}
   <div class="confirm"><button class="primary" data-go="hedge" ${mx < 5 ? "disabled" : ""}>${open ? (same ? "Add" : "Reduce") : "Open"} ${hedgeAdj.size}</button>${open ? `<button data-go="close">Close price protection</button>` : ""}</div>`;
   }
   if (!open) return `<h3>Price protection</h3>${head}${planning ? "" : rule}${pp.capital > 0 || pp.uncreditedClaim > 0 ? `<div class="confirm"><button class="primary" data-go="collect">Return available credits to your city</button></div>` : ""}`;
@@ -404,12 +443,12 @@ function tools() {
 function sheetSeason() {
   const p = phase(), k = lastDay(), card = currentCard(), t = now();
   let head;
-  if (p === "pre-season") head = `<h2>Plan recorded <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">This wait is the world’s, not yours: the heat-cover market must stay open at least a minute (a rule of the market program), and day 1 is revealed by the chain clock, which cannot be hurried. You can still build, and add price protection until day 1. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Heat cover is still open for ${mmss(S.commitEnd - t)}.` : ""}</p>`;
-  else if (card) head = `<div class="card"><h2>${card.title}</h2><p>${card.text}</p><div class="confirm">${card.acts.map(a => `<button class="primary" data-tool="${a}">${a === "build" ? "Build…" : "Price protection…"}</button>`).join("")}<button data-dismiss="${card.key}">Not now</button></div></div>`;
+  if (p === "pre-season") head = `<h2>Plan recorded <span class="tag ok">day 1 in ${mmss(S.start - t)}</span></h2><p class="lead">Nothing needs you until day 1. You can still build or add price protection.</p>${det("wait", "Why the wait", `<p class="fine">The heat-cover market must stay open at least a minute (a rule of the market program), and the chain clock reveals day 1; it cannot be hurried. ${S.treasury.eventState === 0 && t < S.commitEnd ? `Heat cover is still open for ${mmss(S.commitEnd - t)}.` : ""} Short on time? The <a class="link" href="practice.html">Practice Challenge</a> plays a whole season in about a minute, off-chain.</p>`)}`;
+  else if (card) head = `<div class="card"><h2>${card.title}</h2>${card.text.startsWith("<") ? card.text : `<p>${card.text}</p>`}<div class="confirm">${card.acts.map(a => `<button class="primary" data-tool="${a}">${a === "build" ? "Build…" : "Price protection…"}</button>`).join("")}<button data-dismiss="${card.key}">Not now</button></div></div>`;
   else {
     const sv = k >= 0 && S.city.service[k];
     head = `<h2>${k < 0 ? "Day 1 is coming" : `Day ${k + 1}: ${sv.shortfall > 0 ? "part of Halden went dark" : "every home powered"}`}</h2>${k >= 0 ? `<p class="fine">Demand ${fmt(sv.demand)} GW · supply ${fmt(sv.capacity)} GW</p>` : ""}
-      <p class="lead">${S.city.seasonOver ? "All eight days are in." : `Nothing needs you right now. Day ${k + 2} is revealed in ${mmss(S.start + (k + 1) * S.tickSecs - t)} by the chain clock.`} You can still build, or reduce price protection.</p>`;
+      <p class="lead">${S.city.seasonOver ? "All eight days are in." : `Nothing needs you. Day ${k + 2} in ${mmss(S.start + (k + 1) * S.tickSecs - t)}.`}</p>`;
   }
   return head + (p === "season" && !card && !S.city.seasonOver ? outlookStrip() : "") + tools();
 }
@@ -466,15 +505,16 @@ function sheetReport() {
   if (t.perpCollateral) rows.push([`Price protection · ${fmt(t.perpCollateral)} in, ${fmt(t.perpProceeds)} back`, t.perpProceeds - t.perpCollateral]);
   rows.push([`Repairs paid · ${bt} blackout day${bt === 1 ? "" : "s"}`, -paid]);
   const days = sv.map((x, i) => `<li class="${x.shortfall > 0 ? "out" : ""}"><b>Day ${i + 1}</b> ${fmt(x.demand)} GW asked, supply ${fmt(x.capacity)}${unitsBuiltBefore(i) ? ` <span class="mark">+${unitsBuiltBefore(i)} unit${unitsBuiltBefore(i) > 1 ? "s" : ""}</span>` : ""}${x.shortfall > 0 ? ` · ${fmt(x.shortfall)} GW unserved · repairs ${fmt(x.repair)}` : ""}</li>`).join("");
-  return `<h2>Season report</h2>${tiles}
+  const next = `<div class="next"><a class="btn primary" href="practice.html">Try the Practice Challenge · 1 min</a><button id="again">New live season</button><a class="btn" href="replay.html">Watch a recorded season</a></div>`;
+  return `<h2 class="outcome ${ok ? "good" : "bad"}">${ok ? (bt ? "Halden made it: every repair paid" : "Halden never went dark") : "Halden ran out of money"}</h2>${tiles}
   <p class="lead">The sealed season was <b>${esc(S.scenarioLabel || "")}</b>. Every day was checked against its seal when it was revealed.</p>
   ${fund}
   <h3>What each decision did</h3><div class="decisions">${cards.map(([h, v, txt]) => `<div class="dcard"><div class="row-head"><b>${h}</b>${tag(v)}</div><p>${txt}</p></div>`).join("")}</div>
-  <table class="ledger">${rows.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${signed(v)}</td></tr>`).join("")}<tr class="t"><td>Credits left, of ${fmt(r.budget, 0)}</td><td>${fmt(left)}</td></tr></table>
+  ${next}
+  ${det("ledger", "Ledger, day by day and transactions", `<table class="ledger">${rows.map(([l, v]) => `<tr><td>${esc(l)}</td><td>${signed(v)}</td></tr>`).join("")}<tr class="t"><td>Credits left, of ${fmt(r.budget, 0)}</td><td>${fmt(left)}</td></tr></table>
   ${el ? `<p class="muted">This season took ${mmss(el)}; a decision was in front of you for about ${mmss(a.secs)}. The rest is the world's clock: one day every ${S.tickSecs} s, and the heat-cover market's five-minute minimum.</p>` : ""}
   <h3>Day by day</h3><ol class="daylist">${days}</ol>
-  <p class="muted">Settled on-chain: <code>${short(rep.settleSig)}</code> · report <code>${short(rep.sig)}</code>. All transactions are in the city log.</p>
-  <div class="confirm"><button class="primary" id="again">Another season · new sealed weather</button><a class="link" href="practice.html">Practice Challenge (off-chain)</a></div>`;
+  <p class="muted">Settled on the local chain: <code>${short(rep.settleSig)}</code> · report <code>${short(rep.sig)}</code>. All transactions are in the city log.</p>`)}`;
 }
 
 function renderSheet() {
@@ -482,11 +522,11 @@ function renderSheet() {
   let html;
   if (p === "unreachable") html = `<h2>The game server is not answering</h2><p class="lead">Check that the local validator and <code>node app/server.js</code> are running.</p>`;
   else if (p === "failed") html = `<h2>The season stopped</h2><p class="lead">${esc(S.error || "A keeper round failed repeatedly.")}</p><div class="confirm"><button class="primary" id="again">Start a new season</button></div>`;
-  else if (p === "none") html = `<h2>Keep Halden's lights on for eight days</h2><p class="lead mission">Each day the city needs some amount of power. When it needs more than your supply, part of the city goes dark and repairs are owed. You have <b>100 credits</b> and three tools. Pay the repairs at the end from what you kept.</p>
-  <ul class="three"><li><b>Prevention · grid units</b> more supply, so fewer homes go dark.</li><li><b>Event protection · heat cover</b> cash toward repairs if the heat comes.</li><li><b>Price protection</b> gains when the power price rises, which makes repairs dearer.</li></ul>
-  <p class="muted">The weather is sealed before you play and revealed one day every 40 s. A live season takes about seven minutes on the local chain.</p>${S && S.interrupted ? `<p class="muted">Your previous season was interrupted by a server restart.</p>` : ""}
-  <div class="confirm"><button class="primary" id="learnGo">Try the three tools first · about a minute</button><button id="again">Start the live season</button></div>
-  <p class="links"><a class="link" href="practice.html">Practice Challenge (off-chain, 2 min)</a> · <a class="link" href="replay.html">Watch a recorded season</a></p>`;
+  else if (p === "none") html = `<h2>Keep Halden's lights on for eight days</h2><p class="lead mission">When the city needs more power than you supply, part of it goes dark and repairs are owed. You have <b>100 credits</b> and three tools: <b>grid units</b>, <b>heat cover</b> and <b>price protection</b>.</p>
+  <div class="entry"><a class="entry-card primary" id="practiceGo" href="practice.html"><b>Practice Challenge</b><span>About 1 minute. Three decisions, a whole season.</span><small>Off-chain simulation in your browser · nothing is sent</small></a>
+  <button class="entry-card" id="again"><b>Live World</b><span>About 7 minutes. The weather is sealed, then revealed one day every 40 s.</span><small>Real transactions on a local Solana validator (localnet, test tokens)</small></button></div>
+  ${S && S.interrupted ? `<p class="muted">Your previous season was interrupted by a server restart.</p>` : ""}
+  <p class="links"><button class="link" id="learnGo">Learn the three tools first (untimed)</button> · <a class="link" href="replay.html">Watch a recorded season</a></p>`;
   else if (run && (!run.done || run.steps.some(s => s.status === "failed") || !run.ack)) html = sheetRun();
   else if (!planSent && ["setup", "pre-season"].includes(p)) html = sheetPlan();
   else if (["pre-season", "season"].includes(p)) html = sheetSeason();
@@ -521,6 +561,8 @@ function wire(root) {
   root.querySelectorAll("[data-hadj]").forEach(b => b.onclick = () => { hedgeAdj.dir = b.dataset.hadj; render(); });
   root.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { panel = panel === b.dataset.tool ? null : b.dataset.tool; render(); });
   root.querySelectorAll("[data-dismiss]").forEach(b => b.onclick = () => { dismissed[b.dataset.dismiss] = true; remember(); render(); });
+  root.querySelectorAll("details[data-k]").forEach(d => d.ontoggle = () => { if (d.open) openDet.add(d.dataset.k); else openDet.delete(d.dataset.k); });
+  root.querySelectorAll("[data-go], #confirm, #settleGo").forEach(b => b.addEventListener("click", () => { b.disabled = true; }));
   root.querySelectorAll("[data-retry]").forEach(b => b.onclick = () => retryStep(Number(b.dataset.retry)));
   const on = (id, f) => { const e = root.querySelector("#" + id); if (e) e.onclick = f; };
   on("confirm", confirmPlan);

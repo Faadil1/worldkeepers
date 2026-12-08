@@ -1,0 +1,317 @@
+{
+ "at": "2026-12-08T10:09:27.657Z",
+ "results": [
+  {
+   "id": "CONFIG.scenario_switch_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.season_seed_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.test_mode_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.nonloopback_rpc_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.expiry_required",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "CONFIG.public_bind_without_tls_refused",
+   "pass": true,
+   "info": {
+    "exit": 2
+   }
+  },
+  {
+   "id": "BOOT.https_up",
+   "pass": true
+  },
+  {
+   "id": "HEALTH.public_minimal",
+   "pass": true,
+   "info": {
+    "ok": true,
+    "validator": "ok",
+    "mode": "hosted",
+    "expiresAt": "2026-12-08T16:09:03.139Z"
+   }
+  },
+  {
+   "id": "AUTH.root_redirects_to_login",
+   "pass": true,
+   "info": {
+    "status": 303
+   }
+  },
+  {
+   "id": "AUTH.GET_api_state_rejected_without_session",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "AUTH.POST_api_new_rejected_without_session",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "AUTH.POST_api_action_rejected_without_session",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "AUTH.forged_session_rejected",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "AUTH.bad_code_rejected",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "AUTH.invite_login_ok",
+   "pass": true,
+   "info": {
+    "a": 303,
+    "b": 303
+   }
+  },
+  {
+   "id": "AUTH.cookie_flags",
+   "pass": true,
+   "info": {
+    "setCookie": "wk_sid=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200; Secure"
+   }
+  },
+  {
+   "id": "HEADERS.security",
+   "pass": true,
+   "info": {
+    "csp": "default-src 'self'; img-src 'self' data:; style-src 'self'; "
+   }
+  },
+  {
+   "id": "CSRF.missing_header_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "CSRF.foreign_origin_refused",
+   "pass": true,
+   "info": {
+    "status": 403
+   }
+  },
+  {
+   "id": "SEASON.alpha_starts",
+   "pass": true,
+   "info": {
+    "status": 200
+   }
+  },
+  {
+   "id": "SEASON.alpha_cannot_start_second",
+   "pass": true,
+   "info": {
+    "status": 409
+   }
+  },
+  {
+   "id": "ISOLATION.bravo_cannot_see_alpha_season",
+   "pass": true,
+   "info": {
+    "phase": "none"
+   }
+  },
+  {
+   "id": "ISOLATION.bravo_cannot_act_on_alpha_season",
+   "pass": true,
+   "info": {
+    "status": 409,
+    "body": {
+     "error": "There is no season to act on."
+    }
+   }
+  },
+  {
+   "id": "CAPACITY.second_tester_waits",
+   "pass": true,
+   "info": {
+    "error": "Another tester is playing a season right now. Try again in about 8 minutes."
+   }
+  },
+  {
+   "id": "SEASON.alpha_reaches_planning",
+   "pass": true,
+   "info": {
+    "phase": "pre-season"
+   }
+  },
+  {
+   "id": "SECRECY.no_future_path_in_state",
+   "pass": true,
+   "info": {
+    "keys": 24
+   }
+  },
+  {
+   "id": "SECRECY.sealed_season_not_in_state",
+   "pass": true,
+   "info": {
+    "scenarioHidden": "hidden until the report"
+   }
+  },
+  {
+   "id": "VALIDATION.unknown_type",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_too_big",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_string",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.stake_fraction",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.bad_side",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.units_negative",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.perp_size_too_big",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.oversized_body",
+   "pass": true,
+   "info": {
+    "status": 413
+   }
+  },
+  {
+   "id": "VALIDATION.malformed_json",
+   "pass": true,
+   "info": {
+    "status": 400
+   }
+  },
+  {
+   "id": "VALIDATION.no_side_effects",
+   "pass": true,
+   "info": {
+    "available": 100
+   }
+  },
+  {
+   "id": "ERRORS.chain_error_sanitized",
+   "pass": true,
+   "info": {
+    "status": 422,
+    "error": "That does not match your price protection's current state."
+   }
+  },
+  {
+   "id": "AUTH.relogin_revokes_old_session",
+   "pass": true,
+   "info": {
+    "old": 401,
+    "fresh": 200
+   }
+  },
+  {
+   "id": "RESTART.season_reported_interrupted",
+   "pass": true,
+   "info": {
+    "phase": "none",
+    "interrupted": {
+     "world": "CToNWajGBT5C5QTf9mqQvGgrsn5MUd7dMwVJ6HTFfeDG",
+     "startedAt": "2026-12-08T10:09:05.172Z"
+    }
+   }
+  },
+  {
+   "id": "AUTH.logout_ends_session",
+   "pass": true,
+   "info": {
+    "status": 401
+   }
+  },
+  {
+   "id": "RATELIMIT.login_attempts",
+   "pass": true,
+   "info": {
+    "status": 429
+   }
+  },
+  {
+   "id": "EXPIRY.gone_and_exits",
+   "pass": true,
+   "info": {
+    "status": "closed",
+    "exit": 0
+   }
+  }
+ ]
+}

@@ -49,7 +49,8 @@ future cannot be substituted after it is committed.
    - the server draws the season and knows it (no VRF);
    - every counterparty (underwriter, perp market maker, keeper) is a scripted key;
    - the perp risk gate is an application rule, not a protocol rule;
-   - one human playtest so far (the owner, on FSS-05: too hard to understand); FSS-06 comprehension not yet tested with people.
+   - two human playtests so far, both by the owner (FSS-05: too hard to understand; FSS-06: clearer, but still read
+     like a financial simulator); the FSS-07 polish is not yet tested with people.
 7. **Red-team response:** an independent review found that the v0.4 season was identifiable early (and even from
    its on-chain `rules_hash`), that late perp bets were open, and that insurance was mispriced. Each finding was
    reproduced on chain and then fixed: [`evidence/fss-05/redteam/REPRODUCTION.md`](evidence/fss-05/redteam/REPRODUCTION.md).
@@ -58,14 +59,15 @@ No directly comparable implementation (one committed simulated world driving bot
 and a perpetual's price) was found in the competitor sample we reviewed. Submissions are hidden, so that is
 "not found", not "unique".
 
-> **Release status:** FSS-06 (consumer comprehension pass) on branch `fss-06-comprehension`; the verified FSS-05
-> candidate stays on `fss-05-experience` as the release fallback, and v0.4 remains the protocol fallback. Playable
+> **Release status:** FSS-07 (final consumer polish) on branch `fss-07-polish`; FSS-06 stays on
+> `fss-06-comprehension` as its fallback and the verified FSS-05 candidate on `fss-05-experience`, and v0.4 remains the protocol fallback. Playable
 > on a local Solana test validator. **No public or remote playtest URL is live.** No devnet or mainnet deployment,
 > no real funds. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
 > Release gates (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
+> [`evidence/fss-07/FSS-07_RECEIPT.md`](evidence/fss-07/FSS-07_RECEIPT.md),
 > [`evidence/fss-06/FSS-06_RECEIPT.md`](evidence/fss-06/FSS-06_RECEIPT.md),
-> [`evidence/fss-05/FSS-05_RECEIPT.md`](evidence/fss-05/FSS-05_RECEIPT.md). Human playtests: one by the owner
-> (FSS-05, verdict: too hard to understand; this pass responds to it). Comprehension of FSS-06 is not yet tested with people.
+> [`evidence/fss-05/FSS-05_RECEIPT.md`](evidence/fss-05/FSS-05_RECEIPT.md). Human playtests: two by the owner
+> (FSS-05 and FSS-06). FSS-07 responds to the second and is not yet tested with people.
 
 ## The game
 

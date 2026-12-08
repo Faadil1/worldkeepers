@@ -54,13 +54,14 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
         if (await btn.isDisabled()) throw new Error(`stepper ${sel} cannot reach ${target} (at ${v})`);
         await btn.click({ timeout: 3000 }); } catch (e) { if (!/not attached|detached/i.test(String(e))) throw e; detachedRetries++; } }
   };
-  const runDone = async label => { // wait for the transaction list of an action to finish; report each step
-    await drv.waitForSelector("#runOk", { timeout: 240000 });
-    const steps = await drv.$$eval(".steps li", ls => ls.map(l => ({ cls: l.className, text: l.innerText.replace(/\s+/g, " ").slice(0, 200) })));
-    for (const s of steps) console.log(`  ${s.cls === "done" ? "ok  " : "FAIL"} ${s.text}`);
-    const failed = steps.filter(s => s.cls !== "done"); if (failed.length) errs.push(`${label}: ${failed.length} step(s) failed`);
-    act(label + " landed", { steps: steps.length, failed: failed.length });
-    await drv.click("#runOk"); await drv.waitForTimeout(800);
+  let landSeen = 0;
+  const runDone = async label => { // an action either lands (the map chip counts up, no screen to dismiss) or leaves its step list with Retry
+    const h = await drv.waitForFunction(n => { const L = document.querySelector("#landed"); if (L && Number(L.dataset.seq || 0) > n) return { ok: L.innerText.replace(/\s+/g, " ") };
+      if (document.querySelector("#runOk")) return { failed: [...document.querySelectorAll(".steps li")].map(l => l.className + ": " + l.innerText.replace(/\s+/g, " ").slice(0, 200)) }; return null; }, landSeen, { timeout: 240000, polling: 250 });
+    const r = await h.jsonValue();
+    if (r.ok) { landSeen++; console.log(`  ok   ${r.ok}`); act(label + " landed", { failed: 0 }); }
+    else { for (const s of r.failed) console.log(`  ${s}`); errs.push(`${label}: step(s) failed`); act(label + " landed", { failed: r.failed.length }); await drv.click("#runOk"); }
+    await drv.waitForTimeout(800);
   };
 
   if (["none", "reported", "failed"].includes((await st()).phase)) {
@@ -72,7 +73,7 @@ const act = (what, extra = {}) => { actions.push({ at: new Date().toISOString(),
   const setupWhileDrafting = (await st()).phase === "setup";
   if (ST.build) await stepTo('[data-id="units"]', ST.build);
   if (ST.side) { await drv.click(`[data-ins="${ST.side}"]`); await stepTo('[data-id="insAmt"]', ST.stake); }
-  if (ST.hedge) { await drv.click(`[data-hedge="${ST.hedge}"]`); await stepTo('[data-id="hedgeLock"]', ST.deposit); await stepTo('[data-id="hedgeSize"]', ST.size); } // lock first: exposure is capped at 4.9 × lock
+  if (ST.hedge) { await drv.click(`[data-hedge="${ST.hedge}"]`); await stepTo('[data-id="hedgeLock"]', ST.deposit); if (!(await drv.$('details[data-k="h"][open]'))) await drv.click('details[data-k="h"] summary'); await stepTo('[data-id="hedgeSize"]', ST.size); } // lock first: exposure is capped at 4.9 × lock
   await shot("1-plan"); await audit("plan");
   console.log("drafted during setup:", setupWhileDrafting, "| button:", await drv.textContent("#confirm"));
   await drv.click("#confirm"); act("confirm plan", { duringSetup: setupWhileDrafting });

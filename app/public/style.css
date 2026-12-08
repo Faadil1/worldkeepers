@@ -268,3 +268,56 @@ body.replay #app, body.practice #app { grid-template-rows: auto minmax(0, 1fr) m
 @media (min-width: 900px) { body.replay #app, body.practice #app { grid-template-rows: auto minmax(0, 1fr); } body.replay #stage, body.practice #stage, body.replay #sheet, body.practice #sheet { grid-row: 2; } }
 .offchain-tag { font: 600 11px "Plex Mono", monospace; text-transform: uppercase; letter-spacing: .05em; border: 1.5px dashed var(--ink); padding: 3px 7px; }
 @media (max-width: 599px) { body[data-phase="reported"] #status { display: none; } }
+/* FSS-07: polish. Compact decisions, a living city, a clear first choice. */
+.quad { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1.5px solid var(--ink); background: #fff; margin: 10px 0 6px; }
+.quad > div { padding: 8px 10px; border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); margin: -1px 0 0 -1px; }
+.quad small, .problem > small, .cmp2 small, .entry-card small { font: 600 10.5px "Plex Mono", monospace; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; }
+.quad p { font-size: 14.5px; margin: 2px 0 0; } .quad .em b { font-size: 22px; display: block; } .quad .em em { font-style: normal; font-size: 12.5px; color: var(--muted); }
+.quad.q3 { margin-top: 8px; }
+.rbar { position: relative; height: 14px; border: 1.5px solid var(--ink); background: #fff; margin: 8px 0 4px; }
+.rbar .free { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); transition: width .5s; } .rbar .free.short { background: var(--red); }
+.rbar u, .rbar s { position: absolute; top: -5px; bottom: -5px; border-left: 2.5px solid var(--lamp); text-decoration: none; } .rbar s { border-left: 2.5px dashed var(--red); }
+.rleg { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--muted); }
+.rleg i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; } .rleg .f { background: var(--ink); } .rleg .t { background: var(--lamp); } .rleg .b { border: 2px dashed var(--red); width: 6px; height: 6px; }
+details.more { margin: 6px 0; } details.more > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 32px; display: flex; align-items: center; }
+details.more[open] > summary { color: var(--ink); }
+.problem { border: 2px solid var(--ink); background: #fff; padding: 10px 12px; margin: 10px 0 14px; } .problem > b { font-size: 16.5px; display: block; margin-top: 2px; }
+.problem .vs { margin: 8px 0 4px; }
+.cmp2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; } .cmp2 > div { border: 1.5px solid var(--ink); padding: 8px 10px; background: #fff; }
+.cmp2 b { font-size: 17px; font-family: "Plex Mono", monospace; } .cmp2 .good { border-color: var(--ok); } .cmp2 .good b { color: var(--ok); } .cmp2 .bad { border-color: var(--red); } .cmp2 .bad b { color: var(--red); }
+.card .vs { margin: 8px 0; }
+/* the first choice */
+.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+.entry-card { display: flex; flex-direction: column; gap: 6px; text-align: left; border: 2px solid var(--ink); background: #fff; color: var(--ink); padding: 14px; font: inherit; cursor: pointer; text-decoration: none; min-height: 140px; }
+.entry-card b { font-size: 20px; } .entry-card span { font-size: 14.5px; } .entry-card small { margin-top: auto; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.entry-card.primary { background: var(--ink); color: var(--paper); } .entry-card.primary small { color: #cfc8b8; }
+.entry-card:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink); }
+@media (max-width: 599px) { .entry { grid-template-columns: 1fr; } .entry-card { min-height: 0; } }
+/* the payoff */
+h2.outcome { font-size: 26px; line-height: 1.15; } h2.outcome.good { color: var(--ok); } h2.outcome.bad { color: var(--red); }
+.next { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.next .btn, .next button { min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.next .btn.primary { background: var(--ink); color: var(--paper); }
+/* action landed: a chip on the map, never covering the day banner */
+#landed { position: absolute; left: 14px; bottom: 14px; z-index: 4; background: var(--paper); border: 2px solid var(--ok); padding: 6px 12px; max-width: calc(100% - 28px); }
+#landed b { display: block; font-size: 14.5px; color: var(--ok); } #landed span { font-size: 12.5px; color: var(--muted); }
+#landed.in, #banner.in { animation: slidein .45s ease-out; }
+@keyframes slidein { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+/* the city's light follows real state */
+#city { transition: background-color 1.2s, filter 1.2s; }
+#stage[data-state="blackout"] #city { background: #7f8496; filter: brightness(calc(1 - min(.35, var(--u) * 3))) saturate(.7); }
+#stage[data-state="dark"] #city { background: #8b8e9b; filter: brightness(.82) saturate(.65); }
+#stage[data-state="blackout"] .o-win:not(.off) { fill: #ffd25a; }
+#stage[data-state="recovery"] #city, #stage[data-state="recovered"] #city { background: #e9e3c8; filter: saturate(1.08); }
+#stage[data-state="recovery"] { box-shadow: inset 0 0 0 4px var(--ok); }
+.turbine.fresh { animation: rise 1.4s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes rise { 0% { transform: scaleY(.2); opacity: .2; } 60% { transform: scaleY(1.06); opacity: 1; } 100% { transform: none; } }
+.quad { grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); }
+.links a, .links .link { color: inherit; }
+@media (max-width: 599px) {
+  body[data-phase="none"] #stage { display: none; } body[data-phase="none"] #sheet { max-height: none; }
+  body[data-phase="reported"] #sheet { max-height: 68dvh; }
+  .cmp2 b { font-size: 15px; }
+}
+body[data-phase="none"]:not(.replay):not(.practice) #sheet { grid-row: 3; }
+@media (max-width: 899px) { body:not(.replay):not(.practice) #stage { grid-row: 3; } body:not(.replay):not(.practice) #sheet { grid-row: 4; } } /* fixed rows: a hidden status row must not shift the map */
