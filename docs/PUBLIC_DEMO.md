@@ -1,12 +1,8 @@
 # Public demo: Practice and Replay site, plus the Live World (FSS-09)
 
-**Status: prepared, not deployed.** This document and the files in `deploy/` were written and
-tested in a development container. Nothing has been published yet:
-- there is no Pages URL until the owner runs Part A;
-- there is no Live World URL until the owner runs Part B on the OptiPlex.
+**Deployment status (December 8, 2026):** Published on December 8, 2026: Cloudflare Pages is public at https://worldkeepers.pages.dev/. The owner launched the anonymous Live World on an OptiPlex through Cloudflare Quick Tunnel after the host gate passed (76/76 guest checks, 43/43 invite-only checks; browser checks performed separately in development). The owner's screenshot confirms the Live World link is enabled on Pages. A full independent external-network season and real-device validation remain pending. The initial live window expires December 11, 2026 at 15:53 UTC; the tunnel can change or go offline. Use the stable Pages URL, not the temporary tunnel, as the submission link.
 
-Before either URL is called live, it must pass the external checks in B6. Those are run from a
-phone on cellular data, not from the OptiPlex.
+The original deployment steps below are retained for reproduction. Do not restart the active tunnel merely to update documentation. Complete the independent checks in B6; perform any shutdown or abandonment tests during a reserved maintenance window, not while judges or testers are playing. If the tunnel restarts, update the stable site's Live World link. External probes of a Cloudflare hostname alone do not prove origin-host port isolation.
 
 ## What the public gets
 
@@ -129,8 +125,7 @@ It contains no server code, no evidence folders and no keys.
 npx wrangler login                                            # once; opens a browser
 npx wrangler pages deploy ~/wk-site --project-name worldkeepers
 ```
-- The stable URL is `https://worldkeepers.pages.dev`. Cloudflare adds a suffix if the name is
-  taken.
+- The owner's published stable URL is `https://worldkeepers.pages.dev/`. The owner used the Pages dashboard Direct Upload with a ZIP containing the built files at its root; subsequent deployments reuse that project.
 - When the Live World is up, rebuild with its URL and publish again:
   ```bash
   node deploy/build-static.js ~/wk-site --live-url https://<name>.trycloudflare.com/
@@ -148,7 +143,7 @@ Every command runs in the WSL Debian shell.
 ### B1. Prerequisites
 Follow [DEPLOYMENT.md](DEPLOYMENT.md), "Temporary host" steps 0 and 1:
 - systemd on;
-- Node 20 or later at `/usr/bin/node`;
+- Node 20 or later at `/usr/bin/node`, or an explicit systemd ExecStart override to `/usr/local/bin/node` (used on the owner's host);
 - Rust 1.99.0;
 - Agave 3.0.14.
 
