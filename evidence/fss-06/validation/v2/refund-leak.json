@@ -1,0 +1,9 @@
+{
+  "dir": "/tmp/claude-0/s/108598289117/scratchpad/fss06/v2/refund",
+  "record": "evidence/fss-05/playtest/run-2026-12-08T09-17-50-710Z.json",
+  "responses": 578,
+  "apiResponses": 543,
+  "failures": [],
+  "failureCount": 0,
+  "pass": true
+}

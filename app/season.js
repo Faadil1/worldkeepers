@@ -130,7 +130,7 @@ class Season {
     await this.tx("admin role to author", [rot(K.operator, K.author, 0, sq.authority_epoch + 1)], [K.operator, K.author]);
     sq = this.perpState().market.seq;
     const b = await this.tx("bind_perp", [await this.wk.methods.bindPerp(0, new BN(this.marketId), new BN(sq.authority_epoch)).accounts({ author: K.author.publicKey, world: this.world, perpMarket: this.market, perpOracle: this.oraclePda, percolatorProgram: PERC }).instruction()], [K.author]);
-    this.note("perp", "Hedge market bound to the world: only the world moves its price; the human oracle and admin roles are burned.", b.sig);
+    this.note("perp", "Price-protection market bound to the world: only the world moves its price; the human oracle and admin roles are burned.", b.sig);
     this.infraSink = spl.getAssociatedTokenAddressSync(mint, this.infraAuth, true);
     await this.tx("infra sink", [spl.createAssociatedTokenAccountIdempotentInstruction(K.payer.publicKey, this.infraSink, this.infraAuth, mint)], [K.payer]);
 
@@ -216,7 +216,7 @@ class Season {
     this.revealed.push({ tick: i, demand: this.sc.demand[i], index: this.sc.index[i], sig: r.sig });
     const p = await this.tx(`push mark tick${i}`, await this.withCrank(this.mmP, [await this.pushIx()]), [this.K.keeper]);
     if (this.phase === "pre-season") this.phase = "season";
-    this.note("tick", `Tick ${i + 1}/8 verified: demand ${(this.sc.demand[i] / 1e6).toFixed(2)} GW, index ${(this.sc.index[i] / 1e6).toFixed(2)}. The hedge price follows it.`, p.sig);
+    this.note("tick", `Tick ${i + 1}/8 verified: demand ${(this.sc.demand[i] / 1e6).toFixed(2)} GW, index ${(this.sc.index[i] / 1e6).toFixed(2)}. The price-protection market follows it.`, p.sig);
   }
   async keeperTick() {
     for (const p of [this.mmP, this.portfolio].filter(Boolean)) await this.soft("keeper crank", [await this.crankIx(p)], [this.K.keeper]);
@@ -228,7 +228,7 @@ class Season {
       const after = BigInt(this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()].position_q);
       if ((this.playerActs || 0) === acts && abs(after) < abs(before)) {
         // The exchange trims in small steps; fold consecutive trims into one running note instead of dozens.
-        const last = this.log[this.log.length - 1], text = from => `The exchange closed part of your hedge (${from} → ${Number(after) / 1e6} units): your lock no longer covered the safety margin.`;
+        const last = this.log[this.log.length - 1], text = from => `The exchange closed part of your price protection (${from} → ${Number(after) / 1e6} units): the reserved credits no longer covered its safety margin.`;
         if (last && last === this.liqNote) { last.text = text(this.liqFrom); last.t = Date.now(); }
         else { this.liqFrom = Number(before) / 1e6; this.liqNote = this.note("perp", text(this.liqFrom)); }
       }
@@ -303,11 +303,11 @@ class Season {
   async perpRiskGate(dir, units, collateral) {
     const now = await L.chainTime(this.c);
     if (now < this.start && this.revealed.length === 0) return;
-    if (Number(collateral) > 0) throw new Error("After the season starts you can only reduce or close your hedge; no new deposits.");
+    if (Number(collateral) > 0) throw new Error("After the season starts you can only reduce or close your price protection; no new deposits.");
     const pos = this.portfolio ? this.effQ(this.portfolio) : 0n, q = BigInt(Math.round(Number(units))) * POS * (dir === "short" ? -1n : 1n);
-    if (pos === 0n) throw new Error("After the season starts you can only reduce or close a hedge you opened during planning.");
-    if ((pos > 0n) === (q > 0n)) throw new Error("After the season starts you can only reduce or close your hedge, not add to it.");
-    if ((q < 0n ? -q : q) > (pos < 0n ? -pos : pos)) throw new Error("That would reverse your hedge. After the season starts you can reduce it at most to zero (use Close).");
+    if (pos === 0n) throw new Error("After the season starts you can only reduce or close price protection you opened during planning.");
+    if ((pos > 0n) === (q > 0n)) throw new Error("After the season starts you can only reduce or close your price protection, not add to it.");
+    if ((q < 0n ? -q : q) > (pos < 0n ? -pos : pos)) throw new Error("That would reverse your price protection. After the season starts you can reduce it at most to zero (use Close).");
   }
   async openPerp(dir, units, collateral) {
     await this.perpRiskGate(dir, units, collateral);
@@ -323,13 +323,13 @@ class Season {
     if (coll > 0n) {
       const pf = this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()];
       const d = await this.tx("perp_deposit", await this.withCrank(this.portfolio, [await this.wk.methods.perpDeposit(new BN(pf.portfolio_id), new BN(pf.sequence), new BN(coll.toString())).accounts({ inner: this.inner(), perpVault: this.pvault, perpVaultAuthority: this.pvauth, tokenProgram: spl.TOKEN_PROGRAM_ID }).instruction()]), [this.K.player, this.K.keeper]);
-      this.note("you", `You moved ${collateral} from your treasury into the hedge lock.`, d.sig);
+      this.note("you", `You moved ${collateral} from your treasury into the credits reserved for protection.`, d.sig);
     }
     const before = this.effQ(this.portfolio);
     const r = await this.trade(q);
     if (!r.ok) throw new Error(`Trade refused by the perp engine: ${(r.errText || "").slice(0, 160)}`);
     const reducing = before !== 0n && (before > 0n) !== (q > 0n);
-    this.note("you", reducing ? `You reduced your hedge by ${units} units of the city index.` : `You went ${dir} ${units} units of the city index.`, r.sig);
+    this.note("you", reducing ? `You reduced your price protection by ${units} (size).` : dir === "long" ? `You opened price protection against rising prices, size ${units}.` : `You opened a bet on falling prices, size ${units}.`, r.sig);
   }
   async trade(q) {
     const st = this.perpState(this.portfolio, this.mmP);
@@ -345,7 +345,7 @@ class Season {
     if (e === 0n) throw new Error("Your perp position is already flat.");
     for (const shave of [0n, e > 0n ? 1n : -1n]) {
       const r = await this.trade(-(e - shave));
-      if (r.ok) { this.note("you", `You closed your hedge (${Number(e) / 1e6} units at the exchange price).`, r.sig); return; }
+      if (r.ok) { this.note("you", `You closed your price protection (${Number(e) / 1e6} units at the exchange price).`, r.sig); return; }
     }
     throw new Error("The perp engine refused the close; the keeper will retry on the next tick.");
   }
@@ -359,7 +359,7 @@ class Season {
     if (BigInt(p.pnl) > 0n) {
       const r = await this.tx("perp_convert_pnl", await this.withCrank(this.portfolio, [await this.wk.methods.perpConvertPnl(new BN(p.portfolio_id), new BN(p.position_epoch), new BN(p.pnl)).accounts(this.inner()).instruction()]), [this.K.player, this.K.keeper], { expectErr: "__conv__" });
       if (!r.ok) this.note("perp", `Profit of ${Number(p.pnl) / 1e6} is still held by the exchange (release refused: ${(r.errText || "").slice(0, 60)}). Try again after the next tick.`);
-      else this.note("perp", `Converted ${Number(p.pnl) / 1e6} of released profit into your hedge lock.`, r.sig);
+      else this.note("perp", `Converted ${Number(p.pnl) / 1e6} of released gains into the credits reserved for protection.`, r.sig);
       p = this.perpState(this.portfolio).portfolios[this.portfolio.toBase58()];
     }
     const cap = BigInt(p.capital);

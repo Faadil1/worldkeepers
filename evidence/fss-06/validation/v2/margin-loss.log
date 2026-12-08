@@ -1,0 +1,15 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 2 actions
+confirm plan
+  ok   ● Build 4 grid units hHAnX…6fSU You built 4 grid units (+0.2 GW), in service from tick 1.
+  ok   ● Bet on falling prices: size 95, 20 credits reserved 26UoB…XwEX You moved 20 from your treasury into the credits reserved for protection. 5UnXF…vgsW You opened a bet on falling prices, size 95.
+plan landed
+build refused after season: true
+settle
+  ok   ● Close price protection 3bw8V…V4hk You closed your price protection (-16.26822 units at the exchange price).
+  ok   ● Return available credits to your city 2yhrK…1woE Converted 0.119427 of released gains into the credits reserved for protection. 5zi1j…WM9v 2.494052 test tokens returned from the exchange to your tre
+  ok   ● Pay repairs (155.14) and close the season 36Fmp…2Df2 Season settled: 3 blackout ticks. The repair bill was 155.14, but your treasury could pay only 42.49. Parts of the city stay dark.
+settle landed
+{"scenario":"heatwave","event":{"outcome":null,"refunded":false,"noMarket":true,"deadlineDay":5},"treasury":{"available":0,"eventStake":0,"eventSide":null,"eventState":0,"eventProceeds":0,"perpCollateral":20,"perpProceeds":2.494052,"infraSpent":40},"units":4,"repairsWithoutUnits":463.41875,"report":{"blackoutTicks":"3","repairCost":"155136250","repairPaid":"42494052","survived":false,"available":"0"}}
+detached-button retries: 0
+errors: []

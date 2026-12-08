@@ -1,0 +1,2 @@
+heat-balanced exit=0 leak=0 verify=0 wall=434s record=evidence/fss-06/playtest/run-2026-12-08T08-42-16-978Z.json
+ALLDONE

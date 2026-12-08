@@ -1,0 +1,19 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 2 actions
+confirm plan
+  ok   ● Build 2 grid units hHArU…EjSf You built 2 grid units (+0.1 GW), in service from tick 1.
+  ok   ● Bet on falling prices: size 30, 10 credits reserved 5wbfJ…wKXE You moved 10 from your treasury into the credits reserved for protection. 4WGfw…Lj6f You opened a bet on falling prices, size 30.
+plan landed
+after day 2: next day up to 1.24 grid 0.9 -> build 4 | card: Day 3 could need more power than you supply
+build 4 after day 2
+  ok   ● Build 4 units 3zUhg…88PH You built 4 grid units (+0.2 GW), in service from tick 3.
+build 4 landed
+build refused after season: true
+settle
+  ok   ● Close price protection 5skGZ…oiqJ You closed your price protection (-30 units at the exchange price).
+  ok   ● Return available credits to your city 5hcEp…1m3V Converted 0.078999 of released gains into the credits reserved for protection. 47d2t…jTcJ 10.078999 test tokens returned from the exchange to your tr
+  ok   ● Pay repairs (0.00) and close the season 3dbSV…95hy Season settled: your grid served every tick. No repairs were needed.
+settle landed
+{"scenario":"mild","event":{"outcome":null,"refunded":false,"noMarket":true,"deadlineDay":5},"treasury":{"available":40.118999,"eventStake":0,"eventSide":null,"eventState":0,"eventProceeds":0,"perpCollateral":10,"perpProceeds":10.078999,"infraSpent":59.96},"units":6,"repairsWithoutUnits":24.803125,"report":{"blackoutTicks":"0","repairCost":"0","repairPaid":"0","survived":true,"available":"40118999"}}
+detached-button retries: 0
+errors: []

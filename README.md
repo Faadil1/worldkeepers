@@ -26,6 +26,12 @@ future cannot be substituted after it is committed.
    in [`evidence/fss-05/`](evidence/fss-05/).
 2. **Step through a real season, without waiting:** run the game (below) and open `/replay.html`, the
    **Recorded Season Replay**. It is read-only and sends no transaction.
+   - **Try the decisions in 2 minutes:** `/practice.html`, the **Practice Challenge**: three decisions on a
+     recorded season's demand and prices, with consequences shown at once. It is an **off-chain simulation**:
+     nothing is sent and nothing in it is verified on-chain.
+   - First-time players can open **three untimed practice lessons** (prevention, event protection, price
+     protection) before the live season starts. They are calculated in the browser from the published model and
+     labelled off-chain. No season clock runs during them.
 3. **Playtest URL:** none yet. A remote playtest is prepared ([runbook](docs/REMOTE_PLAYTEST.md)) but has **not**
    been validated, so no URL is published.
 4. **What is on-chain:**
@@ -43,7 +49,7 @@ future cannot be substituted after it is committed.
    - the server draws the season and knows it (no VRF);
    - every counterparty (underwriter, perp market maker, keeper) is a scripted key;
    - the perp risk gate is an application rule, not a protocol rule;
-   - 0 completed human playtests at the time of writing.
+   - one human playtest so far (the owner, on FSS-05: too hard to understand); FSS-06 comprehension not yet tested with people.
 7. **Red-team response:** an independent review found that the v0.4 season was identifiable early (and even from
    its on-chain `rules_hash`), that late perp bets were open, and that insurance was mispriced. Each finding was
    reproduced on chain and then fixed: [`evidence/fss-05/redteam/REPRODUCTION.md`](evidence/fss-05/redteam/REPRODUCTION.md).
@@ -52,11 +58,14 @@ No directly comparable implementation (one committed simulated world driving bot
 and a perpetual's price) was found in the competitor sample we reviewed. Submissions are hidden, so that is
 "not found", not "unique".
 
-> **Release status:** FSS-05 release candidate on branch `fss-05-experience`; v0.4 remains the fallback. Playable
+> **Release status:** FSS-06 (consumer comprehension pass) on branch `fss-06-comprehension`; the verified FSS-05
+> candidate stays on `fss-05-experience` as the release fallback, and v0.4 remains the protocol fallback. Playable
 > on a local Solana test validator. **No public or remote playtest URL is live.** No devnet or mainnet deployment,
 > no real funds. [PR #1](https://github.com/Faadil1/worldkeepers/pull/1) is open for review, not merged.
-> Release gate (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
-> [`evidence/fss-05/FSS-05_RECEIPT.md`](evidence/fss-05/FSS-05_RECEIPT.md). Human playtests completed: 0.
+> Release gates (PASS / FAIL / NOT TESTED per requirement) and validation evidence:
+> [`evidence/fss-06/FSS-06_RECEIPT.md`](evidence/fss-06/FSS-06_RECEIPT.md),
+> [`evidence/fss-05/FSS-05_RECEIPT.md`](evidence/fss-05/FSS-05_RECEIPT.md). Human playtests: one by the owner
+> (FSS-05, verdict: too hard to understand; this pass responds to it). Comprehension of FSS-06 is not yet tested with people.
 
 ## The game
 
@@ -176,7 +185,8 @@ your plan while Halden is set up (about 13 s); nothing is sent until you confirm
    credits home, then pay repairs to close the season.
 4. **Report**: why it turned out that way, one line per tool, from settled numbers.
 
-`/replay.html` steps through a recorded season without waiting (read-only).
+`/replay.html` steps through a recorded season without waiting (read-only). `/practice.html` is the Practice
+Challenge (off-chain simulation, no transactions).
 
 The season is random. For testing only (refused in hosted mode), `WK_SCENARIO=heatwave|mild|lateSurge`
 forces the climate family, `WK_SEASON_SEED=<64 hex>` makes the draw reproducible, and

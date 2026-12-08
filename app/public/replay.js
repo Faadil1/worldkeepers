@@ -22,7 +22,7 @@ function insuranceAt(s) {
 }
 function hedgeAt(s) { // direction from the recorded "You went long/short" lines before this step
   const until = s === 0 ? revealAt(1) : s <= 8 ? revealAt(s + 1) : Infinity;
-  let dir = "none"; for (const e of R.log) { if (e.t >= until) break; const m = /You went (long|short)/.exec(e.text); if (m) dir = m[1]; if (/closed your (perp position|hedge)/.test(e.text)) dir = "none"; }
+  let dir = "none"; for (const e of R.log) { if (e.t >= until) break; const m = /You went (long|short)/.exec(e.text); if (m) dir = m[1]; if (/against rising prices/.test(e.text)) dir = "long"; if (/bet on falling prices/.test(e.text)) dir = "short"; if (/closed your (perp position|hedge|price protection)/.test(e.text)) dir = "none"; }
   return dir;
 }
 function model(s) {

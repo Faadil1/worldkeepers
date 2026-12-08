@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice Challenge · Worldkeepers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="practice">
+<div id="app">
+  <header id="hud">
+    <div class="place"><b>Halden</b><span>Practice Challenge</span></div>
+    <div class="days" id="days"></div>
+    <div class="clock"><span class="offchain-tag">Off-chain simulation</span> <span id="which">nothing is sent · not verified on-chain</span></div>
+    <nav class="menu"><a class="link" href="./">Play a live season</a></nav>
+  </header>
+  <main id="stage"><svg id="city" aria-label="Halden, practice simulation"></svg><div id="pins"></div></main>
+  <section id="sheet" aria-live="polite"></section>
+</div>
+<script src="city.js"></script>
+<script src="practice.js"></script>
+</body>
+</html>

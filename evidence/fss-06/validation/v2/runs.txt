@@ -1,0 +1,7 @@
+owner-like exit=0 leak=0 verify=0 wall=434s record=evidence/fss-06/playtest/run-2026-12-08T08-50-02-893Z.json
+late-phone exit=0 leak=0 verify=0 wall=435s record=evidence/fss-06/playtest/run-2026-12-08T08-57-21-080Z.json
+mild-noins-short exit=0 leak=0 verify=0 wall=393s record=evidence/fss-06/playtest/run-2026-12-08T09-04-40-444Z.json
+margin-loss exit=0 leak=0 verify=0 wall=390s record=evidence/fss-06/playtest/run-2026-12-08T09-11-17-574Z.json
+refund exit=0 leak=0 verify=0 wall=391s record=evidence/fss-06/playtest/run-2026-12-08T09-17-50-710Z.json
+random-default exit=0 leak=0 verify=0 wall=434s record=evidence/fss-06/playtest/run-2026-12-08T09-24-25-769Z.json
+ALLDONE

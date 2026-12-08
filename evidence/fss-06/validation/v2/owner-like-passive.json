@@ -1,0 +1,62 @@
+[
+  {
+    "run": "run-2026-12-08T08-50-02-893Z.json",
+    "scenario": "heatwave",
+    "strategy": {
+      "side": "no",
+      "stake": 23,
+      "hedge": "long",
+      "size": 30,
+      "deposit": 7,
+      "build": 7,
+      "react": false,
+      "trim": 0
+    },
+    "drive": "desktop",
+    "player_actions": [
+      {
+        "t": 17.3,
+        "what": "plan",
+        "failed": 0
+      },
+      {
+        "t": 425.6,
+        "what": "settle",
+        "failed": 0
+      }
+    ],
+    "day_reveals_s": [
+      89.5,
+      130,
+      170.5,
+      208.5,
+      249,
+      289.5,
+      329.8,
+      370
+    ],
+    "wait_from_plan_to_day1_s": 72.2,
+    "longest_wait_after_an_action_s": 72.2,
+    "final_reveal_s": 370,
+    "settlement_available_s": 412,
+    "final_reveal_to_settlement_available_s": 42,
+    "settle_clicked_s": 417.2,
+    "report_s": 425.5,
+    "last_in_season_action_s": 17.3,
+    "wait_from_last_in_season_action_to_settlement_s": 394.7,
+    "gaps": [
+      {
+        "after": "plan",
+        "at_s": 17.3,
+        "next": "day 1 revealed",
+        "wait_s": 72.2
+      },
+      {
+        "after": "settle",
+        "at_s": 425.6,
+        "next": null,
+        "wait_s": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "run": "run-2026-12-08T09-24-25-769Z.json",
+    "scenario": "mild",
+    "strategy": {
+      "side": "yes",
+      "stake": 25,
+      "hedge": "long",
+      "size": 40,
+      "deposit": 15,
+      "build": 3,
+      "react": true,
+      "trim": 0
+    },
+    "drive": "desktop",
+    "player_actions": [
+      {
+        "t": 17.1,
+        "what": "plan",
+        "failed": 0
+      },
+      {
+        "t": 133.4,
+        "what": "build 1",
+        "failed": 0
+      },
+      {
+        "t": 425.8,
+        "what": "settle",
+        "failed": 0
+      }
+    ],
+    "day_reveals_s": [
+      89.7,
+      130.1,
+      170.5,
+      208.5,
+      248.9,
+      289.3,
+      329.7,
+      370.1
+    ],
+    "wait_from_plan_to_day1_s": 72.6,
+    "longest_wait_after_an_action_s": 72.6,
+    "final_reveal_s": 370.1,
+    "settlement_available_s": 414.1,
+    "final_reveal_to_settlement_available_s": 44,
+    "settle_clicked_s": 418.5,
+    "report_s": 425.6,
+    "last_in_season_action_s": 133.4,
+    "wait_from_last_in_season_action_to_settlement_s": 280.7,
+    "gaps": [
+      {
+        "after": "plan",
+        "at_s": 17.1,
+        "next": "day 1 revealed",
+        "wait_s": 72.6
+      },
+      {
+        "after": "build 1",
+        "at_s": 133.4,
+        "next": "day 3 revealed",
+        "wait_s": 37.1
+      },
+      {
+        "after": "settle",
+        "at_s": 425.8,
+        "next": null,
+        "wait_s": null
+      }
+    ]
+  }
+]

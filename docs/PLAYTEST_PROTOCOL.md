@@ -44,6 +44,24 @@ Scoring (facilitator, after the session): for questions 2–4, mark each answer
 - 3: insurance pays on the heat-wave event; the hedge follows prices, heat wave or not.
 - 4: units protect only later days, and insurance closes before day 1.
 
+## FSS-06 comprehension checks (no coaching; write answers verbatim)
+
+Ask at the marked moments. A check passes only if the player says it in their own words, without hints.
+
+| When | Question | Passes if the player says |
+|---|---|---|
+| After the start screen (before any lesson) | "What are you trying to do?" | keep the lights on / avoid blackouts for eight days; repairs are paid from what is kept |
+| After the lessons or the plan screen | "What is the difference between the three tools?" | units prevent blackouts; heat cover pays cash if heat comes (does not prevent); price protection gains when the price rises |
+| Before confirming the plan | "If you confirm this, how much is left for repairs?" | the "kept for repairs" or "treasury after" figure, roughly |
+| After the first blackout card | "What happens to your credits now?" | repairs are owed and paid at the end; the treasury must cover them |
+| After the report | "Why did Halden survive or fail?" | names the decision the report shows as helping or draining the most |
+| After the report | "Was the 'bet on no heat' protection?" (only if it came up) | no; it pays when repairs are low |
+
+Also note: time from opening the page to confirming the plan; whether they opened the lessons; whether they read the
+funding warning; whether they felt waiting, and when.
+
+Automated tests do not establish comprehension. Until these are run, FSS-06 comprehension is NOT TESTED.
+
 ## Recording
 - Save the notes as `evidence/playtests/<date>-<initials>.md`. Use initials only, no other
   personal data. Include the season type named in the report and the final standing.

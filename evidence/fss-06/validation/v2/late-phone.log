@@ -1,0 +1,23 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ● Build 3 grid units 2vUEw…eB91 You built 3 grid units (+0.15 GW), in service from tick 1.
+  ok   ● Heat cover: 20 M4uK4…1rTj The scripted underwriter staked 15.82 on NO against your 20, priced so neither side is favoured under the published odds (heat by day 5: 56 %). 5FvR5…858Q You committed 20 
+  ok   ● Price protection (gains if prices rise): size 40, 15 credits reserved 4b6aQ…J1Er You moved 15 from your treasury into the credits reserved for protection. 29o9j…R83s You opened price protection agai
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 2 | card: Day 3 could need more power than you supply
+build 2 after day 2
+  ok   ● Build 2 units 3di71…wKES You built 2 grid units (+0.1 GW), in service from tick 3.
+build 2 landed
+reduce hedge by 10 after day 4
+  ok   ● Reduce price protection by 10 39CYy…ECHw You reduced your price protection by 10 (size).
+trim hedge landed
+build refused after season: true
+settle
+  ok   ● Close price protection 3R8X6…pHwT You closed your price protection (30 units at the exchange price).
+  ok   ● Return available credits to your city 5tQQx…QrRv Converted 12.301294 of released gains into the credits reserved for protection. 4viVJ…pLsX 26.252953 test tokens returned from the exchange to your t
+  ok   ● Pay repairs (76.34) and close the season 3Axiw…4bRS Season settled: 3 blackout ticks. The repair bill was 76.34, but your treasury could pay only 41.79. Parts of the city stay dark.
+settle landed
+{"scenario":"lateSurge","event":{"outcome":"NO","refunded":false,"noMarket":false,"deadlineDay":5},"treasury":{"available":0,"eventStake":20,"eventSide":"YES","eventState":2,"eventProceeds":0,"perpCollateral":15,"perpProceeds":26.252953,"infraSpent":49.46},"units":5,"repairsWithoutUnits":383.59125,"report":{"blackoutTicks":"3","repairCost":"76338750","repairPaid":"41792953","survived":false,"available":"0"}}
+detached-button retries: 0
+errors: []

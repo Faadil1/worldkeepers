@@ -1,0 +1,20 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ● Build 3 grid units 5WGd6…yfvJ You built 3 grid units (+0.15 GW), in service from tick 1.
+  ok   ● Heat cover: 25 3g29a…qLmB The scripted underwriter staked 19.77 on NO against your 25, priced so neither side is favoured under the published odds (heat by day 5: 56 %). 2U9js…gtnp You committed 25 
+  ok   ● Price protection (gains if prices rise): size 40, 15 credits reserved 4zK9J…M6iB You moved 15 from your treasury into the credits reserved for protection. 5naMq…3Xtw You opened price protection agai
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 3 | card: Day 3 could need more power than you supply
+build 3 after day 2
+  ok   ● Build 3 units WhsPy…Cew7 You built 3 grid units (+0.15 GW), in service from tick 3.
+build 3 landed
+build refused after season: true
+settle
+  ok   ● Close price protection 3hjvt…67Sd You closed your price protection (40 units at the exchange price).
+  ok   ● Return available credits to your city 2b3oF…ALPt Converted 4.766235 of released gains into the credits reserved for protection. 3b8oV…7V2o 19.382937 test tokens returned from the exchange to your tr
+  ok   ● Pay repairs (0.00) and close the season 2gqpL…8Ehi Season settled: your grid served every tick. No repairs were needed.
+settle landed
+{"scenario":"heatwave","event":{"outcome":null,"refunded":true,"noMarket":false,"deadlineDay":5},"treasury":{"available":44.682937,"eventStake":25,"eventSide":"YES","eventState":2,"eventProceeds":25,"perpCollateral":15,"perpProceeds":19.382937,"infraSpent":59.7},"units":6,"repairsWithoutUnits":166.36125,"report":{"blackoutTicks":"0","repairCost":"0","repairPaid":"0","survived":true,"available":"44682937"}}
+detached-button retries: 0
+errors: []

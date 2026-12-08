@@ -21,6 +21,12 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { Season } = require("./season");
+const G = require("./worldgen");
+// The published season model before any day is revealed: identical for every season and every player.
+// `paths`: 2,000 whole-season demand paths drawn from the published model with its public seeds (the same draws the
+// outlook uses), so the browser can estimate total repairs ahead. They are not the sealed season.
+let MODEL = null; const publishedModel = () => (MODEL = MODEL || { model: G.VERSION, outlook: G.outlook([]), heatByDeadlinePrior: +G.priorYes().toFixed(3),
+  paths: G.sample().slice(0, 2000).map(p => p.demand.slice(0, G.DAYS).map(d => Math.round(d * 1000) / 1000)) });
 
 const HOSTED = process.env.WK_HOSTED === "1";
 const PORT = Number(process.env.WK_PLAY_PORT || 5180);
@@ -98,7 +104,7 @@ const ACTIONS = {
 };
 // Errors from the chain are mapped to plain messages in hosted mode; details stay in the server log.
 const SAFE = [[/insufficient|InsufficientCredit|exceeds/i, "Not enough credits for that."], [/window|closed|CommitClosed|too late|SeasonOver|after the last/i, "That is no longer possible at this point of the season."],
-  [/already|AlreadySettled|Exists/i, "That has already been done."], [/position|flat|open/i, "That does not match your hedge's current state."]];
+  [/already|AlreadySettled|Exists/i, "That has already been done."], [/position|flat|open/i, "That does not match your price protection's current state."]];
 function safeError(e) { const m = String((e && e.message) || e); if (!HOSTED) return m.slice(0, 300); for (const [re, t] of SAFE) if (re.test(m)) return t; return "The transaction was refused. Nothing was charged."; }
 function publicView(v) {
   if (!HOSTED) return v;
@@ -171,6 +177,7 @@ async function handler(req, res) {
         if (season.phase === "setup" || season.phase === "failed") return send(200, publicView({ phase: season.phase, log: season.log.slice(-20), error: season.error }));
         return send(200, publicView(await season.view()));
       }
+      if (p === "/api/model" && req.method === "GET") return send(200, publishedModel());
       if (p === "/api/new" && req.method === "POST") {
         if (season && !["reported", "failed"].includes(season.phase)) return send(409, { error: "Your season is still in progress." });
         if (active() >= MAX_SEASONS) return send(503, { error: "Another tester is playing a season right now. Try again in about 8 minutes." });

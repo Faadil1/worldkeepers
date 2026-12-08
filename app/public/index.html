@@ -12,11 +12,13 @@
     <div class="place"><b>Halden</b> <span id="subtitle">a city that buys its own power</span></div>
     <div id="days" class="days" aria-label="The eight days of the season"></div>
     <div id="clock" class="clock" aria-live="polite"></div>
-    <nav class="menu"><button id="logBtn" class="link">City log</button><button id="newBtn" class="link" hidden>New season</button><button id="logout" class="link" hidden>Sign out</button></nav>
+    <nav class="menu"><button id="learnBtn" class="link">How it works</button><button id="logBtn" class="link">City log</button><button id="newBtn" class="link" hidden>New season</button><button id="logout" class="link" hidden>Sign out</button></nav>
   </header>
+  <section id="status" aria-live="polite" hidden></section>
   <main id="stage">
     <svg id="city" role="img" aria-label="Halden, seen from above"></svg>
     <div id="pins"></div>
+    <div id="banner" hidden></div>
   </main>
   <section id="sheet" aria-live="polite"></section>
 </div>
@@ -24,6 +26,7 @@
   <div class="drawer-head"><b>City log</b><span>Every transaction on the local Solana validator, newest first.</span><button id="drawerClose" class="link">Close</button></div>
   <ol id="logList"></ol>
 </aside>
+<div id="learn" hidden role="dialog" aria-label="Three practice lessons"></div>
 <div id="toast" class="toast" hidden></div>
 <script src="city.js"></script>
 <script src="app.js"></script>
