@@ -12,6 +12,27 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // The page's CSP forbids inline style attributes; layout values travel as data-css and are applied via the CSSOM.
 function applyCss(root) { root.querySelectorAll("[data-css]").forEach(e => { for (const d of e.dataset.css.split(";")) { const i = d.indexOf(":"); if (i > 0) e.style.setProperty(d.slice(0, i).trim(), d.slice(i + 1).trim()); } }); }
 
+// ---------------------------------------------------------------- accessibility helpers
+// One polite live region for meaningful changes only (a day revealed, a blackout, an action recorded, settlement).
+// Countdowns are never announced.
+function announce(msg) { const a = $("announce"); if (!a || !msg || announce.last === msg) return; announce.last = msg; a.textContent = ""; setTimeout(() => (a.textContent = msg), 60); }
+// Re-rendering replaces buttons; put keyboard focus back on the equivalent control so a keyboard or switch user
+// never loses their place.
+const FOCUS_KEYS = ["id", "data-d", "data-ins", "data-hedge", "data-hadj", "data-go", "data-tool", "data-retry", "data-dismiss", "data-prot", "data-close", "data-k"];
+function focusKey(el, root) {
+  if (!el || el === document.body || !root.contains(el)) return null;
+  const parts = []; for (const k of FOCUS_KEYS) if (el.hasAttribute(k)) parts.push(`[${k}="${CSS.escape(el.getAttribute(k))}"]`);
+  const st = el.closest(".stepper"), det = el.closest("details[data-k]");
+  const own = el.tagName.toLowerCase() + parts.join("");
+  return st ? `.stepper[data-id="${st.dataset.id}"] ${own}` : det && el.tagName === "SUMMARY" ? `details[data-k="${det.dataset.k}"] > summary` : parts.length ? own : null;
+}
+function keepFocus(root, fn) {
+  const key = focusKey(document.activeElement, root); fn();
+  if (key) { const t = root.querySelector(key); if (t && !t.disabled) t.focus({ preventScroll: true }); else if (t) { const alt = t.closest(".stepper") && t.closest(".stepper").querySelector("button:not(:disabled)"); (alt || root).focus({ preventScroll: true }); } }
+}
+const WIDE = matchMedia("(min-width: 1600px) and (min-height: 800px)"); // the overview column is shown (see style.css)
+const STEP_NAMES = { units: "grid units", insAmt: "heat cover credits", hedgeSize: "price protection size", hedgeLock: "credits reserved for protection", buildN: "units to build", hSize: "size", hLock: "reserved credits to add", lUnits: "grid units", lAmt: "credits of cover", lPrice: "power price" };
+
 // Public rules (also in app/season.js); used only before the server's read model exists (during setup).
 const RULES0 = { threshold: 1.0, baseCapacity: 0.8, unitCapacity: 0.05, unitCostAtIndex1: 10, budget: 100, repairPerGwTick: 250 };
 const SCEN = { heatwave: "an early heat wave", mild: "a mild season", lateSurge: "a late surge" };
@@ -82,6 +103,7 @@ function finishRun() {
   render(); poll();
 }
 function landed(h, sub) {
+  announce(`${h}. ${sub}.`);
   const L = $("landed"); L.dataset.seq = String(++landSeq); L.innerHTML = `<b>✓ ${esc(h)}</b><span>${esc(sub)}</span>`; L.hidden = false;
   L.classList.remove("in"); void L.offsetWidth; L.classList.add("in"); clearTimeout(landed.h); landed.h = setTimeout(() => (L.hidden = true), 6000);
 }
@@ -95,10 +117,13 @@ async function doStep(st) {
 }
 async function retryStep(i) { const st = run.steps[i]; if (st.status === "sending") return; await doStep(st); finishRun(); }
 async function newSeason() {
+  // reset before the request: the plan sheet can appear while the request is still open, and a choice made
+  // in that moment must not be wiped when it returns
+  draft = { units: 0, insSide: null, insAmt: 20, hedgeDir: null, hedgeSize: 30, hedgeLock: 10 };
+  run = null; panel = null; queued = false; planSent = false; dismissed = {}; world = null;
   const { ok, j } = await api("api/new", { method: "POST" }).catch(e => ({ ok: false, j: { error: String(e) } }));
   if (!ok) return toast(j.error || "Could not start a season.");
-  draft = { units: 0, insSide: null, insAmt: 20, hedgeDir: null, hedgeSize: 30, hedgeLock: 10 };
-  run = null; panel = null; queued = false; planSent = false; dismissed = {}; world = null; poll();
+  poll();
 }
 
 // ---------------------------------------------------------------- plan (draft until confirmed)
@@ -259,11 +284,14 @@ function placePins() {
     { id: "mast", label: "Heat cover", sub: { none: "none", draft: "draft", committed: "committed", paid: "paid out", lost: "lost", refunded: "refunded" }[insuranceState()], tool: "insurance" },
     { id: "exchange", label: "Price protection", sub: S && S.perp && S.perp.position_units ? signed(S.perp.pnl) : !planSent && draft.hedgeDir ? "draft" : "none", tool: "hedge" },
   ];
-  $("pins").innerHTML = pins.map(q => { const a = city.anchors[q.id]; pt.x = a.x; pt.y = a.y; const s = pt.matrixTransform(ctm);
-    const x = Math.min(box.width - 56, Math.max(56, s.x - box.left)), y = Math.min(box.height - 8, Math.max(44, s.y - box.top));
-    return `<button class="pin pin-${q.id}" data-tool="${q.tool}" data-css="left:${x}px;top:${y}px"><b>${q.label}</b><span>${esc(q.sub)}</span></button>`; }).join("");
-  applyCss($("pins"));
-  $("pins").querySelectorAll(".pin").forEach(b => b.onclick = () => openTool(b.dataset.tool));
+  const host = $("pins"), html = pins.map(q => `<button class="pin pin-${q.id}" data-tool="${q.tool}"><b>${q.label}</b><span>${esc(q.sub)}</span></button>`).join("");
+  if (host.dataset.html !== html) { // rebuild only when a label changes: a tap must not land on a button replaced mid-press
+    host.innerHTML = html; host.dataset.html = html; host.querySelectorAll(".pin").forEach(b => b.onclick = () => openTool(b.dataset.tool)); }
+  const z = host.offsetWidth ? host.getBoundingClientRect().width / host.offsetWidth : 1; // the panels' zoom on very large screens
+  pins.forEach(q => { const a = city.anchors[q.id], b = host.querySelector(`.pin-${q.id}`); if (!b) return; pt.x = a.x; pt.y = a.y; const s = pt.matrixTransform(ctm);
+    const half = b.offsetWidth / 2 + 8; // keep the whole label inside the map, whatever its width
+    const W = box.width / z, H = box.height / z, x = Math.min(W - half, Math.max(half, (s.x - box.left) / z)), y = Math.min(H - 8, Math.max(44, (s.y - box.top) / z));
+    b.style.setProperty("left", `${x}px`); b.style.setProperty("top", `${y}px`); });
   document.body.dataset.pins = ["none", "unreachable"].includes(p) || box.height < 260 || (box.width < 600 && !$("banner").hidden) ? "off" : "on"; // a map too small for labels shows none; on a phone the banner wins
 }
 function openTool(t) {
@@ -279,8 +307,10 @@ function renderHud() {
     const dl = S && S.event && i === S.event.deadlineDay - 1 ? " deadline" : "";
     if (!sv || sv.demand === null) return `<span class="day sealed${dl}${i === k + 1 && p === "season" ? " next" : ""}" title="Day ${i + 1}: sealed"><em>${i + 1}</em></span>`;
     const top = 1.4, out = sv.shortfall > 0;
-    return `<span class="day${out ? " out" : ""}${dl}" title="Day ${i + 1}: ${fmt(sv.demand)} GW asked, grid ${fmt(sv.capacity)} GW"><i data-css="height:${sv.demand / top * 100}%"></i><s data-css="bottom:${sv.capacity / top * 100}%"></s><em>${i + 1}</em></span>`;
+    return `<span class="day${out ? " out" : ""}${dl}" title="Day ${i + 1}: ${fmt(sv.demand)} GW asked, grid ${fmt(sv.capacity)} GW"><i data-css="height:${sv.demand / top * 100}%"></i><s data-css="bottom:${sv.capacity / top * 100}%"></s><em>${i + 1}${out ? "<b aria-hidden=\"true\">!</b>" : ""}</em></span>`;
   }).join("");
+  const sum = Array.from({ length: n }, (_, i) => { const sv = S && S.city && S.city.service[i]; return !sv || sv.demand === null ? `day ${i + 1} sealed` : `day ${i + 1} ${sv.shortfall > 0 ? "blackout" : "powered"}`; }).join(", ");
+  $("days").setAttribute("role", "img"); $("days").setAttribute("aria-label", `The eight days: ${sum}`);
   applyCss($("days"));
   let c = "", mode = "";
   const t = now();
@@ -297,7 +327,8 @@ function renderHud() {
 
 // ---------------------------------------------------------------- the sheet
 function stepper(id, v, min, max, step = 1, unit = "") {
-  return `<span class="stepper" data-id="${id}" data-min="${min}" data-max="${max}" data-step="${step}"><button data-d="-1" ${v <= min ? "disabled" : ""} aria-label="less">−</button><output>${v}${unit}</output><button data-d="1" ${v >= max ? "disabled" : ""} aria-label="more">+</button></span>`;
+  const n = STEP_NAMES[id] || id;
+  return `<span class="stepper" role="group" aria-label="${n}" data-id="${id}" data-min="${min}" data-max="${max}" data-step="${step}"><button data-d="-1" ${v <= min ? "disabled" : ""} aria-label="Less ${n}">−</button><output aria-label="${n}">${v}${unit}</output><button data-d="1" ${v >= max ? "disabled" : ""} aria-label="More ${n}">+</button></span>`;
 }
 function budgetBar(grid, ins, hedge, total, label, isDraft) {
   const pct = x => `${clamp(x / total * 100, 0, 100)}%`, rest = Math.max(0, total - grid - ins - hedge);
@@ -339,21 +370,22 @@ function sheetPlan() {
   <div class="problem"><small>Your problem</small><b>${peak ? `The hottest likely day could need ${fmt(peak)} GW. You supply ${fmt(cap)} GW.` : `You supply ${fmt(cap)} GW.`}</b>
     <div class="vs"><div><small>Demand</small><span class="b dem" data-css="width:${pc(peak || 1)}%"></span><em>${fmt(peak || 1)} GW</em></div><div><small>Supply</small><span class="b sup" data-css="width:${pc(cap)}%"></span><em>${fmt(cap)} GW</em></div></div>
     <p class="fine">Short days go partly dark and cost repairs, paid at the end from what you kept.</p>
+    <p class="guide" role="note">${!peak ? "" : draft.units === 0 && !planSent ? `<b>Start here:</b> press <b>+</b> on grid units below and watch the supply bar grow toward the demand bar.` : cap + 1e-9 >= peak ? `Supply now covers the hottest likely day. Next: check what is left for emergencies, then confirm.` : `Supply covers ${Math.round(cap / peak * 100)} % of the hottest likely day. More units close the gap; what you keep pays any repairs.`}</p>
     ${det("outlook", "The eight days ahead", outlookStrip() || `<p class="fine">The forecast appears when Halden is ready.</p>`)}</div>
-  <div class="row" data-row="build"><div class="row-head"><b><small>Prevention</small> Grid units</b> ${stepper("units", draft.units, 0, Math.max(draft.units, maxUnits))}</div>
+  <div class="row" data-row="build"><div class="row-head"><b><small><span class="num">1</span> Prevention</small> Grid units</b> ${stepper("units", draft.units, 0, Math.max(draft.units, maxUnits))}</div>
     <div class="quad q3"><div><small>Does</small><p>${draft.units ? `+${fmt(draft.units * r.unitCapacity)} GW, every day` : "More supply, every day"}</p></div><div><small>Costs</small><p>${fmt(draft.units * r.unitCostAtIndex1)}${draft.units ? "" : ` (${fmt(r.unitCostAtIndex1)} each)`}</p></div><div><small>If it goes wrong</small><p>Spent even if no day needs it</p></div></div>
     ${det("u", "Details", `<p class="fine">${fmt(r.unitCostAtIndex1)} credits per unit now; later 10 × that day's power price. Each unit adds ${fmt(r.unitCapacity)} GW from day 1. Supply ${fmt(r.baseCapacity)} → ${fmt(cap)} GW.</p>`)}</div>
-  <div class="row" data-row="insurance"><div class="row-head"><b><small>Event protection</small> Heat cover</b>
+  <div class="row" data-row="insurance"><div class="row-head"><b><small><span class="num">2</span> Event protection · optional</small> Heat cover</b>
       <span class="seg"><button data-ins="" class="${!draft.insSide ? "on" : ""}">None</button><button data-ins="yes" class="${draft.insSide === "yes" ? "on" : ""}">Cover me if heat comes</button><button data-ins="no" class="${draft.insSide === "no" ? "on" : ""}">Bet on no heat</button></span></div>
     ${draft.insSide ? `<div class="row-head sub"><span>Credits</span>${stepper("insAmt", draft.insAmt, 1, Math.max(draft.insAmt, Math.min(100, draft.insAmt + left)), 1)}</div>${insC}` : `<p class="fine">Cash toward repairs if a day 1–5 crosses the heat line. It does not stop a blackout.</p>`}
     ${draft.insSide === "no" ? `<p class="note"><b>A bet, not protection:</b> it loses exactly when heat brings repairs.</p>` : ""}
     ${det("i", "Details", `<p class="fine">Published chance of heat by day 5: <b>${Math.round(pYes() * 100)} %</b>. ${draft.insSide ? `If it pays: about ${fmt(insWin(draft.insSide, draft.insAmt))} back for ${fmt(draft.insAmt)} (your stake included). ` : ""}The other side is a scripted underwriter priced so neither side is favoured on average. Settles after day 8. ${commitLeft !== null ? `Closes in ${mmss(commitLeft)}.` : "Closes 10 s before day 1."}</p>`)}</div>
-  <div class="row" data-row="hedge"><div class="row-head"><b><small>Price protection</small> Power price</b>
+  <div class="row" data-row="hedge"><div class="row-head"><b><small><span class="num">3</span> Price protection · optional</small> Power price</b>
       <span class="seg"><button data-hedge="" class="${!draft.hedgeDir ? "on" : ""}">None</button><button data-hedge="long" class="${draft.hedgeDir === "long" ? "on" : ""}">Protect against rising prices</button><button data-hedge="short" class="${draft.hedgeDir === "short" ? "on" : ""}">Bet on falling prices</button></span></div>
     ${draft.hedgeDir ? `<div class="row-head sub"><span>Credits reserved for protection</span>${stepper("hedgeLock", draft.hedgeLock, 2, Math.max(draft.hedgeLock, Math.min(100, draft.hedgeLock + left)), 1)}</div>${hedC}<p class="fine">Most you can lose: the ${fmt(draft.hedgeLock)} reserved.</p>` : `<p class="fine">Rising prices make new units and repairs dearer; this gains when they rise.</p>`}
     ${draft.hedgeDir === "short" ? `<p class="note"><b>A bet, not protection:</b> it loses when prices rise and repairs get dearer.</p>` : ""}
     ${det("h", "Details: size, margin, rules", `${draft.hedgeDir ? `<div class="row-head sub"><span>Size</span>${stepper("hedgeSize", draft.hedgeSize, 5, Math.max(5, Math.min(200, maxExposure(draft.hedgeLock))), 5)}</div><p class="fine">${hedgeWords(draft.hedgeSize, draft.hedgeLock)}</p>` : ""}<p class="fine">Open it now; once day 1 is revealed you can only reduce or close it (a rule of this game, not of the exchange).</p>`)}</div>
-  <h3>Your plan</h3>
+  <h3><span class="num">4</span> Your plan</h3>
   ${budgetBar(draft.units * r.unitCostAtIndex1, draft.insSide ? draft.insAmt : 0, draft.hedgeDir ? draft.hedgeLock : 0, r.budget, "Kept for repairs", true)}
   ${impact({ benefit: `Supply ${fmt(cap)} GW from day 1${draft.insSide ? `; ${draft.insSide === "yes" ? "heat cover" : "bet on no heat"} ${fmt(draft.insAmt)}` : ""}${draft.hedgeDir ? `; ${up ? "price protection" : "bet on falling prices"}` : ""}.`, cost: `${fmt(planCost())} of ${fmt(r.budget, 0)} credits`, risk: draft.insSide || draft.hedgeDir ? "Credits in protection come back only with its result." : "Days above your supply cost repairs.", problem: problemText(r.baseCapacity), starts: "Units serve from day 1; heat cover settles after day 8; price protection runs until you close it.", after: left, capAfter: cap })}
   <div class="confirm"><button id="confirm" class="primary" ${queued || left < -0.001 ? "disabled" : ""}>${btn}</button>
@@ -450,7 +482,7 @@ function sheetSeason() {
     head = `<h2>${k < 0 ? "Day 1 is coming" : `Day ${k + 1}: ${sv.shortfall > 0 ? "part of Halden went dark" : "every home powered"}`}</h2>${k >= 0 ? `<p class="fine">Demand ${fmt(sv.demand)} GW · supply ${fmt(sv.capacity)} GW</p>` : ""}
       <p class="lead">${S.city.seasonOver ? "All eight days are in." : `Nothing needs you. Day ${k + 2} in ${mmss(S.start + (k + 1) * S.tickSecs - t)}.`}</p>`;
   }
-  return head + (p === "season" && !card && !S.city.seasonOver ? outlookStrip() : "") + tools();
+  return head + (p === "season" && !card && !S.city.seasonOver && !WIDE.matches ? outlookStrip() : "") + tools(); // wide screens show it in the overview column
 }
 function sheetSettle() {
   const p = phase(), t = S.treasury, ev = S.event, pp = S.perp || {};
@@ -536,15 +568,19 @@ function renderSheet() {
   if (sh.dataset.html === html) return;
   // When only text changed (a countdown, a figure), patch the text in place: replacing the buttons every second
   // would drop a tap that starts on the old button and ends on the new one.
-  const skel = h => h.replace(/>[^<]*</g, "><");
+  const skel = h => h.replace(/>[^<]*</g, "><").replace(/ (data-css|aria-label|title)="[^"]*"/g, ' $1=""');
   if (sh.dataset.skel === skel(html) && patchText(sh, html)) { sh.dataset.html = html; return; }
-  sh.innerHTML = html; sh.dataset.html = html; sh.dataset.skel = skel(html); wire(sh);
+  keepFocus(sh, () => { sh.innerHTML = html; sh.dataset.html = html; sh.dataset.skel = skel(html); wire(sh); });
 }
 function textNodes(root) { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) a.push(w.currentNode); return a; }
 function patchText(root, html) {
   const t = document.createElement("template"); t.innerHTML = html;
   const now = textNodes(root), next = textNodes(t.content); if (now.length !== next.length) return false;
-  now.forEach((n, i) => { if (n.nodeValue !== next[i].nodeValue) n.nodeValue = next[i].nodeValue; }); return true;
+  now.forEach((n, i) => { if (n.nodeValue !== next[i].nodeValue) n.nodeValue = next[i].nodeValue; });
+  // bars and labels that move with the clock: update their attributes in place, keep the buttons
+  const a = root.querySelectorAll("*"), b = t.content.querySelectorAll("*");
+  if (a.length === b.length) a.forEach((e, i) => { for (const k of ["data-css", "aria-label", "title"]) { const v = b[i].getAttribute(k); if (v !== null && v !== e.getAttribute(k)) { e.setAttribute(k, v); if (k === "data-css") { e.removeAttribute("style"); applyCss(e.parentElement); } } } });
+  return true;
 }
 function wire(root) {
   applyCss(root);
@@ -552,7 +588,7 @@ function wire(root) {
     const s = b.parentElement, id = s.dataset.id, d = Number(b.dataset.d) * Number(s.dataset.step), min = Number(s.dataset.min), max = Number(s.dataset.max);
     const set = { units: v => draft.units = v, insAmt: v => draft.insAmt = v, hedgeSize: v => draft.hedgeSize = v, hedgeLock: v => draft.hedgeLock = v, buildN: v => buildN = v, hSize: v => hedgeAdj.size = v, hLock: v => hedgeAdj.lock = v };
     const get = { units: draft.units, insAmt: draft.insAmt, hedgeSize: draft.hedgeSize, hedgeLock: draft.hedgeLock, buildN, hSize: hedgeAdj.size, hLock: hedgeAdj.lock };
-    set[id](clamp(get[id] + d, min, max));
+    set[id](clamp(get[id] + d, min, max)); announce(`${STEP_NAMES[id] || id}: ${clamp(get[id] + d, min, max)}`);
     if (draft.hedgeSize > maxExposure(draft.hedgeLock)) draft.hedgeSize = Math.max(5, maxExposure(draft.hedgeLock));
     render();
   });
@@ -561,6 +597,7 @@ function wire(root) {
   root.querySelectorAll("[data-hadj]").forEach(b => b.onclick = () => { hedgeAdj.dir = b.dataset.hadj; render(); });
   root.querySelectorAll("[data-tool]").forEach(b => b.onclick = () => { panel = panel === b.dataset.tool ? null : b.dataset.tool; render(); });
   root.querySelectorAll("[data-dismiss]").forEach(b => b.onclick = () => { dismissed[b.dataset.dismiss] = true; remember(); render(); });
+  root.querySelectorAll(".seg button, .tools button").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("on"))));
   root.querySelectorAll("details[data-k]").forEach(d => d.ontoggle = () => { if (d.open) openDet.add(d.dataset.k); else openDet.delete(d.dataset.k); });
   root.querySelectorAll("[data-go], #confirm, #settleGo").forEach(b => b.addEventListener("click", () => { b.disabled = true; }));
   root.querySelectorAll("[data-retry]").forEach(b => b.onclick = () => retryStep(Number(b.dataset.retry)));
@@ -583,11 +620,39 @@ function renderLog() {
   if ($("drawer").hidden || !S || !S.log) return;
   $("logList").innerHTML = [...S.log].reverse().map(e => `<li class="${esc(e.kind)}"><span>${new Date(e.t).toLocaleTimeString()}</span> ${esc(e.text)}${e.sig ? ` <code title="${esc(e.sig)}">${short(e.sig)}</code>` : ""}</li>`).join("");
 }
+// Meaningful state changes, spoken once: a revealed day, settlement opening, the season's end.
+function announceEvents() {
+  if (!S) return; const p = phase(), k = lastDay(), key = `${p}:${k}`; if (announceEvents.key === key) return; const first = announceEvents.key === undefined; announceEvents.key = key; if (first) return;
+  if (["season", "awaiting-resolution"].includes(p) && k >= 0 && S.city) { const sv = S.city.service[k];
+    announce(sv.shortfall > 0 ? `Day ${k + 1}: blackout. ${Math.round((1 - servedShare(k)) * 100)} percent of the power needed went unserved. Repairs owed ${fmt(S.city.repairSoFar)}.` : `Day ${k + 1}: every home powered.${S.city.repairSoFar > 0 ? ` Repairs owed ${fmt(S.city.repairSoFar)}.` : ""}`); }
+  else if (p === "pre-season" && planSent) announce("Plan recorded. Day 1 is coming.");
+  else if (p === "settlement") announce("All days are in. Close the season to pay repairs.");
+  else if (p === "reported" && S.report) { const unpaid = (Number(S.report.repairCost) - Number(S.report.repairPaid)) / 1e6; announce(unpaid > 0.005 ? `Season settled. Halden ran out of money: ${fmt(unpaid)} of repairs unpaid.` : "Season settled. Halden made it: every repair paid."); }
+}
+// The map in words: the same real state the picture shows (supply, demand, served share, units, protection, repairs).
+function cityWords() {
+  const r = R(); if (!S || !S.city) return `Halden, before the season. Planned supply ${fmt(r.baseCapacity + draft.units * r.unitCapacity)} gigawatts.`;
+  const k = lastDay(), sv = k >= 0 ? S.city.service[k] : null, ins = insuranceState(), h = hedgeState().dir;
+  return [`Supply ${fmt(S.city.capacity)} gigawatts from ${S.city.units} grid unit${S.city.units === 1 ? "" : "s"} plus the base grid.`,
+    sv ? (sv.shortfall > 0 ? `Day ${k + 1}: demand ${fmt(sv.demand)}, ${Math.round(servedShare(k) * 100)} percent of homes powered, the rest dark.` : `Day ${k + 1}: demand ${fmt(sv.demand)}, every home powered.`) : "No day revealed yet.",
+    `Heat cover: ${ins}.`, `Price protection: ${h === "none" ? "none" : h === "long" ? "against rising prices" : "a bet on falling prices"}.`,
+    `Repairs owed: ${fmt(S.city.repairSoFar || 0)}.`].join(" ");
+}
+// Wide screens: the extra width carries the season overview (the map in words, the days ahead, the latest events).
+function renderRail() {
+  const el = $("rail"); if (!el) return; const show = !!(S && S.city) && !["none", "unreachable"].includes(phase()); el.hidden = !show; if (!show) return;
+  const log = (S.log || []).slice(-5).reverse().map(e => `<li>${esc(e.text)}</li>`).join("");
+  const html = `<h2>Season overview</h2><section><h3>The city now</h3><p>${esc(cityWords())}</p></section>
+  ${S.outlook && !["reported"].includes(phase()) ? `<section><h3>The days ahead</h3>${outlookStrip()}</section>` : ""}
+  <section><h3>Latest on the chain</h3><ol class="rail-log">${log}</ol><button class="link" id="railLog">Open the full city log</button></section>`;
+  if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; applyCss(el); const b = el.querySelector("#railLog"); if (b) b.onclick = () => openDrawer(b); }
+}
 function render() {
   document.body.dataset.phase = phase();
+  $("citytext").textContent = cityWords(); announceEvents();
   document.body.classList.toggle("offline", offline);
   city.draw(cityModel());
-  renderHud(); renderStatus(); renderBanner(); renderSheet(); placePins(); renderLog();
+  renderHud(); renderStatus(); renderBanner(); renderSheet(); placePins(); renderLog(); renderRail(); syncToggle();
 }
 
 // ---------------------------------------------------------------- three practice lessons (off-chain, untimed)
@@ -634,32 +699,45 @@ const Learn = (() => {
   function pYesModel() { return MODEL ? MODEL.heatByDeadlinePrior : pYes(); }
   function render() {
     const e = el();
+    const key = focusKey(document.activeElement, e);
     e.innerHTML = `<div class="learn-city"><svg id="learnCity" role="img" aria-label="Halden, practice view"></svg><span class="offchain">Practice · calculated in your browser · off-chain, nothing is sent</span></div><div class="learn-text"></div>`;
     cityL = City.mount($("learnCity"));
     e.querySelector(".learn-text").innerHTML = `${body()}<div class="confirm">${step > 0 ? `<button id="lBack">Back</button>` : ""}${step < 2 ? `<button class="primary" id="lNext">Next</button>` : `<button class="primary" id="lStart">${["none", "reported", "failed", "unreachable"].includes(phase()) ? "Start the live season" : "Back to the season"}</button>`}<button class="link" id="lSkip">${step < 2 ? "Skip" : "Close"}</button></div>
     <p class="dots">${[0, 1, 2].map(i => `<i class="${i === step ? "on" : ""}"></i>`).join("")}</p>`;
     applyCss(e);
+    if (key) { const t = e.querySelector(key); if (t && !t.disabled) t.focus({ preventScroll: true }); else if (key.includes("lNext") || key.includes("lBack")) { const h = e.querySelector("h2"); h.tabIndex = -1; h.focus(); } }
     e.querySelectorAll(".stepper button").forEach(b => b.onclick = () => {
       const st = b.parentElement, d = Number(b.dataset.d) * Number(st.dataset.step), min = Number(st.dataset.min), max = Number(st.dataset.max);
       if (st.dataset.id === "lUnits") units = clamp(units + d, min, max);
       if (st.dataset.id === "lAmt") amt = clamp(amt + d, min, max);
       if (st.dataset.id === "lPrice") price = Math.round(clamp(price + d, min, max) * 100) / 100;
-      render();
+      render(); const res = e.querySelector(".impact dd b"); announce(`${STEP_NAMES[st.dataset.id]}: ${st.dataset.id === "lUnits" ? units : st.dataset.id === "lAmt" ? amt : price.toFixed(2)}${res ? `. ${e.querySelector(".impact dt").textContent}: ${res.textContent}` : ""}`);
     });
     const on = (id, f) => { const x = e.querySelector("#" + id); if (x) x.onclick = f; };
     on("lNext", () => { step++; render(); }); on("lBack", () => { step--; render(); });
     on("lSkip", close); on("lStart", () => { close(); if (phase() === "none" || ["reported", "failed"].includes(phase())) newSeason(); });
   }
-  function open() { step = 0; el().hidden = false; render(); }
-  function close() { el().hidden = true; el().innerHTML = ""; }
+  function open() { opener = document.activeElement; step = 0; el().hidden = false; $("app").inert = true; render(); const h = el().querySelector("h2"); if (h) { h.tabIndex = -1; h.focus(); } }
+  function close() { if (el().hidden) return; el().hidden = true; el().innerHTML = ""; $("app").inert = false; if (opener && document.contains(opener)) opener.focus(); else $("sheet").focus(); }
+  let opener = null;
   return { open, close };
 })();
 
-$("logBtn").onclick = () => { $("drawer").hidden = !$("drawer").hidden; renderLog(); };
-$("drawerClose").onclick = () => { $("drawer").hidden = true; };
+function openDrawer(from) { $("drawer").hidden = false; openDrawer.from = from || $("logBtn"); renderLog(); $("drawerClose").focus(); }
+function closeDrawer() { $("drawer").hidden = true; if (openDrawer.from) openDrawer.from.focus(); }
+$("logBtn").onclick = () => ($("drawer").hidden ? openDrawer($("logBtn")) : closeDrawer());
+$("drawerClose").onclick = closeDrawer;
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!$("learn").hidden) { Learn.close(); e.preventDefault(); } else if (!$("drawer").hidden) { closeDrawer(); e.preventDefault(); }
+});
+// Phones: the decision sheet can take the whole screen (the city stays one tap away).
+$("sheetToggle").onclick = () => { const on = !document.body.classList.contains("sheet-full"); document.body.classList.toggle("sheet-full", on);
+  $("sheetToggle").setAttribute("aria-expanded", String(on)); $("sheetToggle").textContent = on ? "Show the city" : "More room for decisions"; placePins(); };
+function syncToggle() { $("sheetToggle").hidden = !(innerWidth < 600 && S && !["none", "unreachable"].includes(phase())); if ($("sheetToggle").hidden) document.body.classList.remove("sheet-full"); }
 $("newBtn").onclick = newSeason;
 fetch("healthz").then(r => r.json()).then(h => { if (h.mode === "hosted") { $("logout").hidden = false; $("logout").onclick = async () => { await fetch("logout", { method: "POST", headers: { "x-wk": "1" } }); location.href = "login"; }; } }).catch(() => {});
-addEventListener("resize", () => placePins());
+addEventListener("resize", () => { placePins(); syncToggle(); });
 api("api/model").then(({ ok, j }) => { if (ok) { MODEL = j; render(); } }).catch(() => {});
 $("learnBtn").onclick = () => Learn.open();
-poll(); setInterval(poll, 1500); setInterval(() => { tickActive(); renderHud(); renderStatus(); renderBanner(); if (!document.activeElement || document.activeElement === document.body) renderSheet(); placePins(); }, 1000);
+poll(); setInterval(poll, 1500); setInterval(() => { tickActive(); renderHud(); renderStatus(); renderBanner(); renderSheet(); placePins(); renderRail(); }, 1000);

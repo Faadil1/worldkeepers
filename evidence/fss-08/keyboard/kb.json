@@ -1,0 +1,182 @@
+[
+ {
+  "name": "first Tab reaches the skip link",
+  "pass": true,
+  "info": "Skip to decisions"
+ },
+ {
+  "name": "lesson button (#learnBtn) reachable by Tab",
+  "pass": true,
+  "info": "1 presses"
+ },
+ {
+  "name": "dialog takes focus",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "lesson stepper operable, focus kept",
+  "pass": true,
+  "info": "4"
+ },
+ {
+  "name": "Tab stays inside the dialog (app is inert)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "Escape closes the dialog and returns focus",
+  "pass": true,
+  "info": "learnBtn"
+ },
+ {
+  "name": "Live World started by keyboard",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "plan: 4 units by keyboard, focus kept on the button",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "heat cover chosen with Space, state exposed",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "focus kept after the choice",
+  "pass": true,
+  "info": "Cover me if heat comes"
+ },
+ {
+  "name": "details open by keyboard",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "resize 320x568: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 390x844: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 844x390: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 430x932: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 768x1024: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 1024x768: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 1366x768: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 683x384: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 1920x1080: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 2560x1440: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 3440x1440: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "resize 390x844: draft kept, no horizontal overflow",
+  "pass": true,
+  "info": "{\"units\":\"4\",\"ox\":false,\"confirm\":true}"
+ },
+ {
+  "name": "plan confirmed by keyboard and recorded",
+  "pass": true,
+  "info": "✓ Your plan: recorded 3 transactions on the local chain · City log"
+ },
+ {
+  "name": "the recording was announced",
+  "pass": true,
+  "info": "Your plan: recorded. 3 transactions on the local chain · City log."
+ },
+ {
+  "name": "a revealed day was announced",
+  "pass": true,
+  "info": "Day 1: every home powered."
+ },
+ {
+  "name": "season survives resize to 844x390",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "season survives resize to 390x844",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "season survives resize to 1920x1080",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "season survives resize to 768x1024",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "countdowns are not announced (20 s window)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "name": "settle reached and pressed by keyboard",
+  "pass": true,
+  "info": "1 presses"
+ },
+ {
+  "name": "report reached; outcome announced",
+  "pass": true,
+  "info": "Season settled. Halden ran out of money: 95.37 of repairs unpaid."
+ },
+ {
+  "name": "next action reachable by keyboard from the report",
+  "pass": true,
+  "info": "1 presses"
+ },
+ {
+  "name": "practice played to its result by keyboard",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "name": "no console errors",
+  "pass": true,
+  "info": "[]"
+ }
+]

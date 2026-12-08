@@ -2,20 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Practice Challenge · Worldkeepers</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="practice">
+<a class="skip" href="#sheet">Skip to decisions</a>
 <div id="app">
   <header id="hud">
     <div class="place"><b>Halden</b><span>Practice Challenge</span></div>
     <div class="days" id="days"></div>
     <div class="clock"><span class="offchain-tag">Off-chain simulation</span> <span id="which">nothing is sent · not verified on-chain</span></div>
-    <nav class="menu"><a class="link" href="./">Play a live season</a></nav>
+    <nav class="menu" aria-label="Game menu"><a class="link" href="./">Play a live season</a></nav>
   </header>
-  <main id="stage"><svg id="city" aria-label="Halden, practice simulation"></svg><div id="pins"></div></main>
-  <section id="sheet" aria-live="polite"></section>
+  <main id="stage" aria-label="The city"><svg id="city" role="img" aria-label="Halden, practice simulation" aria-describedby="citytext"></svg><p id="citytext" class="sr-only"></p><div id="pins"></div></main>
+  <section id="sheet" tabindex="-1" aria-label="Decisions"></section>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 </div>
 <script src="city.js"></script>
 <script src="practice.js"></script>

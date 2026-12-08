@@ -7,28 +7,33 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#sheet">Skip to decisions</a>
 <div id="app">
   <header id="hud">
     <div class="place"><b>Halden</b> <span id="subtitle">a city that buys its own power</span></div>
     <div id="days" class="days" aria-label="The eight days of the season"></div>
-    <div id="clock" class="clock" aria-live="polite"></div>
-    <nav class="menu"><button id="learnBtn" class="link">How it works</button><button id="logBtn" class="link">City log</button><button id="newBtn" class="link" hidden>New season</button><button id="logout" class="link" hidden>Sign out</button></nav>
+    <div id="clock" class="clock"></div>
+    <nav class="menu" aria-label="Game menu"><button id="learnBtn" class="link">How it works</button><button id="logBtn" class="link">City log</button><button id="newBtn" class="link" hidden>New season</button><button id="logout" class="link" hidden>Sign out</button></nav>
   </header>
-  <section id="status" aria-live="polite" hidden></section>
-  <main id="stage">
-    <svg id="city" role="img" aria-label="Halden, seen from above"></svg>
+  <section id="status" aria-label="City status" hidden></section>
+  <main id="stage" aria-label="The city">
+    <svg id="city" role="img" aria-label="Halden, seen from above" aria-describedby="citytext"></svg>
+    <p id="citytext" class="sr-only"></p>
     <div id="pins"></div>
     <div id="banner" hidden></div>
     <div id="landed" hidden aria-live="polite"></div>
   </main>
-  <section id="sheet" aria-live="polite"></section>
+  <section id="sheet" tabindex="-1" aria-label="Decisions"></section>
+  <aside id="rail" aria-label="Season overview" hidden></aside>
+  <button id="sheetToggle" class="sheet-toggle" aria-controls="sheet" aria-expanded="false" hidden>More room for decisions</button>
 </div>
-<aside id="drawer" hidden>
+<aside id="drawer" role="dialog" aria-label="City log" hidden>
   <div class="drawer-head"><b>City log</b><span>Every transaction on the local Solana validator, newest first.</span><button id="drawerClose" class="link">Close</button></div>
   <ol id="logList"></ol>
 </aside>
-<div id="learn" hidden role="dialog" aria-label="Three practice lessons"></div>
-<div id="toast" class="toast" hidden></div>
+<div id="learn" hidden role="dialog" aria-modal="true" aria-label="Three practice lessons"></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 <script src="city.js"></script>
 <script src="app.js"></script>
 </body>

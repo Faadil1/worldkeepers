@@ -1,0 +1,806 @@
+[
+ {
+  "view": "320x568",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 292x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 2,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 106x27"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 362x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 2,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 106x27"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 402x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 106x27"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 736x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 410x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 496x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 590x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "1-start",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "2-lesson",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [],
+  "smallCount": 0,
+  "smallInline": 0,
+  "primary": {
+   "text": "Next",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "3-practice",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "Play a live season 114x28"
+  ],
+  "smallCount": 1,
+  "smallInline": 0,
+  "primary": {
+   "text": "Lock in the plan · see days 1–2",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ }
+]

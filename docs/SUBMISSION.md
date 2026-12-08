@@ -267,7 +267,7 @@ are used unmodified, under their own licenses; see `THIRD_PARTY_NOTICES.md`.
 | Three screenshots | done (listed above) |
 | Architecture, evidence, limitations, vision | done |
 | Source license | **pending co-owner approval**: see [`LICENSE_PROPOSAL.md`](LICENSE_PROPOSAL.md) |
-| Human playtests | **2, both by the owner: FSS-05 (too hard for a first-time player) and FSS-06 (clearer, still read like a financial simulator). FSS-07 responds.** No external tester yet. Protocol ready in [`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md) |
+| Human playtests | **2, both by the owner: FSS-05 (too hard for a first-time player) and FSS-06 (clearer, still read like a financial simulator). FSS-07 responds; FSS-08 adds the responsive and accessibility pass (automated and keyboard checks only, no screen-reader user).** No external tester yet. Protocol ready in [`PLAYTEST_PROTOCOL.md`](PLAYTEST_PROTOCOL.md) |
 | Merge PR #1 to `main` | **pending owner approval** |
 | Voice-over script | done: synchronized table in [`DEMO_STORYBOARD.md`](DEMO_STORYBOARD.md) |
 | Team and contributor names | **owner action** (placeholders above) |

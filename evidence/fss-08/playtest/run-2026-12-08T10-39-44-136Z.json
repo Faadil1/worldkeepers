@@ -1,0 +1,2769 @@
+{
+  "name": "fss-05/playtest",
+  "started": "2026-12-08T10:39:44.136Z",
+  "finished": "2026-12-08T10:46:48.744Z",
+  "genesis": "6n87d6BQe7beywQg7NJBuzm4AUooJhL6e2PcNhJR4yiJ",
+  "scenario": "heatwave",
+  "generator": "wk-seasons-v1",
+  "world": "4piuxxBbSosCSLbyiFqEeCyCzwx56sVMxjk3bPyv2mtW",
+  "commitment": {
+    "leafDomain": "WK-LEAF-v1",
+    "nodeDomain": "WK-NODE-v1",
+    "merkleRoot": "8a85477af91e3acaad86b64f5675fb3d4564a0c6e7fd8450f012cf120e015c19",
+    "ticks": [
+      {
+        "tick": 0,
+        "demand": 570000,
+        "indexE6": 1000000,
+        "salt": "ec2fa88be8d46ba6c84514b81032d65be56c3c9b64e0c2cfe7d38f810eb310e5",
+        "revealSig": "4hUy4qPNQFxGkHFvmSAWD3sV4aKQUsojHcTVnFRTu34tSxGM3ceXeq5pSj2NviFybPXeWC3dqkoC1rJocEnd7EAZ"
+      },
+      {
+        "tick": 1,
+        "demand": 685000,
+        "indexE6": 993500,
+        "salt": "2601931f6c61cb58302629c8d660c48dc85aaccf66955ba303a60df10c1587c0",
+        "revealSig": "3krUjq1LaaQvRfeyLbyM5aKWLRhurP9pEGGEt9XoyAJWCFBUo8nQV9UHh44juSFc1fZwpT2R6iyQKUNiFQBiTMGz"
+      },
+      {
+        "tick": 2,
+        "demand": 1015000,
+        "indexE6": 1064000,
+        "salt": "739d3bd1a07fe0739311ae4ea004fecc786088d1e54bbc0edc2c604fe11a09d4",
+        "revealSig": "4PZkTs6YgeUyCFQVVT25NWnzSqkHxbfvJiiWY8REFVd2myEtLk7m1boWyfUUXYfmua17DEQca3gBJMmJfQfaHJGf"
+      },
+      {
+        "tick": 3,
+        "demand": 1340000,
+        "indexE6": 1282000,
+        "salt": "ca8fd8cf87dc8504ac96fcb94036fadea1495ab64c8bc8838129e758bb08beba",
+        "revealSig": "5dNsfUxK48VCF95qM8U4HL4kf9mx4Y5tiN8U6U4JysuATxzzWPos1M8gGyMRCt4N4vVynumagFuKwYwV9x7aF77G"
+      },
+      {
+        "tick": 4,
+        "demand": 1230000,
+        "indexE6": 1435000,
+        "salt": "3a7ca92913d9b596703779cf36f8913bb7cfeeae4cab54423fff242c73db7064",
+        "revealSig": "3ydxomCt5HpPnwfXcmPNYKcxq7YXvzQyURTbUPV1xe2StYEZrJCwC24wh1dHnHYFhKphkk7PzojJvfxKp34FgRbN"
+      },
+      {
+        "tick": 5,
+        "demand": 1080000,
+        "indexE6": 1513500,
+        "salt": "77f80a1ea75cb21c0e671d7a46ef7b43675df4235741e74f7fb3bcd82a522df6",
+        "revealSig": "5xxGvaeJC4iuAMpMow4NjHu231UNULV99aArYSeiSBQ19h1QmENBb3sAy9R62rYVTE8PyraVeZcDtKJVDzahRMmg"
+      },
+      {
+        "tick": 6,
+        "demand": 955000,
+        "indexE6": 1534000,
+        "salt": "980e09028181632a680c11862b9f9bd1dbe47389b9e3a228e0a75cc343c08581",
+        "revealSig": "1Nji8eLe5ufBE9YSSnuuTULAGEWZn6aY8Cu4s4uG1wtJr7whHCPYKBFn8WCZx4K9GAw4tE1m2o3Lnrg4dY2FGbS"
+      },
+      {
+        "tick": 7,
+        "demand": 800000,
+        "indexE6": 1519500,
+        "salt": "eae1f068811c0a53372982a3ca9db2f15a14d615229d2f8a85066a62e8a6f8e1",
+        "revealSig": "Lv9fP6nx1wEavMK1K6b75ci6nNMT2DUsFaw6E9JLTpAY3V6379TBmVgkuypZwRBrkoA7wCJJ2dp8Dcz1cvg5V65"
+      }
+    ]
+  },
+  "city": {
+    "session": "3q1zvrvECcsrHfoB7Sx6wzg6iT4yJtusbNLAbjkhxBNE",
+    "peakDemand": "1340000",
+    "capacity": "1000000",
+    "lightsOn": false,
+    "unservedDemand": "665000",
+    "available": "0",
+    "vaultBalance": "0",
+    "unaccountedExternal": "0",
+    "liabilityCovered": true,
+    "seasonComplete": true,
+    "indexE6": "1519500",
+    "unitCost": "15195000",
+    "eventProceeds": "35816618",
+    "perpCollateral": "0",
+    "perpProceeds": "0",
+    "infraUnits": "4",
+    "blackoutTicks": "4",
+    "worstShortfall": "340000",
+    "repairCost": "225742500",
+    "citySettled": true,
+    "repairPaid": "75816618",
+    "sig": "8TCYTAacEa91Sj8eNhEaktaoeWq8ty2oHNX71HmETmVQdJLGrSdRpChWFhncMjirmxrnaDbCAJGBZvW9vf7f5KS",
+    "settleSig": "2pvS3tpiuPpFxuwQKxKS2WwPexeyXrcv6zhfskYXZGgv97qjxc8gWw7NazyFxHvrZ9zypyxhkirH8y83cEqWmj46",
+    "survived": false
+  },
+  "flows": {
+    "event_delta": "35816618",
+    "perp_delta": "0"
+  },
+  "log": [
+    {
+      "t": 1796726386940,
+      "kind": "info",
+      "text": "Local identities created (scripted author, operator, market maker and keeper; your disposable player key).",
+      "sig": null
+    },
+    {
+      "t": 1796726394469,
+      "kind": "world",
+      "text": "World created. The season's 8 ticks are committed under Merkle root 8a85477af91e3aca…",
+      "sig": null
+    },
+    {
+      "t": 1796726396282,
+      "kind": "perp",
+      "text": "Price-protection market bound to the world: only the world moves its price; the human oracle and admin roles are burned.",
+      "sig": "SE2SEAWcsvvRuBvEq9gqjnjHQT2kQNHRJzhvCZtzMpvDNdFDa4Y4EFVhbDMJJypUuJjR68JsF35H2SKsT1YHkvE"
+    },
+    {
+      "t": 1796726398507,
+      "kind": "treasury",
+      "text": "Your session treasury opened with 100 test tokens.",
+      "sig": "5px3LJHGT5NP8ddji4qzPk7bj3b1PwJe1x28RzADBzhCdRq13jEdr6rYEEVtrTiTW3i8wBTd8HFp24zejhcZa29D"
+    },
+    {
+      "t": 1796726399492,
+      "kind": "event",
+      "text": "Heat-wave protection market opened: resolves YES if any tick before the deadline has peak demand of at least 1.0 GW.",
+      "sig": "4gtHkaHXrQuPgVe9d6wxw3y7ohQrrF7YvHyQeCBrr5QQW75BH2yh4gQmokCPYzBMbng5BkDWoC1z9i2faawVJStM"
+    },
+    {
+      "t": 1796726401826,
+      "kind": "you",
+      "text": "You built 4 grid units (+0.2 GW), in service from tick 1.",
+      "sig": "twuXSimdRQc6s4qVPzbQPKPwmrDfHBjDh6CwgXV8B7VyVF51ubE2vGafpTPyE2hcKV9vtKV1bQRtNajzVzTwHoo"
+    },
+    {
+      "t": 1796726403137,
+      "kind": "info",
+      "text": "The scripted underwriter staked 15.82 on NO against your 20, priced so neither side is favoured under the published odds (heat by day 5: 56 %).",
+      "sig": "5X3wvsggN9hGGGfBqN1MdSvD63pkP7AXSY9XrtqQixatAswz5ihc8uYcZt5XhQ91d7Jo3zquCwmMdkppMq7ZU9JJ"
+    },
+    {
+      "t": 1796726403137,
+      "kind": "you",
+      "text": "You committed 20 to YES (protection if the heat-wave comes).",
+      "sig": "4qWBdXLjoYBxKcx1TKnChFs59tepDUrtG1oGizKccTPTVJYbqtx4AaobMTKcPC9hZeKpnBnQq2DowWRCvridWXav"
+    },
+    {
+      "t": 1796726465843,
+      "kind": "event",
+      "text": "Commit window closed; the event market is live until it can be resolved.",
+      "sig": "2gKY4kjDfyVvDKukcfZbtLiBQX4u7QAugSrokQQnyzL46YAQXxXCxqqhDgBCxavzcDqHeF62KCbG8K9Q4zCnswd4"
+    },
+    {
+      "t": 1796726475431,
+      "kind": "tick",
+      "text": "Tick 1/8 verified: demand 0.57 GW, index 1.00. The price-protection market follows it.",
+      "sig": "357GuxMfecN4Kv4rrLRmpB3n6367uJS4nMhx7PK3gdfEktt33axZPUu42NALwEQuGx2jdGnSWtDZZkB4DJkUGQCZ"
+    },
+    {
+      "t": 1796726514570,
+      "kind": "tick",
+      "text": "Tick 2/8 verified: demand 0.69 GW, index 0.99. The price-protection market follows it.",
+      "sig": "iMEHvHweoXzCaAqBnKWv6SECofLDRWBue3eyZM91tUuQ1ALR3UNF5YXUfwyHgoVoaaToXabjpHiGe64PvaAdVcV"
+    },
+    {
+      "t": 1796726555019,
+      "kind": "tick",
+      "text": "Tick 3/8 verified: demand 1.01 GW, index 1.06. The price-protection market follows it.",
+      "sig": "24ojizd99t2pTcjbx7gbAJbckfYfstLp4sAPYuxP64L2uU7uZJWFug1AVvJioPWTxCoX21zXj9PZBmf77fz4TSmh"
+    },
+    {
+      "t": 1796726595029,
+      "kind": "tick",
+      "text": "Tick 4/8 verified: demand 1.34 GW, index 1.28. The price-protection market follows it.",
+      "sig": "5aYbaF3yo28NDqaN2YgyywEzkFfTdR3Jvs3owLunvvHVj3oom5SAfgiK69X27YtmXxhfLAtF8mocApaFvacsoaR4"
+    },
+    {
+      "t": 1796726634675,
+      "kind": "tick",
+      "text": "Tick 5/8 verified: demand 1.23 GW, index 1.44. The price-protection market follows it.",
+      "sig": "2cVgG96QjX9vEmSZkrWggL44reWAvUetWWYbGog9BoncrWgQKuhpz6fsAxLkyGsULaoXdh1d7BNpY9SYQSX2fHZ7"
+    },
+    {
+      "t": 1796726674932,
+      "kind": "tick",
+      "text": "Tick 6/8 verified: demand 1.08 GW, index 1.51. The price-protection market follows it.",
+      "sig": "5RQvkFmCCuDQNk5RBUyKDjscU8qWGqKAtCXLj3KJ2Vyd77Qis7erDLjNXtzJbyccATouRTKj3wq8rbr4E1mimEb9"
+    },
+    {
+      "t": 1796726717918,
+      "kind": "tick",
+      "text": "Tick 7/8 verified: demand 0.95 GW, index 1.53. The price-protection market follows it.",
+      "sig": "2ZoHyjLgx4GhahSina8siiAd9ZW8ZQs3WHxmRhhtcfJg5Tj3vtHVDtuJwLEgC2qRkeuE2mtRoa1kZEAsuF6qHNXa"
+    },
+    {
+      "t": 1796726755658,
+      "kind": "tick",
+      "text": "Tick 8/8 verified: demand 0.80 GW, index 1.52. The price-protection market follows it.",
+      "sig": "5i8BqA1a8MjzDS5DiuKTk2wdSs9TBszVWRrhnNHoywn8xaUYbwVoiP1YdT88oEHhAyshZyJvDaNDZyYbrDuezzu2"
+    },
+    {
+      "t": 1796726756895,
+      "kind": "world",
+      "text": "All 8 ticks revealed. The event market closes before it can be resolved.",
+      "sig": null
+    },
+    {
+      "t": 1796726803222,
+      "kind": "event",
+      "text": "The world resolved the heat-wave market from its own revealed ticks.",
+      "sig": "5j8VTJq1bH2BGpfoNMtcbCQy6ZKSBVvf316P2VeoEFMbCQ7fcXkQjtGd9cNivg7PSmSHc7i1qydCMSErdEVheLQb"
+    },
+    {
+      "t": 1796726804799,
+      "kind": "treasury",
+      "text": "Event leg settled: 35.816618 test tokens credited to your treasury (measured).",
+      "sig": "5YYNGFQTBF89Dp2SHNcvbQxS1xdTS232ud5wuJoGf2H7kjjJ32hMwdv1BqWexgTQdbqYnWezqJFsgUyzowHX2rWH"
+    },
+    {
+      "t": 1796726808669,
+      "kind": "world",
+      "text": "Season settled: 4 blackout ticks. The repair bill was 225.74, but your treasury could pay only 75.82. Parts of the city stay dark.",
+      "sig": "2pvS3tpiuPpFxuwQKxKS2WwPexeyXrcv6zhfskYXZGgv97qjxc8gWw7NazyFxHvrZ9zypyxhkirH8y83cEqWmj46"
+    }
+  ],
+  "finalView": {
+    "phase": "reported",
+    "scenarioHidden": "heatwave",
+    "outlook": {
+      "model": "wk-seasons-v1",
+      "sampleSize": 20000,
+      "effectiveSample": 47,
+      "days": [
+        {
+          "day": 1,
+          "observed": 0.57
+        },
+        {
+          "day": 2,
+          "observed": 0.685
+        },
+        {
+          "day": 3,
+          "observed": 1.015
+        },
+        {
+          "day": 4,
+          "observed": 1.34
+        },
+        {
+          "day": 5,
+          "observed": 1.23
+        },
+        {
+          "day": 6,
+          "observed": 1.08
+        },
+        {
+          "day": 7,
+          "observed": 0.955
+        },
+        {
+          "day": 8,
+          "observed": 0.8
+        }
+      ],
+      "heatByDeadline": 1
+    },
+    "odds": {
+      "heatByDeadlinePrior": 0.558,
+      "model": "wk-seasons-v1"
+    },
+    "scenarioLabel": "an early heat wave",
+    "family": "heatwave",
+    "event": {
+      "outcome": "YES",
+      "refunded": false,
+      "noMarket": false,
+      "deadlineDay": 5
+    },
+    "repairsWithoutUnits": 549.91,
+    "now": 1796726806,
+    "start": 1796726472,
+    "tickSecs": 40,
+    "nTicks": 8,
+    "deadline": 1796726671,
+    "commitEnd": 1796726462,
+    "marketEnd": 1796726792,
+    "rules": {
+      "threshold": 1,
+      "baseCapacity": 0.8,
+      "unitCapacity": 0.05,
+      "unitCostAtIndex1": 10,
+      "budget": 100,
+      "repairPerGwTick": 250
+    },
+    "ticks": [
+      {
+        "tick": 0,
+        "demand": 0.57,
+        "index": 1,
+        "sig": "4hUy4qPNQFxGkHFvmSAWD3sV4aKQUsojHcTVnFRTu34tSxGM3ceXeq5pSj2NviFybPXeWC3dqkoC1rJocEnd7EAZ"
+      },
+      {
+        "tick": 1,
+        "demand": 0.685,
+        "index": 0.9935,
+        "sig": "3krUjq1LaaQvRfeyLbyM5aKWLRhurP9pEGGEt9XoyAJWCFBUo8nQV9UHh44juSFc1fZwpT2R6iyQKUNiFQBiTMGz"
+      },
+      {
+        "tick": 2,
+        "demand": 1.015,
+        "index": 1.064,
+        "sig": "4PZkTs6YgeUyCFQVVT25NWnzSqkHxbfvJiiWY8REFVd2myEtLk7m1boWyfUUXYfmua17DEQca3gBJMmJfQfaHJGf"
+      },
+      {
+        "tick": 3,
+        "demand": 1.34,
+        "index": 1.282,
+        "sig": "5dNsfUxK48VCF95qM8U4HL4kf9mx4Y5tiN8U6U4JysuATxzzWPos1M8gGyMRCt4N4vVynumagFuKwYwV9x7aF77G"
+      },
+      {
+        "tick": 4,
+        "demand": 1.23,
+        "index": 1.435,
+        "sig": "3ydxomCt5HpPnwfXcmPNYKcxq7YXvzQyURTbUPV1xe2StYEZrJCwC24wh1dHnHYFhKphkk7PzojJvfxKp34FgRbN"
+      },
+      {
+        "tick": 5,
+        "demand": 1.08,
+        "index": 1.5135,
+        "sig": "5xxGvaeJC4iuAMpMow4NjHu231UNULV99aArYSeiSBQ19h1QmENBb3sAy9R62rYVTE8PyraVeZcDtKJVDzahRMmg"
+      },
+      {
+        "tick": 6,
+        "demand": 0.955,
+        "index": 1.534,
+        "sig": "1Nji8eLe5ufBE9YSSnuuTULAGEWZn6aY8Cu4s4uG1wtJr7whHCPYKBFn8WCZx4K9GAw4tE1m2o3Lnrg4dY2FGbS"
+      },
+      {
+        "tick": 7,
+        "demand": 0.8,
+        "index": 1.5195,
+        "sig": "Lv9fP6nx1wEavMK1K6b75ci6nNMT2DUsFaw6E9JLTpAY3V6379TBmVgkuypZwRBrkoA7wCJJ2dp8Dcz1cvg5V65"
+      }
+    ],
+    "treasury": {
+      "available": 0,
+      "eventStake": 20,
+      "eventSide": "YES",
+      "eventState": 2,
+      "eventProceeds": 35.816618,
+      "perpCollateral": 0,
+      "perpProceeds": 0,
+      "infraSpent": 40
+    },
+    "city": {
+      "units": 4,
+      "capacity": 1,
+      "unitCost": 15.195,
+      "peakSoFar": 1.34,
+      "service": [
+        {
+          "tick": 0,
+          "capacity": 1,
+          "demand": 0.57,
+          "shortfall": 0,
+          "repair": 0
+        },
+        {
+          "tick": 1,
+          "capacity": 1,
+          "demand": 0.685,
+          "shortfall": 0,
+          "repair": 0
+        },
+        {
+          "tick": 2,
+          "capacity": 1,
+          "demand": 1.015,
+          "shortfall": 0.014999999999999902,
+          "repair": 3.99
+        },
+        {
+          "tick": 3,
+          "capacity": 1,
+          "demand": 1.34,
+          "shortfall": 0.3400000000000001,
+          "repair": 108.97
+        },
+        {
+          "tick": 4,
+          "capacity": 1,
+          "demand": 1.23,
+          "shortfall": 0.22999999999999998,
+          "repair": 82.5125
+        },
+        {
+          "tick": 5,
+          "capacity": 1,
+          "demand": 1.08,
+          "shortfall": 0.08000000000000007,
+          "repair": 30.27
+        },
+        {
+          "tick": 6,
+          "capacity": 1,
+          "demand": 0.955,
+          "shortfall": 0,
+          "repair": 0
+        },
+        {
+          "tick": 7,
+          "capacity": 1,
+          "demand": 0.8,
+          "shortfall": 0,
+          "repair": 0
+        }
+      ],
+      "repairSoFar": 225.7425,
+      "blackoutsSoFar": 4,
+      "seasonOver": true,
+      "settled": true
+    },
+    "perp": {
+      "position_units": 0,
+      "capital": 0,
+      "pnl": 0,
+      "price": 1.521486
+    },
+    "report": {
+      "session": "3q1zvrvECcsrHfoB7Sx6wzg6iT4yJtusbNLAbjkhxBNE",
+      "peakDemand": "1340000",
+      "capacity": "1000000",
+      "lightsOn": false,
+      "unservedDemand": "665000",
+      "available": "0",
+      "vaultBalance": "0",
+      "unaccountedExternal": "0",
+      "liabilityCovered": true,
+      "seasonComplete": true,
+      "indexE6": "1519500",
+      "unitCost": "15195000",
+      "eventProceeds": "35816618",
+      "perpCollateral": "0",
+      "perpProceeds": "0",
+      "infraUnits": "4",
+      "blackoutTicks": "4",
+      "worstShortfall": "340000",
+      "repairCost": "225742500",
+      "citySettled": true,
+      "repairPaid": "75816618",
+      "sig": "8TCYTAacEa91Sj8eNhEaktaoeWq8ty2oHNX71HmETmVQdJLGrSdRpChWFhncMjirmxrnaDbCAJGBZvW9vf7f5KS",
+      "settleSig": "2pvS3tpiuPpFxuwQKxKS2WwPexeyXrcv6zhfskYXZGgv97qjxc8gWw7NazyFxHvrZ9zypyxhkirH8y83cEqWmj46",
+      "survived": false
+    },
+    "log": [
+      {
+        "t": 1796726386940,
+        "kind": "info",
+        "text": "Local identities created (scripted author, operator, market maker and keeper; your disposable player key).",
+        "sig": null
+      },
+      {
+        "t": 1796726394469,
+        "kind": "world",
+        "text": "World created. The season's 8 ticks are committed under Merkle root 8a85477af91e3aca…",
+        "sig": null
+      },
+      {
+        "t": 1796726396282,
+        "kind": "perp",
+        "text": "Price-protection market bound to the world: only the world moves its price; the human oracle and admin roles are burned.",
+        "sig": "SE2SEAWcsvvRuBvEq9gqjnjHQT2kQNHRJzhvCZtzMpvDNdFDa4Y4EFVhbDMJJypUuJjR68JsF35H2SKsT1YHkvE"
+      },
+      {
+        "t": 1796726398507,
+        "kind": "treasury",
+        "text": "Your session treasury opened with 100 test tokens.",
+        "sig": "5px3LJHGT5NP8ddji4qzPk7bj3b1PwJe1x28RzADBzhCdRq13jEdr6rYEEVtrTiTW3i8wBTd8HFp24zejhcZa29D"
+      },
+      {
+        "t": 1796726399492,
+        "kind": "event",
+        "text": "Heat-wave protection market opened: resolves YES if any tick before the deadline has peak demand of at least 1.0 GW.",
+        "sig": "4gtHkaHXrQuPgVe9d6wxw3y7ohQrrF7YvHyQeCBrr5QQW75BH2yh4gQmokCPYzBMbng5BkDWoC1z9i2faawVJStM"
+      },
+      {
+        "t": 1796726401826,
+        "kind": "you",
+        "text": "You built 4 grid units (+0.2 GW), in service from tick 1.",
+        "sig": "twuXSimdRQc6s4qVPzbQPKPwmrDfHBjDh6CwgXV8B7VyVF51ubE2vGafpTPyE2hcKV9vtKV1bQRtNajzVzTwHoo"
+      },
+      {
+        "t": 1796726403137,
+        "kind": "info",
+        "text": "The scripted underwriter staked 15.82 on NO against your 20, priced so neither side is favoured under the published odds (heat by day 5: 56 %).",
+        "sig": "5X3wvsggN9hGGGfBqN1MdSvD63pkP7AXSY9XrtqQixatAswz5ihc8uYcZt5XhQ91d7Jo3zquCwmMdkppMq7ZU9JJ"
+      },
+      {
+        "t": 1796726403137,
+        "kind": "you",
+        "text": "You committed 20 to YES (protection if the heat-wave comes).",
+        "sig": "4qWBdXLjoYBxKcx1TKnChFs59tepDUrtG1oGizKccTPTVJYbqtx4AaobMTKcPC9hZeKpnBnQq2DowWRCvridWXav"
+      },
+      {
+        "t": 1796726465843,
+        "kind": "event",
+        "text": "Commit window closed; the event market is live until it can be resolved.",
+        "sig": "2gKY4kjDfyVvDKukcfZbtLiBQX4u7QAugSrokQQnyzL46YAQXxXCxqqhDgBCxavzcDqHeF62KCbG8K9Q4zCnswd4"
+      },
+      {
+        "t": 1796726475431,
+        "kind": "tick",
+        "text": "Tick 1/8 verified: demand 0.57 GW, index 1.00. The price-protection market follows it.",
+        "sig": "357GuxMfecN4Kv4rrLRmpB3n6367uJS4nMhx7PK3gdfEktt33axZPUu42NALwEQuGx2jdGnSWtDZZkB4DJkUGQCZ"
+      },
+      {
+        "t": 1796726514570,
+        "kind": "tick",
+        "text": "Tick 2/8 verified: demand 0.69 GW, index 0.99. The price-protection market follows it.",
+        "sig": "iMEHvHweoXzCaAqBnKWv6SECofLDRWBue3eyZM91tUuQ1ALR3UNF5YXUfwyHgoVoaaToXabjpHiGe64PvaAdVcV"
+      },
+      {
+        "t": 1796726555019,
+        "kind": "tick",
+        "text": "Tick 3/8 verified: demand 1.01 GW, index 1.06. The price-protection market follows it.",
+        "sig": "24ojizd99t2pTcjbx7gbAJbckfYfstLp4sAPYuxP64L2uU7uZJWFug1AVvJioPWTxCoX21zXj9PZBmf77fz4TSmh"
+      },
+      {
+        "t": 1796726595029,
+        "kind": "tick",
+        "text": "Tick 4/8 verified: demand 1.34 GW, index 1.28. The price-protection market follows it.",
+        "sig": "5aYbaF3yo28NDqaN2YgyywEzkFfTdR3Jvs3owLunvvHVj3oom5SAfgiK69X27YtmXxhfLAtF8mocApaFvacsoaR4"
+      },
+      {
+        "t": 1796726634675,
+        "kind": "tick",
+        "text": "Tick 5/8 verified: demand 1.23 GW, index 1.44. The price-protection market follows it.",
+        "sig": "2cVgG96QjX9vEmSZkrWggL44reWAvUetWWYbGog9BoncrWgQKuhpz6fsAxLkyGsULaoXdh1d7BNpY9SYQSX2fHZ7"
+      },
+      {
+        "t": 1796726674932,
+        "kind": "tick",
+        "text": "Tick 6/8 verified: demand 1.08 GW, index 1.51. The price-protection market follows it.",
+        "sig": "5RQvkFmCCuDQNk5RBUyKDjscU8qWGqKAtCXLj3KJ2Vyd77Qis7erDLjNXtzJbyccATouRTKj3wq8rbr4E1mimEb9"
+      },
+      {
+        "t": 1796726717918,
+        "kind": "tick",
+        "text": "Tick 7/8 verified: demand 0.95 GW, index 1.53. The price-protection market follows it.",
+        "sig": "2ZoHyjLgx4GhahSina8siiAd9ZW8ZQs3WHxmRhhtcfJg5Tj3vtHVDtuJwLEgC2qRkeuE2mtRoa1kZEAsuF6qHNXa"
+      },
+      {
+        "t": 1796726755658,
+        "kind": "tick",
+        "text": "Tick 8/8 verified: demand 0.80 GW, index 1.52. The price-protection market follows it.",
+        "sig": "5i8BqA1a8MjzDS5DiuKTk2wdSs9TBszVWRrhnNHoywn8xaUYbwVoiP1YdT88oEHhAyshZyJvDaNDZyYbrDuezzu2"
+      },
+      {
+        "t": 1796726756895,
+        "kind": "world",
+        "text": "All 8 ticks revealed. The event market closes before it can be resolved.",
+        "sig": null
+      },
+      {
+        "t": 1796726803222,
+        "kind": "event",
+        "text": "The world resolved the heat-wave market from its own revealed ticks.",
+        "sig": "5j8VTJq1bH2BGpfoNMtcbCQy6ZKSBVvf316P2VeoEFMbCQ7fcXkQjtGd9cNivg7PSmSHc7i1qydCMSErdEVheLQb"
+      },
+      {
+        "t": 1796726804799,
+        "kind": "treasury",
+        "text": "Event leg settled: 35.816618 test tokens credited to your treasury (measured).",
+        "sig": "5YYNGFQTBF89Dp2SHNcvbQxS1xdTS232ud5wuJoGf2H7kjjJ32hMwdv1BqWexgTQdbqYnWezqJFsgUyzowHX2rWH"
+      },
+      {
+        "t": 1796726808669,
+        "kind": "world",
+        "text": "Season settled: 4 blackout ticks. The repair bill was 225.74, but your treasury could pay only 75.82. Parts of the city stay dark.",
+        "sig": "2pvS3tpiuPpFxuwQKxKS2WwPexeyXrcv6zhfskYXZGgv97qjxc8gWw7NazyFxHvrZ9zypyxhkirH8y83cEqWmj46"
+      }
+    ],
+    "error": null,
+    "accounts": {
+      "world": "4piuxxBbSosCSLbyiFqEeCyCzwx56sVMxjk3bPyv2mtW",
+      "session": "3q1zvrvECcsrHfoB7Sx6wzg6iT4yJtusbNLAbjkhxBNE",
+      "perpMarket": "5HdPcYXpviav1ojnBAF58XcmxncNoZuP7DUD3zhNZtWx",
+      "betVault": "9AitZ689uRzzJZqq8pS7cT8zqfueyRqtBGany2D5eNiG"
+    }
+  },
+  "checks": [],
+  "steps": [
+    {
+      "at": "2026-12-08T10:39:54.469Z",
+      "label": "create_world",
+      "signature": "3pHxZqPYB7meXKWikYEQcCq7w1iFQfdxkFNVxzTwmpfsXqrkTcmcJsbfCg15Nj4Zdrf8Rz1rDpFonP3RJ5HzeXE4",
+      "ok": true,
+      "err": null,
+      "cu": 19184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:54.898Z",
+      "label": "oracle role to author",
+      "signature": "48LcGoGoRA9VVuVoQVf8K6qjzWB6QZ2K8akpXKv7qjendqd49RSd7PAxWxaq5yEGJgPXLVrXptWuiJB1tMeGwqQJ",
+      "ok": true,
+      "err": null,
+      "cu": 2224,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:55.369Z",
+      "label": "admin role to author",
+      "signature": "32DqVD7RMMwmLSkn6mFGdTGXUeynYs99kccc8EiHcy2uFf92UBAaSfQqjqRUAVwsvX74iAqDVVidhEc4yimafBNc",
+      "ok": true,
+      "err": null,
+      "cu": 2215,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:56.282Z",
+      "label": "bind_perp",
+      "signature": "SE2SEAWcsvvRuBvEq9gqjnjHQT2kQNHRJzhvCZtzMpvDNdFDa4Y4EFVhbDMJJypUuJjR68JsF35H2SKsT1YHkvE",
+      "ok": true,
+      "err": null,
+      "cu": 20297,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:56.660Z",
+      "label": "infra sink",
+      "signature": "5VKZLoCwhCtskXY68eVhkm9fmoarw8BZVMTAbk8GrsfELumu5BRuA4VXEYYMee7phpbDRoDTe7DgMXxp7mqMVhDB",
+      "ok": true,
+      "err": null,
+      "cu": 22148,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:57.082Z",
+      "label": "create portfolio",
+      "signature": "5ayckHUrfRH1K5RUbgTRqjEZ8cckVWyVWoPo583YaHiTA1HxrnYERBBVzWChkruz3Gen4JaE7CDPi6vYJNVMQNky",
+      "ok": true,
+      "err": null,
+      "cu": 300,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:57.580Z",
+      "label": "MM init",
+      "signature": "2VPqtyrybhKjZgYZW9iTfmm7Nh2vzDCdd2WSmzU6KWGqfAgtzAqSWGY8ouJW34opGV3ogEzRf2b25pE3QJdBzy2e",
+      "ok": true,
+      "err": null,
+      "cu": 36394,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:57.984Z",
+      "label": "MM deposit",
+      "signature": "3SWP1WeoSJMkGXfDNv2NtWp5Jf15ZYCVzC6PqA2Eqd26qJWhTHPEhCQjd1FVWN6uCRqGisRW8V4JsbGZyAHHEmxU",
+      "ok": true,
+      "err": null,
+      "cu": 91151,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:58.507Z",
+      "label": "open_session",
+      "signature": "5px3LJHGT5NP8ddji4qzPk7bj3b1PwJe1x28RzADBzhCdRq13jEdr6rYEEVtrTiTW3i8wBTd8HFp24zejhcZa29D",
+      "ok": true,
+      "err": null,
+      "cu": 60789,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:58.985Z",
+      "label": "init bet vault",
+      "signature": "qDWjGRKoRhHQ91UzsQ5qGsUFNHxQuj4nXW8n2JCdgr2XkkAuWU6Q21ADVJ2yTkP447aNwGj3QiXQ8Rbg5kJqWv9",
+      "ok": true,
+      "err": null,
+      "cu": 39712,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:59.492Z",
+      "label": "bind_event",
+      "signature": "4gtHkaHXrQuPgVe9d6wxw3y7ohQrrF7YvHyQeCBrr5QQW75BH2yh4gQmokCPYzBMbng5BkDWoC1z9i2faawVJStM",
+      "ok": true,
+      "err": null,
+      "cu": 14009,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:39:59.907Z",
+      "label": "keeper crank",
+      "signature": "55xhxtfQXkMfRjV7oydCoSetnxVqd9Y5sG1apa61a4J7Aad4DYM1Pk8xDGmd9w9JjvuqNptGv1FuR3TU5FfYGmBG",
+      "ok": true,
+      "err": null,
+      "cu": 70108,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:01.826Z",
+      "label": "build_infrastructure",
+      "signature": "twuXSimdRQc6s4qVPzbQPKPwmrDfHBjDh6CwgXV8B7VyVF51ubE2vGafpTPyE2hcKV9vtKV1bQRtNajzVzTwHoo",
+      "ok": true,
+      "err": null,
+      "cu": 24733,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:02.216Z",
+      "label": "keeper crank",
+      "signature": "4uf2Zcqji52h2kfEFv8rDQz6GCRZeq2AcKjLSmuL9LKy6RnTcpoU6Vum9GXxmgEAx99D5dMCxwBAbiXvsbmjx7c4",
+      "ok": true,
+      "err": null,
+      "cu": 49998,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:02.638Z",
+      "label": "player commit_event",
+      "signature": "4qWBdXLjoYBxKcx1TKnChFs59tepDUrtG1oGizKccTPTVJYbqtx4AaobMTKcPC9hZeKpnBnQq2DowWRCvridWXav",
+      "ok": true,
+      "err": null,
+      "cu": 46531,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:03.136Z",
+      "label": "underwriter takes the other side",
+      "signature": "5X3wvsggN9hGGGfBqN1MdSvD63pkP7AXSY9XrtqQixatAswz5ihc8uYcZt5XhQ91d7Jo3zquCwmMdkppMq7ZU9JJ",
+      "ok": true,
+      "err": null,
+      "cu": 26709,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:03.930Z",
+      "label": "keeper crank",
+      "signature": "3zjJKHVEAFuih6xngup8WUFUE137zd5VuHcXpiNw7dyixv1YfaDUQ3Zt8WGYx2gy2pvvCpSVjhfovQagSZHEpFZh",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:05.761Z",
+      "label": "keeper crank",
+      "signature": "2EineYBN5Wy4bCYx1bQj84tDc9BntSUnCiozJKUe3aJyMnsmREF6zbhbRTNcAL75ayAH5gVvfQvnEgRCJEykPfyb",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:07.594Z",
+      "label": "keeper crank",
+      "signature": "5pgiNHcZDRGi3GKhGyEYoomFpzFHrkgKQcZtdB2MhuF31Q6PdxkA8edWvKUxhpowWA3JoS6bBq8d8mTyKbgBzgAM",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:09.439Z",
+      "label": "keeper crank",
+      "signature": "2npymCsSYZb9BVugix9r4FrhGbLc5UMLsUEerT26nPjnYYL5ZqgHAhFPbLZpzAcY8DG7MzxiUGz5qp84vmY953SU",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:11.104Z",
+      "label": "keeper crank",
+      "signature": "37p18DPbvz55bQfDcnNYyeVb4PwwGsxUax9Fem48nZBC8fKv9DZ1pS2poBhrfumRkrpoMAWH541YKsZiy5qUtBzJ",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:12.811Z",
+      "label": "keeper crank",
+      "signature": "4fgGGz6HVzyJsBBzVT8JV5QwoPx3ij7u1E8nLiNz3RgBap7TPqwQysbAtjToyTg5xCnwRormFMcUHrtii1GASodJ",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:14.613Z",
+      "label": "keeper crank",
+      "signature": "5mPayZ5MCnR43iL8He2W9yyuJoeMN5zM8TKQt1yxMNpzpSxJN8hvNVBAz9yJAJpHKnb1T31bKBW824zJhZdzfJWG",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:16.397Z",
+      "label": "keeper crank",
+      "signature": "2UXKoD9aFdAGcTazHqSd1YgXBgDtjSefTQibafTE59cJAFXJfZ2PpXjB79sCerhYxroSewYAqZc2eLsmBprQDrx1",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:18.149Z",
+      "label": "keeper crank",
+      "signature": "32ZeXHv6neqiXegmK93iP5aSWpz4tAincBpSMu4WP6eoddL8QYMVQdkytmnJ1Za8m6gh4mTN4TZtyAqNm9jD7ffk",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:19.953Z",
+      "label": "keeper crank",
+      "signature": "3PHD1X5itV2iiGFdHwFtm7BcqbLouBtayLsmPJWLuVpgPZ5VUnDWYiez4ETfD6H2ZaCU6ZQ8ETa93G4iD3qAtgoR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:21.767Z",
+      "label": "keeper crank",
+      "signature": "5e248LAGsTTjUPvLHr4mcyiq3AYKEET8NAaPQkUveC5RPmVDi8HyicR3vXHeHnqvR8PEGf2VrtdZYViyyrS5d4uJ",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:23.571Z",
+      "label": "keeper crank",
+      "signature": "4g7Vqo9XKGamuFzNAkeSG5rAgkCdB3zYdxU1u1eopsFoHj5y2AhskeSp3zfbzi132DaiiT4Ha6iMxEDjeeQ9LKNX",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:25.272Z",
+      "label": "keeper crank",
+      "signature": "265bLszshXeiV87K6eBP85xy8GCbCFFiHGhK61Lkscwrx6itHCS2ejW5E8UG8YeVJsoC4HsUXDKGRaKBJDmMnQa9",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:26.974Z",
+      "label": "keeper crank",
+      "signature": "2DtE5jwjHuV7nutrC5FGVnvc55RL7oRbGsCFgurqVdPpQHKcmb3qdhDy2kHyrZbbCZa9jQezazKsaYVGWoC5yqVN",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:28.899Z",
+      "label": "keeper crank",
+      "signature": "2jAWiByriUccxt89mng3VLAV8dY79r4Z1M6Mmqedx6NLHx9GpvEtqPUM89wANFixTp3Y451CQshcRmpowAtas7Ex",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:30.727Z",
+      "label": "keeper crank",
+      "signature": "2FGTTokqDWE8iBateBaiappCViFjyg1sRAU4Ljm2Hiq4ktnLXcgdd4q1Ts8Gv2CfiZ5Zxr5MZdeziwYTni3eCrYV",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:32.584Z",
+      "label": "keeper crank",
+      "signature": "4J9gvhdy5Ksnin9gCCLtRQv7J2YFQiGxXfQD44vggqyHtjUfp44VeCgMzQk94B6WjGJ7KgjSTencMR9R1TuZD9qj",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:34.295Z",
+      "label": "keeper crank",
+      "signature": "36i8cuwqccNokAdy8ijVKJ9M5ohu2dBmeBnbrPFeGqzV4r9Wdq2kheivJiN76MHxz4QcSHmSpMBZxHgqzsFnVao7",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:35.875Z",
+      "label": "keeper crank",
+      "signature": "3oeSczqWgxzX1aLPdicvvfnmVsuBEEH1wE4Fjzt4iiUauWpcN8tb7HsEzPH7UJvRWkRFn87qGry1YrRrxq8ZB3Ur",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:37.581Z",
+      "label": "keeper crank",
+      "signature": "3s6wHUj3ktdgcmgrxEnT6UKw7FNDiZbDMKQjGRGYAExpEvq1kcQKChaKvLy3diASTbPNDVyUuHYdbnvSP5bKNjZt",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:39.403Z",
+      "label": "keeper crank",
+      "signature": "4xnz7oTPyocHGE7D33tQDGhR7uoBwuFPtnX7XEvHT2ysefxmqmudEnK5Jn6doaUc8CUa1qqCAXbGDm33UmPUw7bT",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:41.335Z",
+      "label": "keeper crank",
+      "signature": "4uZUZv4N7FW11WjRjaT67XtGag3218VJ3dRa8Mg6rfEwcqtJQNnNhrDAe5a7xDgHt3cuhpzFRXD1iTPesB3TE2GP",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:43.048Z",
+      "label": "keeper crank",
+      "signature": "3u3ALqjh85MnxMokwF6E7Yq3VKM1EoZ5PrxFxvhom4pvS1QKnSaMX9ijPVkguLqR6oojbSuMSwx7SGhGfAnkFmjU",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:44.783Z",
+      "label": "keeper crank",
+      "signature": "3gZVuFGuZm3PVknJGutpfGQyzcq7ESS1c1ABRgjzb1h86px25d5RX3SDAyHLRcck2jujCXBGFig99FZzRwegMSdg",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:46.602Z",
+      "label": "keeper crank",
+      "signature": "4gCyje9jCnvoQnb2Y6nyFYkmLPD4YU3hzkAMso63yxg1Xbhqbj3savmK5RycgYJHcxBR153E5YE9by9QcgK5REay",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:48.489Z",
+      "label": "keeper crank",
+      "signature": "65dTRzzgM7sQ4wqxCkvw6Cuu8sPaPgEWbx1faFFw6gzLUooCuRQG8UyUuc9SQHaYVkEP7yAQ9Xc7wEFC1hXahkDs",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:50.228Z",
+      "label": "keeper crank",
+      "signature": "2168NLL1vAyrnahuioLiEfpvW2AD4hY462hMpiqZkj2gqUutdZ974HX45nSmnVfWgHUwHXRkEdk2K7k7xpBGQu8S",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:52.006Z",
+      "label": "keeper crank",
+      "signature": "2Y7bhbYAYYMg2A5y2SFVdFXy8eWdMT1UTUWdoJcwFe3TdwQzHaJHbiN534fBg4PAnkfrTKEFH1c5RnhpfsLZUMjP",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:53.972Z",
+      "label": "keeper crank",
+      "signature": "2F64BAGUcqEEW6iweQW15JuSrfSRriBg2TnaKFTV7Swx2aAgRmmGA12UEpfwj1DJ5wFVQFUDV9dAZMrzbjTjCj9v",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:55.908Z",
+      "label": "keeper crank",
+      "signature": "mWQhDdp7ouJLJ43yFRASnkVVW4iDpUxNiCP2mKjEKQrPwoRXBv5tjSHgVkgAiFyAVKUoGcmDyW38UdVZT8R5gGj",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:57.739Z",
+      "label": "keeper crank",
+      "signature": "4VHv8NN8gVTyzrs6EmbCifgh52mH8fQRTHVrtuMQncBnthUUcUaQwCEd758qX3HgSnTe5K1Yy5vmLrrxYS8crEKh",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:40:59.398Z",
+      "label": "keeper crank",
+      "signature": "3P23s7Y1QT1KZnfRZh5y4Aq4SWqyRSwgWegsxjez9Cr8xXoobWBYT3NQCAMB5CDhekuGEAJDaAQAWmjRG9PYfjqc",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:01.372Z",
+      "label": "keeper crank",
+      "signature": "4CEp1B4GqKJHWbrHHvHLYWkDdDWjLp4LWkTrMEdhEUJUD5S3EduqGT67MGF1CjLzUkiV4ekJDv9y7w6ua5XRRLuN",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:03.605Z",
+      "label": "keeper crank",
+      "signature": "5FQwNfJvNgv7sS1pumLV7yJ6ikTKtoaVg5cFqgrDG5TimxDut7u8ix7rghfMkMAZJekqYpUhk5sqGN4aKgns8D2E",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:05.404Z",
+      "label": "keeper crank",
+      "signature": "3DRZ7RsokAB8uyMcZr4EP6Uj8vwdWFXrMT5w6fW7bkLzq99a5qnfsLkk4auaawLYGe8mFVrCVoWpSbVBxsSoPeNW",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:05.841Z",
+      "label": "launch event market",
+      "signature": "2gKY4kjDfyVvDKukcfZbtLiBQX4u7QAugSrokQQnyzL46YAQXxXCxqqhDgBCxavzcDqHeF62KCbG8K9Q4zCnswd4",
+      "ok": true,
+      "err": null,
+      "cu": 679730,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:07.718Z",
+      "label": "keeper crank",
+      "signature": "63KBBak96r6d41toQndZsVyM1ni4cUjLAec1Rws2gHQiUsdhpLWN5EG3vv9D8RZu1FkgxvrFb7U345TiJAvB363J",
+      "ok": true,
+      "err": null,
+      "cu": 49998,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:09.359Z",
+      "label": "keeper crank",
+      "signature": "4a612ZoM5QKq2SNAxLWkWratNnzczwx8ojkJeNgiWEysKApuUvUVc9xZGK5pySN4GcznRCJwLQMzCgNZpBt6Ckgz",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:11.250Z",
+      "label": "keeper crank",
+      "signature": "uaRgJfbFPfc7QqyCfktFWH75cJPQazxzNBj4m7yhFa9zWgmzWMNTn29PxnB7ujnPxVKLc8GYdy3ryBc8oEm7Y4n",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:13.260Z",
+      "label": "keeper crank",
+      "signature": "5Aijr2gew1vHtStMLSpNoDqrWmggNyx9GT5YnMJACDWm8kuS2p7mJ4LomnBfPkv2z6WpTywryPDttBtAteyqku24",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:14.901Z",
+      "label": "reveal tick0",
+      "signature": "4hUy4qPNQFxGkHFvmSAWD3sV4aKQUsojHcTVnFRTu34tSxGM3ceXeq5pSj2NviFybPXeWC3dqkoC1rJocEnd7EAZ",
+      "ok": true,
+      "err": null,
+      "cu": 10525,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:15.431Z",
+      "label": "push mark tick0",
+      "signature": "357GuxMfecN4Kv4rrLRmpB3n6367uJS4nMhx7PK3gdfEktt33axZPUu42NALwEQuGx2jdGnSWtDZZkB4DJkUGQCZ",
+      "ok": true,
+      "err": null,
+      "cu": 63281,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:15.892Z",
+      "label": "keeper crank",
+      "signature": "2nHnPCDTMTbSWkjEsFNeFpTx1n4CnurPTvnscqBAkcjS8YKrA6QAnZE471Q1WLkiUNYUjNDyba3nbaz1ES1uYvWc",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:18.075Z",
+      "label": "keeper crank",
+      "signature": "5VX2HwHvS8FYkJ28U9jsjiEVMZfoqBpfk6zq8z389KNPw8aPqbVT9EDpAw7zyDUQhmJXP2aipePXdvnrRDoFKquC",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:19.720Z",
+      "label": "keeper crank",
+      "signature": "5KMhWgJgH3UedbRG6rpoBLvfAq83HFYAR6LgVLQ1JcTB3Y115wLRqBdPCZzmT5rm4293urcZ16r7DudVG3eVn2uy",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:21.644Z",
+      "label": "keeper crank",
+      "signature": "4V93UiUirFoGEJnUQsnqcLMnvWo4m7PxTVS1ZRMSTPtj4KqSJkLL75u6AUw3h1wuBYVmfVUuF1Nqw4T43QR6oRnx",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:23.336Z",
+      "label": "keeper crank",
+      "signature": "geZuUTeFbVXJB4XrhfCCAQbtS2PTeLcU8bzochcvukmmNNwquSbtCa8NyrjQmKfbL8aC1maG6GPKqn3RUpxXN92",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:25.215Z",
+      "label": "keeper crank",
+      "signature": "2FNBH6Xv7zjEdjv4ik6sj4AhJvfdbadA9QnnHEGLSzB3KVrH8GV7r66vgmzxGs7znQpFjHL8EttZk7QEa1yFU5Do",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:27.160Z",
+      "label": "keeper crank",
+      "signature": "58hkTwJs7HQ4yMhPgSnL3oQSjeP2yzK4FF6axrGDidZdtefpWnPVjq63L8un6sVyvzS8T2rMjqQGeY1YyG5znQ9i",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:28.869Z",
+      "label": "keeper crank",
+      "signature": "GASNQ6WpXiFeZVzC3Tt6vPqEoupLodsznBfiJN1AvYAMUZKfNpfQBh22wRyMLMjD5hCYQg94PTNH6CBHdV32kmv",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:30.794Z",
+      "label": "keeper crank",
+      "signature": "45m9o3CUv9d52r7RUM4og7TuaCH1Ewqxs22D4GZzZ56nVCuMqRsoAd8BCyfj6yEaPu24WkcFsabP1FLWTxW9kntM",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:32.370Z",
+      "label": "keeper crank",
+      "signature": "3rsL6HPCnYZ672CNiouZAnDJU6L4pqLxF1tudyMmVYEiFKeTrrEwDFCf6pNUZERAFoMaNXgf6TY4DzBr3m7v38p8",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:34.151Z",
+      "label": "keeper crank",
+      "signature": "xnKHJ6Sdbpi1RW1yY1b5yJRySWFX2Ds6kDJqvQcRGmm2cVGhM37Yijxdg4dHd3H8T5MvD9N2dEywJHwzc3bNGgh",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:36.014Z",
+      "label": "keeper crank",
+      "signature": "K22fZsE4no4LsMF9HN3QajYzLvgJTrXWL8f3MvS4ahRJv3YGifpqGqHnktZpaoGhAH8HGijFTeCtd75j5dV6rPc",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:37.855Z",
+      "label": "keeper crank",
+      "signature": "62kGNWKJQxQR4cbDPaKhCSjVpGjxyT5cvhkV34ChLsA5G44KMdsSYad5dsPRhYKrvNE8aVcWJz3ZSu9XT8ym212h",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:39.624Z",
+      "label": "keeper crank",
+      "signature": "2jPdEGkPhoSj4q4JNzYpcKywbFfYtXiqz9byacYP1fhwySpU5frFhaAfWqTX34aNryW3iUnUFAcdJd8QHQEZGa1f",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:41.493Z",
+      "label": "keeper crank",
+      "signature": "3vTE3ALg6vq4QR9qhGTsst7WcGgCrfts8WDoYcBy6FDbiy8mf9k1Qh3nvWpkfHhK9eqxxZCW8CdxGPHRFUHyUjau",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:43.327Z",
+      "label": "keeper crank",
+      "signature": "5xzx4pGowEeZYUbuZPLNDNYzYmhkRabEWc7tNLYqcee16BAxyuEoYq3aCVfFgwiK9GMCQwjvtp8YacebizqqAir5",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:45.057Z",
+      "label": "keeper crank",
+      "signature": "gUxjTqaAoP2DuzcKG4Gxu6bgHpTZhJ6y2sTaxQDBPRyPVoqTxAUvp5Pemncy8tEkscjriao2jtRpusjKXi8nmw1",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:46.909Z",
+      "label": "keeper crank",
+      "signature": "doabH24smF158ZeZX521E1hgHdCF9tR756qKjaw5F5naR3sKDm3CdkoRbW1iAdHmrBsjK7wVFTaiCtjXqD6y8C4",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:49.053Z",
+      "label": "keeper crank",
+      "signature": "5brX4DKYBJkawTQ5nYEZpix3QG7y8haJxqmsEvZxM7eprBj6eiWHdwB9HtmWeg6rZ16Jg76Hjyfso97dmk1kni8v",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:50.770Z",
+      "label": "keeper crank",
+      "signature": "5w6vioUuDYpi2jJpEYHyi9hduigmfPBLBtvyKwjr118UqWq3CNJUerJP1rFSVwxQqLecudnVJpvTWHrdy2CnD4DQ",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:52.375Z",
+      "label": "keeper crank",
+      "signature": "QnbZ6HTbVnqE8jW5C3arWwvmfy7vFanKAuBvKCAhNznJjJNXPgtCJDr7Z8PjfsEYPA1M2hnbVY1gkG5BEni47N1",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:54.187Z",
+      "label": "reveal tick1",
+      "signature": "3krUjq1LaaQvRfeyLbyM5aKWLRhurP9pEGGEt9XoyAJWCFBUo8nQV9UHh44juSFc1fZwpT2R6iyQKUNiFQBiTMGz",
+      "ok": true,
+      "err": null,
+      "cu": 10526,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:54.570Z",
+      "label": "push mark tick1",
+      "signature": "iMEHvHweoXzCaAqBnKWv6SECofLDRWBue3eyZM91tUuQ1ALR3UNF5YXUfwyHgoVoaaToXabjpHiGe64PvaAdVcV",
+      "ok": true,
+      "err": null,
+      "cu": 65252,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:55.222Z",
+      "label": "keeper crank",
+      "signature": "4PPcipA7n5J2M2ijPzsqQAtNKjuq4pT1GGqmCF2ZEn6brJAmxt2pb4GygWUM1js6YZUfbrutW4CdhsoodCxLiAcX",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:57.036Z",
+      "label": "keeper crank",
+      "signature": "23fZn9QtnikRaJ6PSiEidmrkSm8JYTobDxbq8LXfo8bQVQ9Q9n2TJtMvWh8ykH4Ujg4zV6TeCdzpHeKJqxUsQGW3",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:41:59.032Z",
+      "label": "keeper crank",
+      "signature": "3nyb7gHjZUxSf9STB2NLLf3qKUJ95LbGQqYvU4KJPLnEDoYSpvbU5XLDNsBSVxQdKKaSZnJr88qnUhqvmN2bVuiG",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:01.056Z",
+      "label": "keeper crank",
+      "signature": "2Xd8Arft5Ev7T36KW1txDRYUi887L8LC8rWGFYhvaiSPhuwpE22cSjnKYPvCThdG2cGGZDZepALf2dWiu4kJoqVK",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:02.971Z",
+      "label": "keeper crank",
+      "signature": "4jtN3ALcQy4z8kAjr9PidW565yhkumHfVKg9ZLi7LvnAPUhv4Lh4YZvzX7mMsLztG6AmMVydmZh3tXnBAzLEKpAg",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:04.891Z",
+      "label": "keeper crank",
+      "signature": "5946Qm3i6UaY7Bj6m9S3EumHCYaDbCEpHcCQSTfXYHNScJeQwej1vs3LRqQ9JSns75i2TkkcbJciK3f8K1WUwK26",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:06.826Z",
+      "label": "keeper crank",
+      "signature": "5sNErYSzXZdAa63HiMbpmQQh9qiMzPhocjk9RnM8LEHTY4bgdERD8QFUYxQEQqe7WV3CqufeqMcDURBe2VR82wFo",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:08.628Z",
+      "label": "keeper crank",
+      "signature": "JVdDTuchmpdnPLkoZcvAWNZuhW83W3WiC6joahp2y2e89sRi5hTtDYL7fDAdoiDbZkvJiwodm8Hf2t5HEdrEh3S",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:10.357Z",
+      "label": "keeper crank",
+      "signature": "LvMQFFmyLTfJp4f6e1VUmMyHvgBvEuxmVj1m3iqJpwexxUd2XeuyK5MwkVmQrGZE5dFGjZHmEbiaKxBheeUe2Jv",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:12.186Z",
+      "label": "keeper crank",
+      "signature": "627fY7EiMgKqg2bubucPG3KpH2AgC87apTPhJhBcLH5ZQuaXjpUgZAN7geR58YfKRawn1pDDcjTYsTdEf6jVUXZL",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:14.107Z",
+      "label": "keeper crank",
+      "signature": "QPYztD1agLkfSQaLCN9kX6NYojzcuXLYLfdfKH5MbFvxGJhaxSiZWgkLrpBUVn1MqixgKNS4Zcg9qCt7KvV8V8A",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:15.886Z",
+      "label": "keeper crank",
+      "signature": "5NcGkTyKPgA8wP3NvzHgCwkuqrvJRTu2jwExABJrZMaMvUyTEcSzeo1tW2qDWU2rbbrSXtaCMXkp5tA6vqa8s2eh",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:17.771Z",
+      "label": "keeper crank",
+      "signature": "5ou6jFordU3pTGATRvkhhwLx7VHTv1iySq2YnVNHRZJpHURqJjgJZkBuJxSKZcMjozGARjpPGRjDM8WEfUfpNBJA",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:19.740Z",
+      "label": "keeper crank",
+      "signature": "3Yy8g1eWRfu7PvP78w23SP9p8zeQ61joJLXbP4mYr3Emy1iR68ViTCxnXVmqEiEkcVsesnqRnDcJjyVATKefsZ8a",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:21.607Z",
+      "label": "keeper crank",
+      "signature": "PvnkfZPpZRncWcQ8v85Wtdo7T4Yv4VxBwAfxec2xUCSvU4TFFpXxmn1E1FHze3RanNndvjhSFDxhjAdcLSDWLd9",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:23.322Z",
+      "label": "keeper crank",
+      "signature": "39Gd6dgAGeosShfn682Tajduwm31BXYSgM66hGr4VfhsfURRdbePndCPrqNVuZJPiTEC2uALHiGzWzZYCBAwpeLp",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:25.037Z",
+      "label": "keeper crank",
+      "signature": "7NvQHNogFGvfhCrXrSxJjg6XrtRv2qKskz3pHUVH2seEsq8KAndJ27hApYLtfYwjrsoL4LMNkTa8GupVVhseULE",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:26.948Z",
+      "label": "keeper crank",
+      "signature": "CevHCjKXS5dxaUfA9nyJXTfQQbqcdAQPM7PDhQJTtUczXZbHSbzohiRiBXLoTiEdDczWscbmF3q4CXa8ZWhtuGz",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:28.876Z",
+      "label": "keeper crank",
+      "signature": "7QzZBfQJV5RtUoG8W1UqATD7fEwFQpXuAZRM7j7nDv3VsdYhwztLuGWJx1YqxTZ8j71YDi8eRT9UCDYcHhFsT1n",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:30.895Z",
+      "label": "keeper crank",
+      "signature": "3s6DdsfG46hZRykJoMfryNoWx8qzYkopsu7pbGSZVU5iUnPbQTHXxwbiHEQp3raWDJ4uS9uV9HgNh6ZiTe5dLPqR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:32.717Z",
+      "label": "keeper crank",
+      "signature": "L8zwazbR3SkEvRFBmfGGw7CgFQFau3qvAnoNhj8vvTsvvPhpKMb5zhkK5cztDrtRf3WtdNAV8yYDn6E3JLDiPxt",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:34.517Z",
+      "label": "reveal tick2",
+      "signature": "4PZkTs6YgeUyCFQVVT25NWnzSqkHxbfvJiiWY8REFVd2myEtLk7m1boWyfUUXYfmua17DEQca3gBJMmJfQfaHJGf",
+      "ok": true,
+      "err": null,
+      "cu": 10531,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:35.019Z",
+      "label": "push mark tick2",
+      "signature": "24ojizd99t2pTcjbx7gbAJbckfYfstLp4sAPYuxP64L2uU7uZJWFug1AVvJioPWTxCoX21zXj9PZBmf77fz4TSmh",
+      "ok": true,
+      "err": null,
+      "cu": 65241,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:35.417Z",
+      "label": "keeper crank",
+      "signature": "VDDnUNxaGWFqEx7bN3SmVrTtUFgf8CMPP9ozf3AawC67namiEtAWzYGxdrdgwx9idmAS8wAkp2kaX2ZFN6Dinvn",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:37.202Z",
+      "label": "keeper crank",
+      "signature": "2DyGUHVxcDUkLDKRqmfgEvt46EduhZFy3dk4PuMUmeffUoopk6fcJ9BykcjbmAgA9BLDCLzATJAWtozR9ZKzA6K7",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:39.068Z",
+      "label": "keeper crank",
+      "signature": "5EWrcKeNQ2KabTcm5rPsw9RnAPGZNnVYsXLMQ9CxeTKWPPZ2jQPjgMnGAbR4spHbmNUfdEJZxozyTeKokZ92Zziq",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:40.876Z",
+      "label": "keeper crank",
+      "signature": "2dxoLxP4KnFJwQHqgbNg1H3113UAXm7ZZaz81A8Cz9AejMpqEVE8U4k9kr7AzVnL38WcXXUk9ZoUCw8SrXcBxdbh",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:42.809Z",
+      "label": "keeper crank",
+      "signature": "WWDjPUu4iaMCCw5eyQnHZqBqR1YXAB9w4uWnrRqBprGsTRTBLMyKA9KjvKJ3R1biEJXXMDo2wcRHYUpc2SnsZ3R",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:44.610Z",
+      "label": "keeper crank",
+      "signature": "5y9MAgPkgxiqaJ1NzKqLpfpNACRRNeDvFJ1VUVk9Gfi5z8PSTQ3kKUyba4EA72eM5D7yQCiE8KUwK3F4mbyPhf3b",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:46.425Z",
+      "label": "keeper crank",
+      "signature": "5ub5iT5WWReBAwYB3yQANRRLo8nwYhyvXGtGbJmU6138aXzfdhSwmdvnAuGhHY5PAvqd9pmaqsKZnzAYx1EYMnQ",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:48.268Z",
+      "label": "keeper crank",
+      "signature": "PJRuzNHkMA2dB2urV4mwsXoxMwiF4Q7yoJhWeCShiwvpbgYFF5Xvgh5nXebhpJpLoxcGVJRKPdH495s1UaHwy2e",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:50.085Z",
+      "label": "keeper crank",
+      "signature": "2mv9UeQsrmdHkk75Hrp5qEL34AXnZ3jQp52Bd8ZirbXP59qdKYywEoGYPGqFMWMTbCqo2FE55hKmjy3vHZBWMUqg",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:52.071Z",
+      "label": "keeper crank",
+      "signature": "3m5kf4YYAyBqF62wZFJhhQtknppBJFk3hc6mn7CnRk9ap7g42z1RqYFyMDcMXF6xPMB64bhf7WRnXa8348nBUmtR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:53.992Z",
+      "label": "keeper crank",
+      "signature": "GuK4F3JZR6id8cB4AVms1dgvX34pbk9feaPexFhfTWTqtU3HuV1mxc9L99fPpUMFq3jhFFbWBztgpgK1WVKLfHv",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:56.023Z",
+      "label": "keeper crank",
+      "signature": "36MxYhaKmNFN8u9j6LWQp2GBJVNh65tSDofFm338mzMpx7vk5KejLEqPgPdKSFUJqd8QFGMzb9FUdFP9SLqDu2bD",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:57.823Z",
+      "label": "keeper crank",
+      "signature": "hJxX2BZFqow2hZPgttZNWNmgQGgmGZjFczkktXQMWVMaMoFMWxroTChCwhmsyViFeEEewjUxWGkh1TxJ1Xhb4Vt",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:42:59.791Z",
+      "label": "keeper crank",
+      "signature": "2FhLvay8Jnud844UyuLJJxjxgxW4XxUq2Ty16wtRGtCzsSKg6968BqN4TT4Me5shaEn5odVpTi9t8dkAMzcwNL2",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:01.856Z",
+      "label": "keeper crank",
+      "signature": "3w333T1PxKynQdiBgq9227qg96TWNmT2FjZ7j5YGPDi1srq7z7wMR7KRm8pLHvb3ygEsZaQiu4jVdzD6rJctsyoa",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:03.888Z",
+      "label": "keeper crank",
+      "signature": "53iTfQA1ge3sKnifufPgMxTBZGjmE5bLixRNHWxAuK8C6Cp41R8tzpdTy43s4EjXWZbJ977MDpUXG62rMnZLLc4C",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:05.670Z",
+      "label": "keeper crank",
+      "signature": "4ASQNf8P5Nj8qJarw45ZBBqHRMhMS24tR5v9gn6JAsyTghM8jWVHA4CTq31PGQE8DR2Ccd2A5gSz8fXn4WXkhKmQ",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:07.483Z",
+      "label": "keeper crank",
+      "signature": "3gzF3adkD2xvtoCPjX37mrkvgsNrdoya8WLwE1eiq2oy3GmkVhJatUg92J6GpHybkkpwhvobNWAbYM23ebwfvQia",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:09.230Z",
+      "label": "keeper crank",
+      "signature": "2qfD1PodAYotSbX6a2FrtyShqzw88nTujmDqqspw9kCJvZJfHrvsJcaRf5MECq2DXKUhCUkyitFg9bYpswBLcstC",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:11.040Z",
+      "label": "keeper crank",
+      "signature": "3JmPiXjfjSe3CdBX6TSAxFqe8cbeQts1jmYpowQ2Q2dKVwouaRi9P9Ga9kgBjpotKYAKNYFKLHtgXzVoSyzKhiyR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:12.743Z",
+      "label": "keeper crank",
+      "signature": "5LS8hfhMWSi1PycGeVgCCQtQB2DSvXZaJCWYVVXCq33SVPfYH16QagZqfev4xM33ZRc9Psk2VCaUDUREMd3usWtW",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:14.363Z",
+      "label": "reveal tick3",
+      "signature": "5dNsfUxK48VCF95qM8U4HL4kf9mx4Y5tiN8U6U4JysuATxzzWPos1M8gGyMRCt4N4vVynumagFuKwYwV9x7aF77G",
+      "ok": true,
+      "err": null,
+      "cu": 10522,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:15.029Z",
+      "label": "push mark tick3",
+      "signature": "5aYbaF3yo28NDqaN2YgyywEzkFfTdR3Jvs3owLunvvHVj3oom5SAfgiK69X27YtmXxhfLAtF8mocApaFvacsoaR4",
+      "ok": true,
+      "err": null,
+      "cu": 63334,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:15.474Z",
+      "label": "keeper crank",
+      "signature": "5Ei9czpbqfhnj8F4Y7aR1JyFf1JzVrtPYJADT4WeH4R8fzjJfGfqfzjdygaZ7s9XRVWjrNES5KCbipgQBrf5LHGb",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:17.303Z",
+      "label": "keeper crank",
+      "signature": "3LEBZCLbVK4EQa9tdZLbhX8vsTUVCCwPgCSd9Jsw4rYLqemeFkJauHuRxqBBMH6K6ex3bHFGFVfCkNRC3MVwuekG",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:19.118Z",
+      "label": "keeper crank",
+      "signature": "4Y9AgW2xELTPBP5mutnQVhvSEFnXrcyYAnZPW6n2S3Nu7iE2nrWXRMC7q6N6WDAGyyqRS3Zy3uHpA4iXUU8KuHqF",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:20.942Z",
+      "label": "keeper crank",
+      "signature": "4o6fjJsYDkc2zzeGd3pEkzv1b9m7hBktMzCYkv9CKYt82oRHEuTFZUqw6kBC2uDJiToPfivBgas6LE7doNsxqcRz",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:22.744Z",
+      "label": "keeper crank",
+      "signature": "4fEPq9gbBX3KqRAhRCaeZfuAVVw521XauweVdhoZMpsvH8D7bHF8nU9hhU1UZREPF5if3naM1D4mriKECqCSdCNn",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:24.776Z",
+      "label": "keeper crank",
+      "signature": "3epHH2vfJgCXLa5eA2a98ccrGNc346ke41oiQUL3zjXJeopnVV8HsNDCPK3DQc7K6chPmc5j3SQKdW4gVz8zhL9c",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:26.599Z",
+      "label": "keeper crank",
+      "signature": "2QYZMumpMW8mRQGY9j24Y9TNdx2s7u7EQLeBoqHoC1ZNY12gTbSEAPM15A4au6M1bkfhuv5pBwkRjfWUTqjSUCim",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:28.507Z",
+      "label": "keeper crank",
+      "signature": "3gdbgh9f9nnsuJrCvA2nwCwWZN7k65A6C65w7vvgFmvfKp14H8LrpiG7QGErZ1NH6r3CFpvBz3qQohXonwK3zCF9",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:30.226Z",
+      "label": "keeper crank",
+      "signature": "4qppcHhpgXBjcq1ACQ1Fqo5NLaSsKqG2fCqjtFjGiD285dHxk3otGWoSTSWeGmwJKoMLDd5TwvPK26MWk7jWG5vD",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:31.915Z",
+      "label": "keeper crank",
+      "signature": "4N3KBMeqKqSy8YFhJDjcU3VA4jFxbMJLkBSGiemnaJTMV62DejWsyJVtm3vP67fp6hsoYxJ8uPRvTmMdsEYX4cEp",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:33.641Z",
+      "label": "keeper crank",
+      "signature": "QkMTQJiaRkcbhoBNLX4z5LmPeG2skv2PizNorBsGPAJouc8iUxLXuNXfATuMLiiP5c7RZLMpJwGpFApenvZJJTv",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:35.286Z",
+      "label": "keeper crank",
+      "signature": "625J8o1RkrtYiZxdMcLNyB7DFEk34sc6ZMwpg2iS6xaDdutEDwKZLZDi5RKbkrF3ovDAuBzcV7RKRtKaH4weuasd",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:37.162Z",
+      "label": "keeper crank",
+      "signature": "4jLw186smnohrSJ3MP8XEmhD2ZC5WXzCtiVsHfRgvoiZbXs2gtpAzS4HoudeJeL2K8BVnVgagVbmxCQtimuRrnaF",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:38.801Z",
+      "label": "keeper crank",
+      "signature": "kFGoExtPqtxu2dFjFZBgRzXeSREYLjQEaZ7EtqfMCaVFPrk4isHztZMAPgjKiMwQ2K7wKNsYDXZqCwFiuqPi6ca",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:40.755Z",
+      "label": "keeper crank",
+      "signature": "5nqdrmRKgfuSaTSePeBg1UPCT1ohyJAEotCyVkmCqfepY6se1czhhWxU7xLaB7WobF6AkuNzMbo6Ac5k5MagL1cM",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:42.598Z",
+      "label": "keeper crank",
+      "signature": "3BRpj1rR8b6VUneFJ4bfNLr63y9oCJm1R2DxLn97qYmtHKrwAAe6TScZurjPUVLiCDSTY79ksKZApEu76f7YiefR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:44.417Z",
+      "label": "keeper crank",
+      "signature": "3h5VexB6oAHcqg2XvTgZG3vtQqP5q4JvuT6eZuM2Xzi6s3Y8cskGLGEWrQSma4dbU3vU1bwMmsUKYGFf4oZsMwFC",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:46.235Z",
+      "label": "keeper crank",
+      "signature": "51HBpAG5AGz3rUCB6fCwgSpPGr5fNVyvDw3nPn6hZUtb21sSQEt62A1LL8YHkQhFqrFrnKBuFgpJXQtmh6V1qhKD",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:48.140Z",
+      "label": "keeper crank",
+      "signature": "2Ji5qFf6oTq4PsL6X2AECnFXvjUhdgLAKcuBzsmmq3QRFP1Fc1NC2nJZYE4SCKP1VdDpv9QKi1fs1PxWrbzuyt6U",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:49.961Z",
+      "label": "keeper crank",
+      "signature": "3ZDGA1bhGuLgA8YVkM1oVuABz4wgTXWEvmVMwaA1nzfnqshfmyRBMKznxdMjmC9D3L6QsXztiQidRHDioMyXDgWw",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:51.783Z",
+      "label": "keeper crank",
+      "signature": "ckX8AU2y5Qeq1JB2Q88GeiyQzxKvix4ssA5pnd6ZB3vbiZnrLnD3S9uZpBRtidT2XbEoHi4XCsXJwQbw4rS5nYU",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:54.178Z",
+      "label": "reveal tick4",
+      "signature": "3ydxomCt5HpPnwfXcmPNYKcxq7YXvzQyURTbUPV1xe2StYEZrJCwC24wh1dHnHYFhKphkk7PzojJvfxKp34FgRbN",
+      "ok": true,
+      "err": null,
+      "cu": 10519,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:54.675Z",
+      "label": "push mark tick4",
+      "signature": "2cVgG96QjX9vEmSZkrWggL44reWAvUetWWYbGog9BoncrWgQKuhpz6fsAxLkyGsULaoXdh1d7BNpY9SYQSX2fHZ7",
+      "ok": true,
+      "err": null,
+      "cu": 65241,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:55.337Z",
+      "label": "keeper crank",
+      "signature": "5qYSw4HVyyHF8uuXHgB5D8j6vc6EQk6wm2CqYJWsAkuz5BkuFn1WJZLKnFc61ZyQKaDyopwgg4hhoMJF5YiNMMBd",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:57.051Z",
+      "label": "keeper crank",
+      "signature": "2t9wFRC7YVYZGSK4FgWrPJrQAUxHb1uw1hhtxAtXNtbQsPqt2hh9oCsDLja4EpTESxnBs3gx3xft9qnydatUSwjr",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:43:58.864Z",
+      "label": "keeper crank",
+      "signature": "UyQaqqPya3txpe5dgyRQT69h1YWsxSSfjpsYPPjDeFHmHXQqf5M4FeTXARAkZ3Wjv7mPit7fGjXq5kJqhqK6MUj",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:00.886Z",
+      "label": "keeper crank",
+      "signature": "2UEZB9rfGuEVUMeKvJ5PD3P4FoiBNnR4hKo1zCdDAztV44kWLUfdwh23z6X2TzV3e8suYhhWjJs5S8xiPRGg8YbB",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:02.599Z",
+      "label": "keeper crank",
+      "signature": "2uQVTnaQvA2eX972L3o4p9mSkPpYsCN2YFdWyG6QZqvmEwfPtS2xhn7wCXRj19QoPg1xLUYRaYYYdGeDCf6dhoE5",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:04.285Z",
+      "label": "keeper crank",
+      "signature": "4axoKkGiyQMqWJk7Xb4R3XwukowbAcUi3sGy1Ht79gU3YfSDmKVs3ZeiVTbTTX7yVzd78TYpbEKeWThPpgJjFXYU",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:06.230Z",
+      "label": "keeper crank",
+      "signature": "3LihNespYiMQr7oBnpFwSyFambMNg8rk2h6FRfoWWjiPQigkeUjVDkPGFX1AYWsmBviHdDshCSyb2jNa9WPz5rJK",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:08.022Z",
+      "label": "keeper crank",
+      "signature": "2AJhsFgvb5CPSchzuzUu43Uhixm8JLwcmicwxtaCsYeQYpS4UjdR4ZfKDskswEHWrENmo845cbHrQGt82LNoWzw1",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:09.923Z",
+      "label": "keeper crank",
+      "signature": "3Z8y6xyKmufxw1Rpo9A3Z8RdTKo8tAdXwiP4jNyajRPZugPZipGV1R3MZoDbtUKWuYDetETjsT4Xk7Afh31uCSzi",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:11.745Z",
+      "label": "keeper crank",
+      "signature": "3RY1xhU6BeMoUoJTR2nirEsoY9WVZfj5zXov7s7XTQKKEwbY6zranH1NG13CQ8mFJhm34ygzRdzfkHU1vHnNtC6",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:13.470Z",
+      "label": "keeper crank",
+      "signature": "4cWxx2e3Rjj3CYgYtJuKYSRVMpqhHZZGV5QTXX1uhCv65wVaDCfunB3RfPL5Mbt25H15KbuwV7GBFDZzVY9pwvRB",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:15.282Z",
+      "label": "keeper crank",
+      "signature": "2KwpWUWPZxVcAeuUUSwoz3TKGGR5vtKy8BGvKyjXEchwxLEpmkgNhDFNW2YYHJCzrLTesJHCPp6rkjtYbmw1K6Hb",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:17.250Z",
+      "label": "keeper crank",
+      "signature": "4nfzeyJFJhRkm4ZCpY5Pwu3uBCVRX35aYQgLz7jy7DWSbvzukoypzACVS1r1mnXjYZvbdnKn9AxN6bnTsfUnyTZo",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:19.079Z",
+      "label": "keeper crank",
+      "signature": "4gL9HCJWuCw1zZnRiEheYLobMVhtGXPYkV89CqC9zqRpidtGAuNbySwX3w7QeFtEkR8LdHzHEt9W9DjmhwfJqKSB",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:20.896Z",
+      "label": "keeper crank",
+      "signature": "3tbgAuSho7ZpBMBDB4eXfhfWm2qkjNCbMkH4TSXkVUoQecDBkjKWTNnSgM5TpEzV5AfBoTQ7bDEJKtB6MeW4yhr3",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:22.750Z",
+      "label": "keeper crank",
+      "signature": "3UQUAWPv3rguDGmYMKYuMYiLS45w36GUU8oDkiqMWgdoufQJJTwu516KuW9eEjomnBAm1dfFeyqoAz2HmmipGhx9",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:24.424Z",
+      "label": "keeper crank",
+      "signature": "4FtB3GHzY6rrToVw7oxmoXV8ZUK9b1LLEBV2qqUtqn7EGZXLVmuu59qwyYeKQN6aPuQL1de2f8gGhpHDsgMHMtR5",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:26.250Z",
+      "label": "keeper crank",
+      "signature": "4rNmshoUUyiUMobdWD6fCdxJ3JX5m7PnhhYJdYUATEXk3U33YtGMdxNQhAdvC5GsZhPWC9jJzmHUMwWS3EpQM9Wj",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:28.428Z",
+      "label": "keeper crank",
+      "signature": "2MnMHPoVPrzNpuKCfJKtxufu6oHNRUB7j2QQ2kgQfTEa62gpUfHwDrby8n8vbhGZesPbwGLUKxaNvXmhR3s3DXzj",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:30.120Z",
+      "label": "keeper crank",
+      "signature": "3pRdCPeL15J5cGRAboBgxaN75i7sTTYK9S9AjA7s9KXJCBVyNiPMCYqcnkJgiVAP4TKPYanGkRsZ4CpHxEbr9NN1",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:32.342Z",
+      "label": "keeper crank",
+      "signature": "4WwQPyf4vWipiTGUkvTW8ExRmAH7Hhevvv8SpYdVYKNStoc6ZCe8ZTixzo31oFBbqfuSfgY7BrWSeQLsNFXNoXGf",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:34.457Z",
+      "label": "reveal tick5",
+      "signature": "5xxGvaeJC4iuAMpMow4NjHu231UNULV99aArYSeiSBQ19h1QmENBb3sAy9R62rYVTE8PyraVeZcDtKJVDzahRMmg",
+      "ok": true,
+      "err": null,
+      "cu": 10520,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:34.932Z",
+      "label": "push mark tick5",
+      "signature": "5RQvkFmCCuDQNk5RBUyKDjscU8qWGqKAtCXLj3KJ2Vyd77Qis7erDLjNXtzJbyccATouRTKj3wq8rbr4E1mimEb9",
+      "ok": true,
+      "err": null,
+      "cu": 65241,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:35.418Z",
+      "label": "keeper crank",
+      "signature": "24E65LhphT52UJF5XvhDHJ9dKhUw5eBHZuNX9vHAiAUKr8h63KCvZcEMDwpNXaELGDfmAe2JMFRLPs65JWmESXJ3",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:37.161Z",
+      "label": "keeper crank",
+      "signature": "jo6obtVC2WVtDzAxbNM7T5XkDwy36Pr1TUUMf9iWae3gRP8Eu6623Dqjg3vwX9gkPjd3zrGWX9bzrobDKP3NHEk",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:38.992Z",
+      "label": "keeper crank",
+      "signature": "GyfhC168kCmSCvyWWZ5GFx15cahpNyzEsQWv4YHKiRM5UFsYdjoEcPZyeE69kWsqLQcd4deo1HnKj8BC76QWdq4",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:40.762Z",
+      "label": "keeper crank",
+      "signature": "4m1uxLUaNaEGWgA3Mv9VKHM8b2g6aQLGMzn1Pcpw9Yhv3wA2V9D1kcZMi7Y5m21rrAV68Qt9vunhdDTPVwekXWm2",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:42.368Z",
+      "label": "keeper crank",
+      "signature": "124cGpSer23pjv325t3ZhM5HfyLDTkN2uFefM5ZuqKDPDMQCuktsLNpFRHounjnLtLg3tP21BvqyKeVuuuE7Z4KF",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:44.644Z",
+      "label": "keeper crank",
+      "signature": "4iryrcDNdHm8qvkeeDRyri2rFp9EW62d3uqbj58ctxRBoPPyaFYdS181RB1CVBjEyZ67qtgRCFGDkeiqKjYegBUv",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:46.615Z",
+      "label": "keeper crank",
+      "signature": "4SA5ikoRRBsow71yvv8ya5vnnwAQwX2u7v4AY2BVifnzfkJHfgArFPqNHgm4QHRMwHJrR6YrDCVKuGLZiL51qckU",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:48.419Z",
+      "label": "keeper crank",
+      "signature": "4hEnCMZwZtFt3FSvoCaYGy1xNM5R5XHsZ4QPHNZh8bfhiVq4sknCZSVfDSqYz1e8M4rKABZNyePc5zxWAGpHJnLV",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:50.312Z",
+      "label": "keeper crank",
+      "signature": "WRej9zKRB7UmrbyiYburkYWUzeE5efqhK2WUDiLeEVj9pUv5GviFxTgtrVYfH4dwX6moicTJyLzbBcfy9fFVXyV",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:52.080Z",
+      "label": "keeper crank",
+      "signature": "3x2pvpFp644hxoBNJt6DMxEGZCTLJHsx2JmvuVhFnjC7FGyM7ZevD3Mkw9qqFdvXavdcNXrbKf3dzTx3nBmPPhvT",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:54.199Z",
+      "label": "keeper crank",
+      "signature": "5ZhgTo8iRDuUraNfCbyddZDvZYS5Zf7RSRveJSqc3Yfo4z8QYggfeGc3FbJRCsRY4zz1fVTy1XAs62WakU8g5pSB",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:55.975Z",
+      "label": "keeper crank",
+      "signature": "5tSMV8dif8wwE2xf749SPffZiM6W4HPby263dVys8h7kh8eDakEEAiXuJo6vdpLUGkdD65wc2EiaMuWzcsSqMp3v",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:57.543Z",
+      "label": "keeper crank",
+      "signature": "2wyVN7zFH9RTb1rTJxzDiCQdwEkAKe5CkiA8eWdwytjTY7cMk1qQ9WJDdU6SeLs7GybWXzVUYr6TSQikaxBMKXQ5",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:44:59.322Z",
+      "label": "keeper crank",
+      "signature": "43k14K7LLWZvG51giTNprDxB4gHz8Cn2TqyNcrX6grYmZ2kE5MFVFu3Kk9JrG2en3JeqY9nZQzx8j5ffvVjUTXdd",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:01.208Z",
+      "label": "keeper crank",
+      "signature": "3sZpVBe5noAi1HNQAuDZxqL2bBgJp7MkX3cPcSCuW1X3UmziysgRSRPhG4Piiqk9rW9H8H93rsesPmM1jksMktXM",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:03.084Z",
+      "label": "keeper crank",
+      "signature": "36J77Y71gb24CBmDoToh7oJzzpqWvoYcXFhoCgLXXoWL2Gs1Y3HEaDwbPBhVLhUVdNpPNNLtpHCzYba2oA2Lki7Z",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:04.942Z",
+      "label": "keeper crank",
+      "signature": "5CpenWPAFqyWDWLjKAAmkrbFMke44wJaaacEbMJjpnDkCF7Z2LimoDX2pJLSdoR6cyaJhtspuLpKgMPQ6f8EWsdR",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:06.666Z",
+      "label": "keeper crank",
+      "signature": "5hj7f6GVRZzh6VX3HH4SF2t3RkZ4smxQqLc55bC8QGaSYUTwS8PZ7pC3KaBekRn4bYUX64CS5rXFL9GTWaK1hhhY",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:08.515Z",
+      "label": "keeper crank",
+      "signature": "4XwJ7LZQbfNKMKjry4EYtoreCkyquUA2S4MiTaqYCmTvgFzP3ShYY6AoARArj6GADpVA1ETVuiUxPeo4GYWPxzWW",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:11.127Z",
+      "label": "keeper crank",
+      "signature": "3CHS12RDsLY1TrUGrwGXrEzSxUJ4aiwoVrqF45CfnPFhYQD5NGqwknNkeoBYqthEEdFnyReoMXbxaFu7cxZrFYrC",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:12.787Z",
+      "label": "keeper crank",
+      "signature": "Jsjsa9cFAa8KkUYSek6fLoTL2Lia1B8RnaRuGR9qLXXpyQmyGUQkv6P7vZmkS8YmuHSPxhcXXqrjvVwhE5fZjEJ",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:14.664Z",
+      "label": "keeper crank",
+      "signature": "4BhdnMAL8itBmy9fH31gPjWPoTmgPE77C65E2ECRVQa9dSmiBU9t7ZJMmqbEpoAWQDMo2B59MgLSNhgqkZEUvvJW",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:17.464Z",
+      "label": "reveal tick6",
+      "signature": "1Nji8eLe5ufBE9YSSnuuTULAGEWZn6aY8Cu4s4uG1wtJr7whHCPYKBFn8WCZx4K9GAw4tE1m2o3Lnrg4dY2FGbS",
+      "ok": true,
+      "err": null,
+      "cu": 10520,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:17.918Z",
+      "label": "push mark tick6",
+      "signature": "2ZoHyjLgx4GhahSina8siiAd9ZW8ZQs3WHxmRhhtcfJg5Tj3vtHVDtuJwLEgC2qRkeuE2mtRoa1kZEAsuF6qHNXa",
+      "ok": true,
+      "err": null,
+      "cu": 63334,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:19.469Z",
+      "label": "keeper crank",
+      "signature": "2KLcB1bMJPUr39fig6oqMhmnvDJRK2BFzXZ4waxJpKxX6Louw8CKk1xCiaXmrVMNoKcZxagN7DXyUK8spQvhATvH",
+      "ok": true,
+      "err": null,
+      "cu": 58678,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:22.319Z",
+      "label": "keeper crank",
+      "signature": "3JhjuMs6NCMjAJBGeT8hkcsoTojEutdspG8GiyzwdBcMYvtWz5Ztm3iLKRiSRKu9xiZxC9UQzgq1vGxk7qqx4xVG",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:24.042Z",
+      "label": "keeper crank",
+      "signature": "5tb3C87kQyiKnw42ZZQqK1RJq3vdEFH7SEfHaVDvstfuNYumKV2ej2V9LrQzMRbfJjFNV9MntC9CJRWQc11NmNFy",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:25.975Z",
+      "label": "keeper crank",
+      "signature": "2iG3FGweCxjoyGRNnP32J3bWBSk8c9ssBqaF79piAa4r4MU2rPy8THfvzPxVk7sN6SX9itQBexv9ZXuxu4YEzi7P",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:27.611Z",
+      "label": "keeper crank",
+      "signature": "45CLHgxPQpGwSHiFinmiJHgFtkMPaiW2EZmU9HK4untayN7nD94HKSeJz8X4Jku5XkQVpbqWuBGgYhmf7MUxiwHY",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:29.322Z",
+      "label": "keeper crank",
+      "signature": "3ytjbgKQrUD2qy6uim6Pzy8DF4ZJxi9yGuamzCFgfjvvArHvpe2dEhsiSbPFVcbqPVWPonvohtRy5pKimf2Bs8C1",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:31.033Z",
+      "label": "keeper crank",
+      "signature": "5uZWoo6eyT3vbNSNx2gvReyE4eSvr5iBPGVaFujAe3kP7LzjnxmeCVrFPPieyoSuVoD1J4CFzmH5zd3EUTtup8aT",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:33.174Z",
+      "label": "keeper crank",
+      "signature": "2Xye8ywzes6xHFot9ktk29iUPtCTA2oVbqXhmx32BQocFA2MV1hSG45sfKNqcC8MywfiJjo5RRz8RQXmbcSXaiDk",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:35.314Z",
+      "label": "keeper crank",
+      "signature": "26zUWWymyuJX9JzFkEnqLeHW8rURpv7i6HEo7V3zbWmCwFrtorptwEiiGvPNugJLsxndoYXXh6VeeiAjPJPJCVdo",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:38.086Z",
+      "label": "keeper crank",
+      "signature": "3x9UQz1rFkeZgnm2ittj6ERo75755LCVNScNHJF7bHPixTUS6qKdwVao3FMpCibKPmF6gTKmnowqeqGwNvN4Udy6",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:39.797Z",
+      "label": "keeper crank",
+      "signature": "4SmhV36DjFcX2zb5b4n3HtrTeNf24ufkq6ZkdZocuKT3aHoNinypEptfNfVYDNDCBjMZQfL9N6itGBJp1DAixuDu",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:41.682Z",
+      "label": "keeper crank",
+      "signature": "55Wh7iN5hxcP4RstQMep5pG4jUXXZMqHSaWkiH1qubYsXPvvyYKVVSudME3peqbW7aZHoooydGNY4D2p6THjuRgN",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:43.366Z",
+      "label": "keeper crank",
+      "signature": "4hdMEDaSDkk29KeoTFJULQ8rYKA168GUc2GwoTx9j7EeA6CAsJ9Qaed9SSnpn6tGBkGDC7mWxNLHZNXDvzum5KJE",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:46.177Z",
+      "label": "keeper crank",
+      "signature": "HrnVfX7Cti1BT2L46J9pgUf6GXg25q1Ve41CE11VCQppLghjTc9WoaXxzA7kX6VLDg8JUhYQau4VYjmaiAm6mXc",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:48.327Z",
+      "label": "keeper crank",
+      "signature": "4ioTrJ9AKTkvcQ2FxYsMsS35GV5CdaLY5jhPVWBMFxu3hf9cBCHM76ek7e3yxthMW6dmzwkak2UfJLpdRPYjtVos",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:50.400Z",
+      "label": "keeper crank",
+      "signature": "3EUJ3LJh8w9oGXxmDGsA4KbCEaCC67aLL6yjppUTbRrY53jsuQskieB6C7mGQEPFQtaKFHUyi669CRcZq6zMAmB9",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:52.550Z",
+      "label": "keeper crank",
+      "signature": "4K6Azm8PMY4rXYPMpVRCsfZRQujKxops3ssxLPKXCMUhwHhQLTfq9T8er2aNUCFQXRXMhKEV6gkExCT1x9LMaAE3",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:54.649Z",
+      "label": "reveal tick7",
+      "signature": "Lv9fP6nx1wEavMK1K6b75ci6nNMT2DUsFaw6E9JLTpAY3V6379TBmVgkuypZwRBrkoA7wCJJ2dp8Dcz1cvg5V65",
+      "ok": true,
+      "err": null,
+      "cu": 10521,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:55.658Z",
+      "label": "push mark tick7",
+      "signature": "5i8BqA1a8MjzDS5DiuKTk2wdSs9TBszVWRrhnNHoywn8xaUYbwVoiP1YdT88oEHhAyshZyJvDaNDZyYbrDuezzu2",
+      "ok": true,
+      "err": null,
+      "cu": 63344,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:45:56.895Z",
+      "label": "keeper crank",
+      "signature": "5seMwTQUTqmTeH7r5MXxPxhSBChNBkHYFgsj2JRoztfk7ixng1idUuAqnuS76rqB2eM8p4EJmdvA66Ky8o8N7AKH",
+      "ok": true,
+      "err": null,
+      "cu": 58675,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:00.019Z",
+      "label": "keeper crank",
+      "signature": "27MNaKaPvP3pVCc1huHnxP28JXP9ZXBdZwyMXdrReFfzRw8KKYR44ak2i6Eik1Zom5gtoyxe2SEeQB8bMTWzbJhE",
+      "ok": true,
+      "err": null,
+      "cu": 48091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:03.053Z",
+      "label": "keeper crank",
+      "signature": "KURX5PSf7Vt3ZRQ6HHnQEBqoFTj5qUcRB1CkDc7JuJ9QHMRZ96Qeesv7g6Gy3q32fEZvhgsX1DLU1DoMzo4WyG8",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:05.254Z",
+      "label": "keeper crank",
+      "signature": "22PKhZuyHnPLreUEJz2S95Zjy9DMSeU98Fpyugz2KtdfjKiSWPEXtUEhJwGcRVfqBXiq2Rmtm2hyZ4d8MAvzzC8K",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:07.525Z",
+      "label": "keeper crank",
+      "signature": "5gvdyzDS4AvmavJDasFeGtPq4BEoKZxGqakbeLVMEMLmAa8Nvusrjgdne83c3JvDonknBVQxiVfXbBwD6GrupUDE",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:09.359Z",
+      "label": "keeper crank",
+      "signature": "2mpUnkmaycNy7CyJ4VykCkMGixovNquNK2ftSoa3wT2GzMB3JMTnqKBGXhL4QRKNhUHqqBQgU1Mj7PoD9NRBJo5e",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:11.459Z",
+      "label": "keeper crank",
+      "signature": "63uGrPJ7b7oQGuH6733n2isgCia47ert29D2mGuQnTgrJYCsviXsZnrsPHGmBBeVUGWPkADaRCPnB3VBVrDd5hST",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:13.601Z",
+      "label": "keeper crank",
+      "signature": "62u4LTYjSAEXmEiqYiU9Si4Sw6ZniTgbQ2j9EzJdzZww5PD7D98vwDDe5tVh3ABxneJArXHNxNwLLBaqJwj92L38",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:15.210Z",
+      "label": "keeper crank",
+      "signature": "4CLJ4jpvHUFSy8n6PXS3Cv2f1PKwkuxL2F4qQEjyR6eaL6hednbpWxnTWnz3cpMG3BKTfFeSdqh2c8xQFgzun35h",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:18.528Z",
+      "label": "keeper crank",
+      "signature": "46mNdq4Eyz5rzzvunSc5aZTLxEocgzPrUEjVazZmPswVCDAhvH4owDtgcMtEi2noJrcjFXS5vAFdjHQ5WZZJEFRG",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:20.677Z",
+      "label": "keeper crank",
+      "signature": "34edjRdjhBYUzjicEQqLBuRWrgJcQ6gZGyiyagb1AmYUQYfE1fRbBxgvZYKxKhAPZUPZ535aEDF6J6Qw79hDyBvX",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:22.393Z",
+      "label": "keeper crank",
+      "signature": "5q1474p47Ty6krSLpZxJDKXZ4cvctdiGgoYpiefJF1rdK1f8dtUFDRkJDJHHhTkAfjjgVRW5fduJRc9oHG1gN17s",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:25.170Z",
+      "label": "keeper crank",
+      "signature": "5Kg9xr54QYQVzjFHnFAau7fxik6eYmp11YndZsgwEVr7JyZrQZ1Q9ssVwhQFCJWBxCWdqzR5vNUSHoG8E3fDGYX1",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:27.433Z",
+      "label": "keeper crank",
+      "signature": "i8Kx9ewPfaCAdvVYHmMeHVd2YpRbKaeUJLnPt7mPbqCn2JizsvzCMnYNRmN61pTfv93FN4nvfdS3Jspe2pqDvGo",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:29.654Z",
+      "label": "keeper crank",
+      "signature": "4e1tr8aYRznyhQsw977Vz8QP67d2Th2HicAAw1VS8a6J6eCoeg5QwGyDxJnWNgKbWmU8sH9CEREKbCQDqmeHJtTk",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:32.101Z",
+      "label": "keeper crank",
+      "signature": "3UsL6GiXi7quvpDRkw5NWs4vCmnijqrbxFV57DGa7THZ9tSnNXKams8ZwJC3JUZHCxHeWrxeFh7HbBatwzhU6oDb",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:34.287Z",
+      "label": "keeper crank",
+      "signature": "4MXmFLwGGeAxyo6uGb1xVXcK8mrbZ5jNM877K6dzfSbQfrwcFXivc9vEUqvbKroZVQoA97zd9Dynaowcm6Jm9YN7",
+      "ok": true,
+      "err": null,
+      "cu": 42370,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:37.400Z",
+      "label": "keeper crank",
+      "signature": "5sDVZ5CFKBxXzZYdZzpKHvYFsCizQNrKscUX37FdNHcHDdcpu4ZpU8JzgJTbbc6b52g8X57FNik8qF4yY2J8d2sa",
+      "ok": true,
+      "err": null,
+      "cu": 44277,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:40.483Z",
+      "label": "keeper crank",
+      "signature": "5h7xUF7aoVENYuKqqM6aADsGcebiaMxbuC9ksb28nv5fvaQYphVBwEzT3g2gD7JRMGcJC2XkHMbsiBPZXkvmd6h6",
+      "ok": true,
+      "err": null,
+      "cu": 46184,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:42.557Z",
+      "label": "resolve_event",
+      "signature": "5j8VTJq1bH2BGpfoNMtcbCQy6ZKSBVvf316P2VeoEFMbCQ7fcXkQjtGd9cNivg7PSmSHc7i1qydCMSErdEVheLQb",
+      "ok": true,
+      "err": null,
+      "cu": 25376,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:43.214Z",
+      "label": "settle_bet_vault",
+      "signature": "2HZnkd4u54925z6EyqtqzjznfqJLeq2K1EphxFQc3Ai3t5KW7KU61RVC39tsJUC6ekVZYH54dx6t8XJ8PVgLhq7V",
+      "ok": true,
+      "err": null,
+      "cu": 26024,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:44.782Z",
+      "label": "settle_event_leg",
+      "signature": "5YYNGFQTBF89Dp2SHNcvbQxS1xdTS232ud5wuJoGf2H7kjjJ32hMwdv1BqWexgTQdbqYnWezqJFsgUyzowHX2rWH",
+      "ok": true,
+      "err": null,
+      "cu": 39637,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:46.595Z",
+      "label": "keeper crank",
+      "signature": "wmtreynRB6e4EYgorX8uQG5mf417WWbRu1UmnujHB8SDz7wCis4iNfVdm3pCQPQihbQpQYSzKH1Fa7G1W4BW5UD",
+      "ok": true,
+      "err": null,
+      "cu": 49998,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:47.808Z",
+      "label": "settle_city",
+      "signature": "2pvS3tpiuPpFxuwQKxKS2WwPexeyXrcv6zhfskYXZGgv97qjxc8gWw7NazyFxHvrZ9zypyxhkirH8y83cEqWmj46",
+      "ok": true,
+      "err": null,
+      "cu": 27091,
+      "errText": null
+    },
+    {
+      "at": "2026-12-08T10:46:48.648Z",
+      "label": "city_outcome",
+      "signature": "8TCYTAacEa91Sj8eNhEaktaoeWq8ty2oHNX71HmETmVQdJLGrSdRpChWFhncMjirmxrnaDbCAJGBZvW9vf7f5KS",
+      "ok": true,
+      "err": null,
+      "cu": 10111,
+      "errText": null
+    }
+  ]
+}

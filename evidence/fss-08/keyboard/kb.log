@@ -1,0 +1,37 @@
+PASS first Tab reaches the skip link Skip to decisions
+PASS lesson button (#learnBtn) reachable by Tab 1 presses
+PASS dialog takes focus 
+PASS lesson stepper operable, focus kept 4
+PASS Tab stays inside the dialog (app is inert) 
+PASS Escape closes the dialog and returns focus learnBtn
+PASS Live World started by keyboard 
+PASS plan: 4 units by keyboard, focus kept on the button 
+PASS heat cover chosen with Space, state exposed 
+PASS focus kept after the choice Cover me if heat comes
+PASS details open by keyboard 
+PASS resize 320x568: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 390x844: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 844x390: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 430x932: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 768x1024: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 1024x768: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 1366x768: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 683x384: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 1920x1080: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 2560x1440: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 3440x1440: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS resize 390x844: draft kept, no horizontal overflow {"units":"4","ox":false,"confirm":true}
+PASS plan confirmed by keyboard and recorded ✓ Your plan: recorded 3 transactions on the local chain · City log
+PASS the recording was announced Your plan: recorded. 3 transactions on the local chain · City log.
+PASS a revealed day was announced Day 1: every home powered.
+PASS season survives resize to 844x390 
+PASS season survives resize to 390x844 
+PASS season survives resize to 1920x1080 
+PASS season survives resize to 768x1024 
+PASS countdowns are not announced (20 s window) []
+PASS settle reached and pressed by keyboard 1 presses
+PASS report reached; outcome announced Season settled. Halden ran out of money: 95.37 of repairs unpaid.
+PASS next action reachable by keyboard from the report 1 presses
+PASS practice played to its result by keyboard 
+PASS no console errors []
+36/36 passed

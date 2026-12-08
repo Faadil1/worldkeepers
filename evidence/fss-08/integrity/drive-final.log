@@ -1,0 +1,19 @@
+start season
+drafted during setup: true | button: Confirm when Halden is ready · 3 actions
+confirm plan
+  ok   ✓ Your plan: recorded 5 transactions on the local chain · City log
+plan landed
+after day 2: next day up to 1.25 grid 0.95 -> build 1 | card: Day 1: every home powered
+build 1 after day 2
+  ok   ✓ Building: recorded 1 transaction on the local chain · City log
+build 1 landed
+reduce hedge by 10 after day 4
+  ok   ✓ Price protection: recorded 1 transaction on the local chain · City log
+trim hedge landed
+build refused after season: true
+settle
+  ok   ✓ Closing the season: recorded 4 transactions on the local chain · City log
+settle landed
+{"scenario":"heatwave","event":{"outcome":"YES","refunded":false,"noMarket":false,"deadlineDay":5},"treasury":{"available":0,"eventStake":25,"eventSide":"YES","eventState":2,"eventProceeds":44.770773,"perpCollateral":15,"perpProceeds":28.713469,"infraSpent":39.95},"units":4,"repairsWithoutUnits":477.333125,"report":{"blackoutTicks":"4","repairCost":"140721250","repairPaid":"93534242","survived":false,"available":"0"}}
+detached-button retries: 0
+errors: []

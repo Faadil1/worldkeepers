@@ -14,8 +14,9 @@ let D = null;                 // recorded days: [{ demand, index }]
 let step = 0;                 // 0 plan · 1 after day 2 · 2 after day 5 · 3 result
 let c = { units: 3, cover: 20, prot: true, more: 0, close: false };
 
+const PNAMES = { units: "grid units", cover: "heat cover credits", more: "units to build" };
 function stepper(id, v, min, max, st = 1) {
-  return `<span class="stepper" data-id="${id}" data-min="${min}" data-max="${max}" data-step="${st}"><button data-d="-1" ${v <= min ? "disabled" : ""} aria-label="less">−</button><output>${v}</output><button data-d="1" ${v >= max ? "disabled" : ""} aria-label="more">+</button></span>`;
+  return `<span class="stepper" role="group" aria-label="${PNAMES[id] || id}" data-id="${id}" data-min="${min}" data-max="${max}" data-step="${st}"><button data-d="-1" ${v <= min ? "disabled" : ""} aria-label="Less ${PNAMES[id] || id}">−</button><output>${v}</output><button data-d="1" ${v >= max ? "disabled" : ""} aria-label="More ${PNAMES[id] || id}">+</button></span>`;
 }
 // The whole season under the live game's rules (simplified where noted), for the choices made so far.
 function simulate(upTo) {
@@ -89,7 +90,14 @@ function render() {
     <p class="fine">Simplified against the live game: heat cover pays stake ÷ 0.558 (the live market pays from its actual pool); price protection gains 40 × (price − 1), loses at most the 15 reserved, with no fees or early closing. Same season every time: try other choices and compare.</p>
     <div class="next"><button id="again">Try other choices</button><a class="btn primary" href="./">Play the Live World · real transactions on localnet</a><a class="btn" href="replay.html">Watch a recorded season</a></div>`;
   }
-  $("sheet").innerHTML = html; applyCss($("sheet")); wire();
+  // keep keyboard focus on the equivalent control across re-renders
+  const ae = document.activeElement, sh = $("sheet"); let key = null;
+  if (ae && sh.contains(ae)) { const st = ae.closest(".stepper"); key = st ? `.stepper[data-id="${st.dataset.id}"] button[data-d="${ae.dataset.d}"]` : ae.id ? "#" + ae.id : ae.dataset.prot ? `[data-prot="${ae.dataset.prot}"]` : null; }
+  sh.innerHTML = html; applyCss(sh); wire();
+  const ct = $("citytext"); if (ct) ct.textContent = `Practice city: ${c.units + (step >= 2 ? c.more : 0)} grid units built. The map shows the same days as the panel.`;
+  sh.querySelectorAll("[data-prot]").forEach(b => b.setAttribute("aria-pressed", String(b.classList.contains("on"))));
+  const t = key && sh.querySelector(key); if (t && !t.disabled) t.focus({ preventScroll: true }); else if (key === "#go") { const h = sh.querySelector("h2"); if (h) { h.tabIndex = -1; h.focus(); } }
+  const ann = $("announce"); if (ann && render.step !== step) { render.step = step; const h = sh.querySelector("h2"); if (h) { ann.textContent = ""; setTimeout(() => (ann.textContent = h.textContent), 60); } }
 }
 function wire() {
   const sh = $("sheet");

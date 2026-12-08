@@ -1,0 +1,1415 @@
+[
+ {
+  "view": "320x568",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "The eight days ahead 264x32",
+   "Details 292x32",
+   "Details 292x32",
+   "Details: size, margi 292x32",
+   "Details 292x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "The eight days ahead 334x32",
+   "Details 362x32",
+   "Details 362x32",
+   "Details: size, margi 362x32",
+   "Details 362x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "Grid 37x22",
+   "Heat cover 70x22",
+   "Price protection 98x22",
+   "The eight days ahead 374x32",
+   "Details 402x32",
+   "Details 402x32",
+   "Details: size, margi 402x32",
+   "Details 402x32"
+  ],
+  "smallCount": 10,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [
+   "A × Build",
+   "A × Price protection"
+  ],
+  "overlapCount": 2,
+  "clippedX": [
+   "Heat cover\ncommitted"
+  ],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n0.95 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29",
+   "Why the wait 736x32"
+  ],
+  "smallCount": 6,
+  "smallInline": 0,
+  "primary": null,
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [
+   "A × Price protection",
+   "A × Heat cover · committed"
+  ],
+  "overlapCount": 2,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Why the wait 410x32"
+  ],
+  "smallCount": 3,
+  "smallInline": 0,
+  "primary": null,
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n0.95 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29",
+   "The eight days ahead 468x32",
+   "Details 496x32",
+   "Details 496x32",
+   "Details: size, margi 496x32",
+   "Details 496x32"
+  ],
+  "smallCount": 10,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n0.95 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29",
+   "The eight days ahead 562x32",
+   "Details 590x32",
+   "Details 590x32",
+   "Details: size, margi 590x32",
+   "Details 590x32"
+  ],
+  "smallCount": 10,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n0.95 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29",
+   "The eight days ahead 622x32",
+   "Details 650x32",
+   "Details 650x32",
+   "Details: size, margi 650x32",
+   "Details 650x32"
+  ],
+  "smallCount": 10,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "4-planning",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n0.95 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29",
+   "The eight days ahead 622x32",
+   "Details 650x32",
+   "Details 650x32",
+   "Details: size, margi 650x32",
+   "Details 650x32"
+  ],
+  "smallCount": 10,
+  "smallInline": 0,
+  "primary": {
+   "text": "Confirm plan · no actions",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n0.0 154x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+0. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+0. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+1. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "5-season",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+1. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+3. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Build…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": null,
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+3. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Price protection…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+4. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Price protection…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+4. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Price protection…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "6-blackout",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\ncommitted 157x29",
+   "Price protection\n+5. 161x29"
+  ],
+  "smallCount": 5,
+  "smallInline": 0,
+  "primary": {
+   "text": "Price protection…",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Settle Halden · 3 steps",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Settle Halden · 2 steps",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27"
+  ],
+  "smallCount": 2,
+  "smallInline": 0,
+  "primary": {
+   "text": "Settle Halden · 2 steps",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 736x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 410x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 496x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 590x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "7-settlement",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "320x568",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 292x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "390x844",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 362x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "430x932",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 78x27",
+   "City log 46x27",
+   "New season 73x27",
+   "Ledger, day by day a 402x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "768x1024",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 736x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1024x768",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Ledger, day by day a 410x32"
+  ],
+  "smallCount": 4,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1366x768",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 496x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 1,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "1920x1080",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 590x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "2560x1440",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ },
+ {
+  "view": "3440x1440",
+  "state": "8-report",
+  "overflowX": false,
+  "overlaps": [],
+  "overlapCount": 0,
+  "clippedX": [],
+  "small": [
+   "How it works 84x28",
+   "City log 50x28",
+   "New season 78x28",
+   "Grid\n1.00 GW 103x29",
+   "Heat cover\npaid out 150x29",
+   "Price protection\nnon 154x29",
+   "Ledger, day by day a 650x32"
+  ],
+  "smallCount": 7,
+  "smallInline": 0,
+  "primary": {
+   "text": "Try the Practice Challenge · 1 min",
+   "inView": true,
+   "covered": false
+  },
+  "scrollers": 0,
+  "nested": 0,
+  "docScroll": false,
+  "axe": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "n": 1,
+    "ex": [
+     "#banner > span"
+    ]
+   }
+  ],
+  "consoleErrors": []
+ }
+]

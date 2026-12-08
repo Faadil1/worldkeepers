@@ -1,0 +1,50 @@
+{
+  "dir": "<playtest-out>/drive-run1",
+  "record": "evidence/fss-08/playtest/run-2026-12-08T11-07-37-207Z.json",
+  "responses": 638,
+  "apiResponses": 603,
+  "failures": [
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728054967,
+      "why": "family named before the report: heatwave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728054967,
+      "why": "family named before the report: early heat wave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728054755,
+      "why": "family named before the report: heatwave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728054755,
+      "why": "family named before the report: early heat wave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728056244,
+      "why": "family named before the report: heatwave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728056244,
+      "why": "family named before the report: early heat wave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728056415,
+      "why": "family named before the report: heatwave"
+    },
+    {
+      "url": "http://127.0.0.1:5180/api/state",
+      "at": 1796728056415,
+      "why": "family named before the report: early heat wave"
+    }
+  ],
+  "failureCount": 8,
+  "pass": false
+}
